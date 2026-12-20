@@ -10,6 +10,7 @@
 // Env: RAVAKA_URL (default http://localhost:8080).
 
 import { spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -308,8 +309,12 @@ switch (cmd) {
     await cmdRun(rest);
     break;
   case "version":
-  case "--version":
-    console.log("0.1.0");
+  case "--version": {
+    // read the version from the package manifest so it never drifts from npm
+    const pkg = JSON.parse(readFileSync(join(HERE, "..", "package.json"), "utf8"));
+    console.log(pkg.version);
+    break;
+  }
     break;
   default:
     help();
