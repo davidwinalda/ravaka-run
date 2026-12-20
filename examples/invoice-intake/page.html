@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice intake</title>
+<style>
+  :root {
+    --paper:#f2f4f7; --panel:#fff; --ink:#0e1115; --muted:#5b6472; --faint:#8b93a1;
+    --rule:#d5dae2; --rule-strong:#b3bac6;
+    --ok:#0b6b43; --bad:#a3231f; --warn:#8a5a00; --accent:#1f3a93;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; background:var(--paper); color:var(--ink);
+    font:15px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width:1080px; margin:0 auto; padding:34px 20px 80px; }
+  h1 { font-size:30px; letter-spacing:-.02em; margin:0 0 6px; }
+  .sub { color:var(--muted); margin:0; max-width:72ch; }
+  .eyebrow { font-size:12px; color:var(--faint); margin:0 0 8px; }
+  .grid { display:grid; gap:22px; grid-template-columns:1.15fr 1fr; align-items:start; }
+  @media (max-width: 860px) { .grid { grid-template-columns:1fr; } }
+
+  .card { background:var(--panel); border:1px solid var(--rule); padding:16px; }
+  .samples { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 12px; }
+  @media (max-width: 560px) { .samples { grid-template-columns:1fr; } }
+  .sample {
+    border:1px solid var(--rule); background:var(--panel); padding:10px; text-align:left;
+    cursor:pointer; font:inherit; color:inherit; transition:border-color .12s;
+  }
+  .sample:hover { border-color:var(--rule-strong); }
+  .sample.on { border-color:var(--accent); }
+  .sample b { display:block; font-size:13.5px; font-weight:600; }
+  .sample span { display:block; font-size:12px; color:var(--muted); margin-top:2px; line-height:1.45; }
+
+  textarea {
+    width:100%; min-height:180px; border:1px solid var(--rule); border:1px solid var(--rule);
+    background:var(--panel); padding:11px; resize:vertical;
+    font:12.5px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .row { display:flex; align-items:center; gap:12px; margin-top:12px; flex-wrap:wrap; }
+  .go { border:1px solid var(--ink); background:var(--ink); color:#fff; padding:10px 20px;
+        font-size:15px; cursor:pointer; }
+  .go:hover { background:var(--accent); border-color:var(--accent); }
+  .go:disabled { opacity:.5; cursor:default; }
+  .hint { font-size:12px; color:var(--faint); }
+
+  dl.facts { display:grid; grid-template-columns:1fr 1fr; gap:6px 18px; margin:0; }
+  dl.facts div { min-width:0; }
+  dl.facts dt { font-size:12px; color:var(--faint); }
+  dl.facts dd { margin:0; font-size:15px; font-variant-numeric:tabular-nums; }
+  .note { font-size:12px; color:var(--muted); margin-top:12px; line-height:1.55; }
+  .missing { font-size:13px; color:var(--warn); }
+
+  .out { margin-top:26px; border-top:1px solid var(--rule); padding-top:22px; }
+  .head { display:flex; gap:10px; align-items:flex-start; font-size:20px; font-weight:600; letter-spacing:-.01em; }
+  .head .icon { font-size:18px; line-height:1.35; }
+  .ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+  .detail { color:var(--muted); margin:6px 0 0; max-width:74ch; }
+
+  h2 { font-size:12px; font-weight:400; color:var(--faint); margin:26px 0 8px; }
+
+  ol.timeline { list-style:none; margin:0; padding:0; }
+  ol.timeline li { position:relative; padding:0 0 18px 38px; }
+  ol.timeline li:last-child { padding-bottom:0; }
+  ol.timeline .n {
+    position:absolute; left:0; top:0; width:26px; height:26px; border:1px solid var(--rule-strong);
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font:12px ui-monospace, Menlo, monospace; color:var(--muted); background:var(--panel);
+  }
+  ol.timeline .t { font-size:14.5px; font-weight:500; }
+  ol.timeline .why { color:var(--bad); font-size:13.5px; margin:2px 0 0; }
+  ol.timeline .meta { font:12px ui-monospace, Menlo, monospace; color:var(--faint); margin-top:3px; }
+  ol.timeline details { margin-top:4px; }
+  ol.timeline summary { cursor:pointer; font-size:12.5px; color:var(--muted); }
+  pre { background:var(--panel); border:1px solid var(--rule); padding:10px; overflow:auto;
+        font:12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; margin:8px 0 0; }
+
+  table { width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; }
+  th { text-align:left; font-weight:400; font-size:12px; color:var(--faint);
+       padding:6px 12px 6px 0; border-bottom:1px solid var(--rule); }
+  td { padding:7px 12px 7px 0; border-bottom:1px solid var(--rule); }
+  td.num { font-family:ui-monospace, Menlo, monospace; }
+  .empty { color:var(--faint); font-size:13px; }
+  .receipt { font:12px ui-monospace, Menlo, monospace; color:var(--muted); margin-top:12px; }
+  .pill { font:12px ui-monospace, Menlo, monospace; border:1px solid var(--rule); padding:1px 6px; color:var(--muted); }
+  .dev summary { cursor:pointer; font-size:12.5px; color:var(--muted); }
+  .dev { margin-top:34px; border-top:1px solid var(--rule); padding-top:16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Invoice intake</h1>
+  <p class="sub">Paste a supplier invoice. An AI extracts the fields; the checks run against the purchase
+  order in our database <b>before</b> anything is booked. Only a verified result writes to the ledger.</p>
+
+  <div class="grid" style="margin-top:26px">
+    <section class="card">
+      <p class="eyebrow">1 · Pick an invoice or paste your own</p>
+      <div class="samples" id="samples"></div>
+      <textarea id="text" spellcheck="false" aria-label="Invoice text"></textarea>
+      <div class="row">
+        <button class="go" id="go">Check &amp; book</button>
+        <span class="hint">live model · about $0.0002 per check</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="eyebrow">2 · What we compare against</p>
+      <div id="po"></div>
+      <p class="note">These facts come from our <b>purchase_orders</b> table, not from the invoice and not
+      from the model. The model never sees them — it only sees the invoice text.</p>
+    </section>
+  </div>
+
+  <div id="out"></div>
+
+  <h2>Ledger — booked</h2>
+  <div id="ledger"></div>
+
+  <h2>Review queue — not booked</h2>
+  <div id="review"></div>
+
+  <details class="dev">
+    <summary>Developer details — the contract and the request</summary>
+    <div id="dev"></div>
+  </details>
+</main>
+
+<script>
+const rp = (n) => "Rp" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const usd = (m) => (m === null || m === undefined ? "—" : "$" + (m / 1e6).toFixed(6));
+const textEl = document.getElementById("text");
+const out = document.getElementById("out");
+const poBox = document.getElementById("po");
+let samples = [];
+let current = 0;
+
+async function loadPo() {
+  const m = textEl.value.match(/PO-\d{4}/);
+  if (!m) { poBox.innerHTML = '<p class="missing">No purchase order number in the invoice text.</p>'; return; }
+  const row = await (await fetch("/api/po?po=" + encodeURIComponent(m[0]))).json();
+  if (!row) { poBox.innerHTML = '<p class="missing">' + m[0] + ' is not in our purchase orders.</p>'; return; }
+  poBox.innerHTML =
+    '<dl class="facts">' +
+      '<div><dt>purchase order</dt><dd>' + row.po + '</dd></div>' +
+      '<div><dt>expected invoice</dt><dd>' + row.invoice_id + '</dd></div>' +
+      '<div><dt>subtotal</dt><dd>' + rp(row.subtotal) + '</dd></div>' +
+      '<div><dt>tax</dt><dd>' + rp(row.tax) + '</dd></div>' +
+      '<div><dt>total</dt><dd>' + rp(row.total) + '</dd></div>' +
+      '<div><dt>currency</dt><dd>' + row.currency + '</dd></div>' +
+    '</dl>';
+}
+
+async function loadState() {
+  const s = await (await fetch("/api/state")).json();
+  document.getElementById("ledger").innerHTML = s.ledger.length
+    ? "<table><thead><tr><th>invoice</th><th>po</th><th>subtotal</th><th>tax</th><th>total</th><th>served model</th><th>cost</th></tr></thead><tbody>" +
+      s.ledger.map(r => "<tr><td class='num'>" + r.invoice_id + "</td><td class='num'>" + r.po + "</td><td class='num'>" + rp(r.subtotal) +
+        "</td><td class='num'>" + rp(r.tax) + "</td><td class='num'>" + rp(r.total) + "</td><td class='num'>" +
+        (r.served_model ? r.served_model.split("/").pop() : "—") + "</td><td class='num'>" + usd(r.cost_microusd) + "</td></tr>").join("") +
+      "</tbody></table>"
+    : '<p class="empty">Nothing booked yet.</p>';
+  document.getElementById("review").innerHTML = s.review.length
+    ? "<table><thead><tr><th>invoice</th><th>po</th><th>why</th><th>attempts</th></tr></thead><tbody>" +
+      s.review.map(r => "<tr><td class='num'>" + (r.invoice_id || "—") + "</td><td class='num'>" + (r.po || "—") +
+        "</td><td>" + r.reason + "</td><td class='num'>" + r.attempts + "</td></tr>").join("") +
+      "</tbody></table>"
+    : '<p class="empty">Nothing in review.</p>';
+}
+
+function attemptsHtml(attempts) {
+  if (!attempts || !attempts.length) return "";
+  return '<h2>What the model did</h2><ol class="timeline">' + attempts.map(a => {
+    const failed = a.checks.filter(c => c.state !== "passed");
+    const label = a.status === "passed" ? "Accepted" : a.status === "rejected" ? "Rejected" : a.status;
+    const decision = { retry: "asked again", accept: "accepted", deny: "refused, no retry", escalate: "sent to a human, no retry" }[a.decision] || a.decision || "";
+    return "<li><span class='n'>" + a.attempt + "</span>" +
+      "<div class='t'>Attempt " + a.attempt + " — " + label + (decision ? " <span class='hint'>(" + decision + ")</span>" : "") + "</div>" +
+      (failed.length ? "<p class='why'>" + failed.map(c => c.message || c.rule_id).join(" ") + "</p>" : "") +
+      "<div class='meta'>served " + (a.served_model ? a.served_model.split("/").pop() : "—") +
+        " · reserved " + usd(a.reservation_microusd) + " · cost " + usd(a.cost_microusd) + " " + a.cost_status + "</div>" +
+      (a.output_preview ? "<details><summary>What the AI said</summary><pre>" + a.output_preview + "</pre></details>" : "") +
+      (failed.length ? "<details><summary>Which checks failed (" + failed.length + ")</summary><pre>" +
+        failed.map(c => c.rule_id + " — " + (c.message || "")).join("\n") + "</pre></details>" : "") +
+      "</li>";
+  }).join("") + "</ol>";
+}
+
+async function boot() {
+  samples = await (await fetch("/api/samples")).json();
+  document.getElementById("samples").innerHTML = samples.map((s, i) =>
+    "<button class='sample" + (i === 0 ? " on" : "") + "' data-i='" + i + "'><b>" + s.label + "</b><span>" + s.note + "</span></button>"
+  ).join("");
+  document.querySelectorAll(".sample").forEach(b => b.onclick = () => {
+    current = Number(b.dataset.i);
+    document.querySelectorAll(".sample").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    textEl.value = samples[current].text;
+    loadPo();
+  });
+  textEl.value = samples[0].text;
+  textEl.addEventListener("input", loadPo);
+  loadPo();
+  loadState();
+}
+
+document.getElementById("go").onclick = async () => {
+  const btn = document.getElementById("go");
+  btn.disabled = true;
+  out.innerHTML = '<div class="out"><p class="detail">Asking the model…</p></div>';
+  try {
+    const d = await (await fetch("/api/intake", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: textEl.value }),
+    })).json();
+    const tone = d.status === "verified" ? "ok" : d.status === "review" ? "warn" : "bad";
+    const icon = d.status === "verified" ? "✓" : d.status === "review" ? "!" : "⛔";
+    let html = '<div class="out"><div class="head ' + tone + '"><span class="icon">' + icon + "</span><span>" + d.headline + "</span></div>" +
+      '<p class="detail">' + d.detail + "</p>";
+    if (d.result) {
+      html += '<h2>The answer we booked</h2><dl class="facts">' +
+        "<div><dt>invoice</dt><dd>" + d.result.invoice_id + "</dd></div>" +
+        "<div><dt>currency</dt><dd>" + d.result.currency + "</dd></div>" +
+        "<div><dt>subtotal</dt><dd>" + rp(d.result.subtotal) + "</dd></div>" +
+        "<div><dt>tax</dt><dd>" + rp(d.result.tax) + "</dd></div>" +
+        "<div><dt>total</dt><dd>" + rp(d.result.total) + "</dd></div></dl>";
+    }
+    if (d.failure) {
+      html += '<h2>Why it stopped</h2><p class="detail"><span class="pill">' + d.failure.code + "</span> " +
+        (d.failure.failed_rule_ids || []).join(", ") + "</p>";
+    }
+    html += attemptsHtml(d.attempts);
+    if (d.receipt) {
+      html += '<div class="receipt">receipt · ' + d.receipt.runId + " · attempts " + d.receipt.attempts +
+        " · reserved " + d.receipt.reservedUsd + " · cost " + d.receipt.costUsd + " (" + d.receipt.costStatus + ") · " +
+        (d.receipt.durationMs ?? "—") + " ms</div>";
+    }
+    html += "</div>";
+    out.innerHTML = html;
+    loadState();
+  } catch (e) {
+    out.innerHTML = '<div class="out"><div class="head bad"><span class="icon">!</span><span>Request failed</span></div>' +
+      '<p class="detail">' + String(e.message || e) + "</p></div>";
+  }
+  btn.disabled = false;
+};
+
+fetch("/api/contract").then(r => r.json()).then(c => {
+  document.getElementById("dev").innerHTML =
+    "<p class='note'>The contract is immutable and registered once: <b>" + c.id + "@" + c.version +
+    "</b> · hash " + (c.hash || "").slice(0, 16) + "…</p><pre>" + JSON.stringify(c.definition || c, null, 2) + "</pre>";
+}).catch(() => {});
+
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+{
+  "id": "invoice.extract",
+  "version": 1,
+  "task": "Extract the invoice fields exactly. If the subtotal is not printed, sum the line items. If the tax is not printed, compute tax = round(subtotal * rate / 100), rounding half up. total = subtotal + tax. Amounts are integers in minor units of the declared currency (IDR: whole rupiah; USD/EUR: cents). Return one JSON object only, no prose, no markdown fences.",
+  "outputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "invoice_id",
+      "subtotal",
+      "tax",
+      "total",
+      "currency"
+    ],
+    "properties": {
+      "invoice_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "subtotal": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000000000000
+      },
+      "tax": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000000000000
+      },
+      "total": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000000000000
+      },
+      "currency": {
+        "type": "string",
+        "enum": [
+          "IDR",
+          "USD",
+          "EUR"
+        ]
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "balanced_total",
+      "kind": "cel",
+      "expr": "output.total == output.subtotal + output.tax",
+      "message": "Total must equal subtotal plus tax",
+      "class": "consistency"
+    },
+    {
+      "id": "invoice_id_present",
+      "kind": "cel",
+      "expr": "size(output.invoice_id) > 0",
+      "message": "Invoice ID is required and must not be empty.",
+      "class": "source"
+    },
+    {
+      "id": "source_invoice_id",
+      "kind": "cel",
+      "expr": "output.invoice_id == trusted.source.invoice_id",
+      "message": "Invoice ID must be the invoice number printed on the document, not the PO or reference number.",
+      "class": "source"
+    },
+    {
+      "id": "source_subtotal",
+      "kind": "cel",
+      "expr": "output.subtotal == trusted.source.subtotal",
+      "message": "Subtotal must equal the sum of every line item in the document. Re-add all line items one at a time and check the total again.",
+      "class": "source"
+    },
+    {
+      "id": "source_tax",
+      "kind": "cel",
+      "expr": "output.tax == trusted.source.tax",
+      "message": "Tax must equal round(subtotal * printed tax rate / 100), rounding half up.",
+      "class": "source"
+    },
+    {
+      "id": "source_total",
+      "kind": "cel",
+      "expr": "output.total == trusted.source.total",
+      "message": "Total must equal subtotal + tax.",
+      "class": "source"
+    },
+    {
+      "id": "source_currency",
+      "kind": "cel",
+      "expr": "output.currency == trusted.source.currency",
+      "message": "Currency must match the currency printed on the document (IDR, USD or EUR).",
+      "class": "source"
+    }
+  ],
+  "policy": {
+    "maxAttempts": 3,
+    "maxDurationMs": 30000,
+    "maxCostMicrousd": 100000,
+    "maxOutputTokens": 512,
+    "retryOn": [
+      "schema_invalid",
+      "rule_failed",
+      "provider_transient"
+    ],
+    "fallbackModel": null,
+    "budgetPolicy": "strict"
+  }
+}

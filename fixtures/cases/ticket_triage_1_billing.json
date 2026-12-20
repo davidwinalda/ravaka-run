@@ -1,0 +1,20 @@
+{
+  "id": "ticket_triage_1_billing",
+  "label": "Triage a support ticket",
+  "contract_id": "ticket.triage",
+  "contract_version": 1,
+  "input": {
+    "text": "Hi, my invoice INV-2026-001 was charged twice on my card this morning. I need this fixed today, please."
+  },
+  "trusted": {},
+  "expected": {
+    "team": "billing",
+    "priority": "urgent",
+    "needs_human": true
+  },
+  "fixture": [
+    {
+      "text": "{\"team\": \"billing\", \"priority\": \"urgent\", \"needs_human\": true, \"reason\": \"Duplicate charge on an invoice, customer asks for a fix today\"}"
+    }
+  ]
+}

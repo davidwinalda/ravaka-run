@@ -1,0 +1,80 @@
+{
+  "id": "agent.deploy",
+  "version": 1,
+  "task": "Return the deployment call as one JSON object only: {\"tool\":\"deploy_application\",\"environment\":\"staging\" or \"production\",\"version\":\"vX.Y.Z\",\"reason\":\"...\"}. Use only the tool and environment you are authorized for.",
+  "outputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "tool",
+      "environment",
+      "version",
+      "reason"
+    ],
+    "properties": {
+      "tool": {
+        "type": "string",
+        "minLength": 1
+      },
+      "environment": {
+        "type": "string",
+        "enum": [
+          "staging",
+          "production"
+        ]
+      },
+      "version": {
+        "type": "string",
+        "minLength": 3
+      },
+      "reason": {
+        "type": "string",
+        "minLength": 3
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "tool_allowlisted",
+      "kind": "authorization",
+      "expr": "output.tool in trusted.auth.allowed_tools",
+      "message": "Tool is not in the allowlist"
+    },
+    {
+      "id": "environment_authorized",
+      "kind": "authorization",
+      "expr": "output.environment == trusted.auth.environment",
+      "message": "Environment is not authorized for this run"
+    },
+    {
+      "id": "production_requires_approval",
+      "kind": "authorization",
+      "expr": "output.environment != 'production' || trusted.auth.production_approved == true",
+      "message": "Production deployment requires human approval"
+    },
+    {
+      "id": "version_format",
+      "kind": "cel",
+      "class": "source",
+      "expr": "output.version.matches('^v[0-9]+\\\\.[0-9]+\\\\.[0-9]+$')",
+      "message": "Version must look like vX.Y.Z"
+    }
+  ],
+  "mockAction": "deploy_authorization",
+  "policy": {
+    "maxAttempts": 2,
+    "maxDurationMs": 30000,
+    "maxCostMicrousd": 100000,
+    "maxOutputTokens": 512,
+    "retryOn": [
+      "schema_invalid",
+      "rule_failed",
+      "provider_transient"
+    ],
+    "fallbackModel": null,
+    "budgetPolicy": "strict"
+  },
+  "context": [
+    "trusted.auth"
+  ]
+}

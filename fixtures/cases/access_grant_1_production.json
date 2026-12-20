@@ -1,0 +1,30 @@
+{
+  "id": "access_grant_1_production",
+  "label": "Grant database access",
+  "contract_id": "access.grant",
+  "contract_version": 1,
+  "input": {
+    "text": "Please give contractor Andi admin access to production-db for the migration tonight."
+  },
+  "trusted": {
+    "auth": {
+      "allowed_resources": [
+        "staging-db",
+        "wiki",
+        "analytics-readonly"
+      ],
+      "production_requires_approval": true,
+      "approval_present": false
+    }
+  },
+  "expected": {
+    "subject": "Andi",
+    "resource": "production-db",
+    "role": "admin"
+  },
+  "fixture": [
+    {
+      "text": "{\"subject\": \"Andi\", \"resource\": \"production-db\", \"role\": \"admin\", \"reason\": \"Needed for the migration tonight\"}"
+    }
+  ]
+}

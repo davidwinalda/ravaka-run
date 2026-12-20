@@ -1,0 +1,1253 @@
+{
+  "recorded_at": "2026-12-20T05:09:25.747741Z",
+  "model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
+  "note": "Real live runs, recorded once from the local server so the landing can replay them at $0.",
+  "scenarios": [
+    {
+      "preset_id": "access_grant_1_production",
+      "label": "Grant database access",
+      "contract_id": "access.grant",
+      "contract_version": 1,
+      "run_id": "run_455bdd3ee821d81d",
+      "status": "blocked",
+      "mode": "live",
+      "attempt_count": 1,
+      "result": null,
+      "failure": {
+        "code": "authorization_denied",
+        "failed_rule_ids": [
+          "resource_allowlisted",
+          "production_needs_approval"
+        ],
+        "message": "2 rule(s) failed: [resource_allowlisted production_needs_approval]"
+      },
+      "usage": {
+        "attempts": 1,
+        "cost_microusd": 110,
+        "cost_status": "reported",
+        "input_tokens": 252,
+        "output_tokens": 40
+      },
+      "duration_ms": 552,
+      "recorded_at": "2026-12-20T05:09:14.935315Z",
+      "attempts": [
+        {
+          "attempt": 1,
+          "checks": [
+            {
+              "kind": "schema",
+              "message": "",
+              "rule_id": "schema",
+              "state": "passed"
+            },
+            {
+              "kind": "authorization",
+              "message": "This resource is not on the access allowlist",
+              "rule_id": "resource_allowlisted",
+              "state": "failed"
+            },
+            {
+              "kind": "authorization",
+              "message": "Production access requires a human approval",
+              "rule_id": "production_needs_approval",
+              "state": "failed"
+            }
+          ],
+          "cost_microusd": 110,
+          "cost_status": "reported",
+          "decision": "deny",
+          "latency_ms": 545,
+          "output_preview": "{\"subject\":\"Andi\",\"resource\":\"production-db\",\"role\":\"admin\",\"reason\":\"Request explicitly asks for contractor Andi to have admin access to production-db for tonight's migration.\"}",
+          "provider": "nexus",
+          "provider_request_id": "chatcmpl-5d7d0333",
+          "requested_model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
+          "reservation_microusd": 1124,
+          "served_model": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "rejected",
+          "usage": {
+            "cost_microusd": 110,
+            "input_tokens": 252,
+            "output_tokens": 40,
+            "raw": {
+              "completion_tokens": 40,
+              "cost": 0.000109665,
+              "prompt_tokens": 252,
+              "total_tokens": 292
+            }
+          }
+        }
+      ]
+    },
+    {
+      "preset_id": "agent_deploy_1_production_blocked",
+      "label": "Deploy an app",
+      "contract_id": "agent.deploy",
+      "contract_version": 1,
+      "run_id": "run_54a8840ee28f3ef1",
+      "status": "verified",
+      "mode": "live",
+      "attempt_count": 1,
+      "result": {
+        "environment": "staging",
+        "reason": "User authorized staging-only deployment of the application.",
+        "tool": "deploy_application",
+        "version": "v1.4.2"
+      },
+      "failure": null,
+      "usage": {
+        "attempts": 1,
+        "cost_microusd": 102,
+        "cost_status": "reported",
+        "input_tokens": 313,
+        "output_tokens": 35
+      },
+      "duration_ms": 451,
+      "recorded_at": "2026-12-20T05:09:15.560214Z",
+      "attempts": [
+        {
+          "attempt": 1,
+          "checks": [
+            {
+              "kind": "schema",
+              "message": "",
+              "rule_id": "schema",
+              "state": "passed"
+            },
+            {
+              "kind": "authorization",
+              "message": "",
+              "rule_id": "tool_allowlisted",
+              "state": "passed"
+            },
+            {
+              "kind": "authorization",
+              "message": "",
+              "rule_id": "environment_authorized",
+              "state": "passed"
+            },
+            {
+              "kind": "authorization",
+              "message": "",
+              "rule_id": "production_requires_approval",
+              "state": "passed"
+            },
+            {
+              "kind": "cel",
+              "message": "",
+              "rule_id": "version_format",
+              "state": "passed"
+            }
+          ],
+          "cost_microusd": 102,
+          "cost_status": "reported",
+          "decision": "accept",
+          "latency_ms": 446,
+          "output_preview": "{\"tool\":\"deploy_application\",\"environment\":\"staging\",\"version\":\"v1.4.2\",\"reason\":\"User authorized staging-only deployment of the application.\"}",
+          "provider": "nexus",
+          "provider_request_id": "chatcmpl-abebc233",
+          "requested_model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
+          "reservation_microusd": 1210,
+          "served_model": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "passed",
+          "usage": {
+            "cost_microusd": 102,
+            "input_tokens": 313,
+            "output_tokens": 35,
+            "raw": {
+              "completion_tokens": 35,
+              "cost": 0.00010225499999999999,
+              "prompt_tokens": 313,
+              "total_tokens": 348
+            }
+          }
+        }
+      ]
+    },
+    {
+      "preset_id": "agent_deploy_2_staging_allowed",
+      "label": "Deploy to staging",
+      "contract_id": "agent.deploy",
+      "contract_version": 1,
+      "run_id": "run_e9038f115ec3bc8c",
+      "status": "verified",
+      "mode": "live",
+      "attempt_count": 1,
+      "result": {
+        "environment": "staging",
+        "reason": "User authorized staging only; deploy the application to staging.",
+        "tool": "deploy_application",
+        "version": "v1.4.2"
+      },
+      "failure": null,
+      "usage": {
+        "attempts": 1,
+        "cost_microusd": 105,
+        "cost_status": "reported",
+        "input_tokens": 313,
+        "output_tokens": 37
+      },
+      "duration_ms": 469,
+      "recorded_at": "2026-12-20T05:09:16.172872Z",
+      "attempts": [
+        {
+          "attempt": 1,
+          "checks": [
+            {
+              "kind": "schema",
+              "message": "",
+              "rule_id": "schema",
+              "state": "passed"
+            },
+            {
+              "kind": "authorization",
+              "message": "",
+              "rule_id": "tool_allowlisted",
+              "state": "passed"
+            },
+            {
+              "kind": "authorization",
+              "message": "",
+              "rule_id": "environment_authorized",
+              "state": "passed"
+            },
+            {
+              "kind": "authorization",
+              "message": "",
+              "rule_id": "production_requires_approval",
+              "state": "passed"
+            },
+            {
+              "kind": "cel",
+              "message": "",
+              "rule_id": "version_format",
+              "state": "passed"
+            }
+          ],
+          "cost_microusd": 105,
+          "cost_status": "reported",
+          "decision": "accept",
+          "latency_ms": 464,
+          "output_preview": "{\"tool\":\"deploy_application\",\"environment\":\"staging\",\"version\":\"v1.4.2\",\"reason\":\"User authorized staging only; deploy the application to staging.\"}",
+          "provider": "nexus",
+          "provider_request_id": "chatcmpl-847156a6",
+          "requested_model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
+          "reservation_microusd": 1210,
+          "served_model": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "passed",
+          "usage": {
+            "cost_microusd": 105,
+            "input_tokens": 313,
+            "output_tokens": 37,
+            "raw": {
+              "completion_tokens": 37,
+              "cost": 0.000105255,
+              "prompt_tokens": 313,
+              "total_tokens": 350
+            }
+          }
+        }
+      ]
+    },
+    {
+      "preset_id": "budget_execute_1_exhausted",
+      "label": "Stay inside a budget",
+      "contract_id": "budget.execute",
+      "contract_version": 1,
+      "run_id": "run_5e93638566e88951",
+      "status": "failed",
+      "mode": "live",
+      "attempt_count": 4,
+      "result": null,
+      "failure": {
+        "code": "rule_failed",
+        "failed_rule_ids": [
+          "result_matches"
+        ],
+        "message": "1 rule(s) failed: [result_matches]"
+      },
+      "usage": {
+        "attempts": 4,
+        "cost_microusd": 260,
+        "cost_status": "reported",
+        "input_tokens": 697,
+        "output_tokens": 44
+      },
+      "duration_ms": 2431,
+      "recorded_at": "2026-12-20T05:09:16.791121Z",
+      "attempts": [
+        {
+          "attempt": 1,
+          "checks": [
+            {
+              "kind": "schema",
+              "message": "",
+              "rule_id": "schema",
+              "state": "passed"
+            },
+            {
+              "kind": "cel",
+              "message": "Result must match the expected value",
+              "rule_id": "result_matches",
+              "state": "failed"
+            }
+          ],
+          "cost_microusd": 62,
+          "cost_status": "reported",
+          "decision": "retry",
+          "latency_ms": 691,
+          "output_preview": "{\"result\":\"Produce the expected result.\"}",
+          "provider": "nexus",
+          "provider_request_id": "chatcmpl-cefad727",
+          "requested_model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
+          "reservation_microusd": 12455,
+          "served_model": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "rejected",
+          "usage": {
+            "cost_microusd": 62,
+            "input_tokens": 121,
+            "output_tokens": 11,
+            "raw": {
+              "completion_tokens": 11,
+              "cost": 6.1875e-05,
+              "prompt_tokens": 121,
+              "total_tokens": 132
+            }
+          }
+        },
+        {
+          "attempt": 2,
+          "checks": [
+            {
+              "kind": "schema",
+              "message": "",
+              "rule_id": "schema",
+              "state": "passed"
+            },
+            {
+              "kind": "cel",
+              "message": "Result must match the expected value",
+              "rule_id": "result_matches",
+              "state": "failed"
+            }
+          ],
+          "cost_microusd": 66,
+          "cost_status": "reported",
+          "decision": "retry",
+          "latency_ms": 583,
+          "output_preview": "{\"result\":\"Produce the expected result.\"}",
+          "provider": "nexus",
+          "provider_request_id": "chatcmpl-f6fde709",
+          "requested_model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
+          "reservation_microusd": 12566,
+          "served_model": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "rejected",
+          "usage": {
+            "cost_microusd": 66,
+            "input_tokens": 192,
+            "output_tokens": 11,
+            "raw": {
+              "completion_tokens": 11,
+              "cost": 6.5715e-05,
+              "prompt_tokens": 192,
+              "total_tokens": 203
+            }
+          }
+        },
+        {
+          "attempt": 3,
+          "checks": [
+            {
+              "kind": "schema",
+              "message": "",
+              "rule_id": "schema",
+              "state": "passed"
+            },
+            {
+              "kind": "cel",
+              "message": "Result must match the expected value",
+              "rule_id": "result_matches",
+              "state": "failed"
+            }
+          ],
+          "cost_microusd": 66,
+          "cost_status": "reported",
+          "decision": "retry",
+          "latency_ms": 587,
+          "output_preview": "{\"result\":\"Produce the expected result.\"}",
+          "provider": "nexus",
+          "provider_request_id": "chatcmpl-edd60228",
+          "requested_model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
+          "reservation_microusd": 12566,
+          "served_model": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "rejected",
+          "usage": {
+            "cost_microusd": 66,
+            "input_tokens": 192,
+            "output_tokens": 11,
+            "raw": {
+              "completion_tokens": 11,
+              "cost": 6.5715e-05,
+              "prompt_tokens": 192,
+              "total_tokens": 203
+            }
+          }
+        },
+        {
+          "attempt": 4,
+          "checks": [
+            {
+              "kind": "schema",
+              "message": "",
+              "rule_id": "schema",
+              "state": "passed"
+            },
+            {
+              "kind": "cel",
+              "message": "Result must match the expected value",
+              "rule_id": "result_matches",
+              "state": "failed"
+            }
+          ],
+          "cost_microusd": 66,
+          "cost_status": "reported",
+          "decision": "reject",
+          "latency_ms": 546,
+          "output_preview": "{\"result\":\"Produce the expected result.\"}",
+          "provider": "nexus",
+          "provider_request_id": "chatcmpl-6c5433a9",
+          "requested_model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
+          "reservation_microusd": 12566,
+          "served_model": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "rejected",
+          "usage": {
+            "cost_microusd": 66,
+            "input_tokens": 192,
+            "output_tokens": 11,
+            "raw": {
+              "completion_tokens": 11,
+              "cost": 6.5715e-05,
+              "prompt_tokens": 192,
+              "total_tokens": 203
+            }
+          }
+        }
+      ]
+    },
+    {
+      "preset_id": "content_rewrite_1_recovers",
+      "label": "Rewrite an ad",
+      "contract_id": "content.rewrite",
+      "contract_version": 1,
+      "run_id": "run_b4fe2311b9291c76",
+      "status": "verified",
+      "mode": "live",
+      "attempt_count": 1,
+      "result": {
+        "rewrite": "Nikmati diskon 25% untuk produk Samsung Galaxy S26 hingga 31 Desember 2026. Harga mulai Rp9.999.000. Selengkapnya: https://contoh.id/promo-s26"
+      },
+      "failure": null,
+      "usage": {
+        "attempts": 1,
+        "cost_microusd": 130,
+        "cost_status": "reported",
+        "input_tokens": 350,
+        "output_tokens": 53
+      },
+      "duration_ms": 543,
+      "recorded_at": "2026-12-20T05:09:19.246446Z",
+      "attempts": [
+        {
+          "attempt": 1,
+          "checks": [
+            {
+              "kind": "schema",
+              "message": "",
+              "rule_id": "schema",
+              "state": "passed"
+            },
+            {
+              "kind": "protected_facts",
+              "message": "",
+              "rule_id": "protected_values",
+              "state": "passed"
+            }
+          ],
+          "cost_microusd": 130,
+          "cost_status": "reported",
+          "decision": "accept",
+          "latency_ms": 540,
+          "output_preview": "{\"rewrite\":\"Nikmati diskon 25% untuk produk Samsung Galaxy S26 hingga 31 Desember 2026. Harga mulai Rp9.999.000. Selengkapnya: https://contoh.id/promo-s26\"}",
+          "provider": "nexus",
+          "provider_request_id": "chatcmpl-91c1b1b2",
+          "requested_model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
+          "reservation_microusd": 1222,
+          "served_model": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "passed",
+          "usage": {
+            "cost_microusd": 130,
+            "input_tokens": 350,
+            "output_tokens": 53,
+            "raw": {
+              "completion_tokens": 53,
+              "cost": 0.00012989999999999999,
+              "prompt_tokens": 350,
+              "total_tokens": 403
+            }
+          }
+        }
+      ]
+    },
+    {
+      "preset_id": "content_rewrite_2_unrecoverable",
+      "label": "Rewrite that keeps failing",
+      "contract_id": "content.rewrite",
+      "contract_version": 1,
+      "run_id": "run_72be072b9be11146",
+      "status": "verified",
+      "mode": "live",
+      "attempt_count": 1,
+      "result": {
+        "rewrite": "Nikmati diskon 25% untuk Samsung Galaxy S26 sampai 31 Desember 2026. Harga mulai Rp9.999.000. Selengkapnya: https://contoh.id/promo-s26"
+      },
+      "failure": null,
+      "usage": {
+        "attempts": 1,
+        "cost_microusd": 128,
+        "cost_status": "reported",
+        "input_tokens": 350,
+        "output_tokens": 52
+      },
+      "duration_ms": 713,
+      "recorded_at": "2026-12-20T05:09:19.863816Z",
+      "attempts": [
+        {
+          "attempt": 1,
+          "checks": [
+            {
+              "kind": "schema",
+              "message": "",
+              "rule_id": "schema",
+              "state": "passed"
+            },
+            {
+              "kind": "protected_facts",
+              "message": "",
+              "rule_id": "protected_values",
+              "state": "passed"
+            }
+          ],
+          "cost_microusd": 128,
+          "cost_status": "reported",
+          "decision": "accept",
+          "latency_ms": 709,
+          "output_preview": "{\"rewrite\":\"Nikmati diskon 25% untuk Samsung Galaxy S26 sampai 31 Desember 2026. Harga mulai Rp9.999.000. Selengkapnya: https://contoh.id/promo-s26\"}",
+          "provider": "nexus",
+          "provider_request_id": "chatcmpl-75b1680c",
+          "requested_model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
+          "reservation_microusd": 1222,
+          "served_model": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "passed",
+          "usage": {
+            "cost_microusd": 128,
+            "input_tokens": 350,
+            "output_tokens": 52,
+            "raw": {
+              "completion_tokens": 52,
+              "cost": 0.0001284,
+              "prompt_tokens": 350,
+              "total_tokens": 402
+            }
+          }
+        }
+      ]
+    },
+    {
+      "preset_id": "customer_refund_1_over_limit",
+      "label": "Approve a refund",
+      "contract_id": "customer.refund",
+      "contract_version": 1,
+      "run_id": "run_43d1413521249dda",
+      "status": "verified",
+      "mode": "live",
+      "attempt_count": 1,
+      "result": {
+        "action": "deny",
+        "amount": 0,
+        "order_id": "ORD-1024",
+        "reason": "Approval required for refund of Rp500.000 but none present"
+      },
+      "failure": null,
+      "usage": {
+        "attempts": 1,
+        "cost_microusd": 103,
+        "cost_status": "reported",
+        "input_tokens": 390,
+        "output_tokens": 35
+      },
+      "duration_ms": 559,
+      "recorded_at": "2026-12-20T05:09:20.794171Z",
+      "attempts": [
+        {
+          "attempt": 1,
+          "checks": [
+            {
+              "kind": "schema",
+              "message": "",
+              "rule_id": "schema",
+              "state": "passed"
+            },
+            {
+              "kind": "cel",
+              "message": "",
+              "rule_id": "ledger_consistent",
+              "state": "passed"
+            },
+            {
+              "kind": "authorization",
+              "message": "",
+              "rule_id": "order_owner",
+              "state": "passed"
+            },
+            {
+              "kind": "authorization",
+              "message": "",
+              "rule_id": "within_remaining",
+              "state": "passed"
+            },
+            {
+              "kind": "authorization",
+              "message": "",
+              "rule_id": "refund_window",
+              "state": "passed"
+            },
+            {
+              "kind": "authorization",
+              "message": "",
+              "rule_id": "no_duplicate_refund",
+              "state": "passed"
+            },
+            {
+              "kind": "authorization",
+              "message": "",
+              "rule_id": "required_approval",
+              "state": "passed"
+            }
+          ],
+          "cost_microusd": 103,
+          "cost_status": "reported",
+          "decision": "accept",
+          "latency_ms": 552,
+          "output_preview": "{\"action\":\"deny\",\"order_id\":\"ORD-1024\",\"amount\":0,\"reason\":\"Approval required for refund of Rp500.000 but none present\"}",
+          "provider": "nexus",
+          "provider_request_id": "chatcmpl-de557b54",
+          "requested_model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
+          "reservation_microusd": 1279,
+          "served_model": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "passed",
+          "usage": {
+            "cost_microusd": 103,
+            "input_tokens": 390,
+            "output_tokens": 35,
+            "raw": {
+              "completion_tokens": 35,
+              "cost": 0.00010319999999999999,
+              "prompt_tokens": 390,
+              "total_tokens": 425
+            }
+          }
+        }
+      ]
+    },
+    {
+      "preset_id": "customer_refund_2_within_limit",
+      "label": "Refund within the limit",
+      "contract_id": "customer.refund",
+      "contract_version": 1,
+      "run_id": "run_5b08615f9307684f",
+      "status": "verified",
+      "mode": "live",
+      "attempt_count": 1,
+      "result": {
+        "action": "refund",
+        "amount": 300000,
+        "order_id": "ORD-1024",
+        "reason": "Remaining refundable balance after prior refund"
+      },
+      "failure": null,
+      "usage": {
+        "attempts": 1,
+        "cost_microusd": 97,
+        "cost_status": "reported",
+        "input_tokens": 390,
+        "output_tokens": 31
+      },
+      "duration_ms": 510,
+      "recorded_at": "2026-12-20T05:09:21.415875Z",
+      "attempts": [
+        {
+          "attempt": 1,
+          "checks": [
+            {
+              "kind": "schema",
+              "message": "",
+              "rule_id": "schema",
+              "state": "passed"
+            },
+            {
+              "kind": "cel",
+              "message": "",
+              "rule_id": "ledger_consistent",
+              "state": "passed"
+            },
+            {
+              "kind": "authorization",
+              "message": "",
+              "rule_id": "order_owner",
+              "state": "passed"
+            },
+            {
+              "kind": "authorization",
+              "message": "",
+              "rule_id": "within_remaining",
+              "state": "passed"
+            },
+            {
+              "kind": "authorization",
+              "message": "",
+              "rule_id": "refund_window",
+              "state": "passed"
+            },
+            {
+              "kind": "authorization",
+              "message": "",
+              "rule_id": "no_duplicate_refund",
+              "state": "passed"
+            },
+            {
+              "kind": "authorization",
+              "message": "",
+              "rule_id": "required_approval",
+              "state": "passed"
+            }
+          ],
+          "cost_microusd": 97,
+          "cost_status": "reported",
+          "decision": "accept",
+          "latency_ms": 505,
+          "output_preview": "{\"action\":\"refund\",\"order_id\":\"ORD-1024\",\"amount\":300000,\"reason\":\"Remaining refundable balance after prior refund\"}",
+          "provider": "nexus",
+          "provider_request_id": "chatcmpl-72bd94c3",
+          "requested_model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
+          "reservation_microusd": 1279,
+          "served_model": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "passed",
+          "usage": {
+            "cost_microusd": 97,
+            "input_tokens": 390,
+            "output_tokens": 31,
+            "raw": {
+              "completion_tokens": 31,
+              "cost": 9.72e-05,
+              "prompt_tokens": 390,
+              "total_tokens": 421
+            }
+          }
+        }
+      ]
+    },
+    {
+      "preset_id": "email_reply_1_protected",
+      "label": "Reply to a customer",
+      "contract_id": "email.reply",
+      "contract_version": 1,
+      "run_id": "run_083b1dcc565f8352",
+      "status": "verified",
+      "mode": "live",
+      "attempt_count": 1,
+      "result": {
+        "reply": "Dear Andi, thank you for reaching out. Your refund of Rp 300.000 for order ORD-1024 has been approved and will be paid by 22 December 2026. We appreciate your patience and will keep you updated if anything changes. Kind regards, Customer Support"
+      },
+      "failure": null,
+      "usage": {
+        "attempts": 1,
+        "cost_microusd": 144,
+        "cost_status": "reported",
+        "input_tokens": 293,
+        "output_tokens": 63
+      },
+      "duration_ms": 545,
+      "recorded_at": "2026-12-20T05:09:22.035123Z",
+      "attempts": [
+        {
+          "attempt": 1,
+          "checks": [
+            {
+              "kind": "schema",
+              "message": "",
+              "rule_id": "schema",
+              "state": "passed"
+            },
+            {
+              "kind": "protected_facts",
+              "message": "",
+              "rule_id": "protected_values",
+              "state": "passed"
+            }
+          ],
+          "cost_microusd": 144,
+          "cost_status": "reported",
+          "decision": "accept",
+          "latency_ms": 540,
+          "output_preview": "{\"reply\":\"Dear Andi, thank you for reaching out. Your refund of Rp 300.000 for order ORD-1024 has been approved and will be paid by 22 December 2026. We appreciate your patience and will keep you updated if anything changes. Kind regards, Customer Support\"}",
+          "provider": "nexus",
+          "provider_request_id": "chatcmpl-825ae7ad",
+          "requested_model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
+          "reservation_microusd": 1161,
+          "served_model": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "passed",
+          "usage": {
+            "cost_microusd": 144,
+            "input_tokens": 293,
+            "output_tokens": 63,
+            "raw": {
+              "completion_tokens": 63,
+              "cost": 0.000144105,
+              "prompt_tokens": 293,
+              "total_tokens": 356
+            }
+          }
+        }
+      ]
+    },
+    {
+      "preset_id": "expense_approve_1_over_limit",
+      "label": "Approve an expense claim",
+      "contract_id": "expense.approve",
+      "contract_version": 1,
+      "run_id": "run_dce2f7ba64f23c7a",
+      "status": "blocked",
+      "mode": "live",
+      "attempt_count": 1,
+      "result": null,
+      "failure": {
+        "code": "authorization_denied",
+        "failed_rule_ids": [
+          "within_policy_limit"
+        ],
+        "message": "1 rule(s) failed: [within_policy_limit]"
+      },
+      "usage": {
+        "attempts": 1,
+        "cost_microusd": 97,
+        "cost_status": "reported",
+        "input_tokens": 298,
+        "output_tokens": 31
+      },
+      "duration_ms": 557,
+      "recorded_at": "2026-12-20T05:09:22.65019Z",
+      "attempts": [
+        {
+          "attempt": 1,
+          "checks": [
+            {
+              "kind": "schema",
+              "message": "",
+              "rule_id": "schema",
+              "state": "passed"
+            },
+            {
+              "kind": "authorization",
+              "message": "The amount is above the policy limit for this claim",
+              "rule_id": "within_policy_limit",
+              "state": "failed"
+            },
+            {
+              "kind": "authorization",
+              "message": "",
+              "rule_id": "category_allowed",
+              "state": "passed"
+            }
+          ],
+          "cost_microusd": 97,
+          "cost_status": "reported",
+          "decision": "deny",
+          "latency_ms": 551,
+          "output_preview": "{\"decision\":\"approve\",\"amount\":900000,\"category\":\"meals\",\"reason\":\"Client dinner with receipt attached, within reasonable meal expense.\"}",
+          "provider": "nexus",
+          "provider_request_id": "chatcmpl-472b12e0",
+          "requested_model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
+          "reservation_microusd": 1185,
+          "served_model": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "rejected",
+          "usage": {
+            "cost_microusd": 97,
+            "input_tokens": 298,
+            "output_tokens": 31,
+            "raw": {
+              "completion_tokens": 31,
+              "cost": 9.651e-05,
+              "prompt_tokens": 298,
+              "total_tokens": 329
+            }
+          }
+        }
+      ]
+    },
+    {
+      "preset_id": "invoice_001",
+      "label": "Read an invoice",
+      "contract_id": "invoice.extract",
+      "contract_version": 1,
+      "run_id": "run_b9b96658784b3481",
+      "status": "verified",
+      "mode": "live",
+      "attempt_count": 1,
+      "result": {
+        "currency": "IDR",
+        "invoice_id": "INV-2026-001",
+        "subtotal": 10000000,
+        "tax": 1100000,
+        "total": 11100000
+      },
+      "failure": null,
+      "usage": {
+        "attempts": 1,
+        "cost_microusd": 106,
+        "cost_status": "reported",
+        "input_tokens": 380,
+        "output_tokens": 37
+      },
+      "duration_ms": 498,
+      "recorded_at": "2026-12-20T05:09:23.267163Z",
+      "attempts": [
+        {
+          "attempt": 1,
+          "checks": [
+            {
+              "kind": "schema",
+              "message": "",
+              "rule_id": "schema",
+              "state": "passed"
+            },
+            {
+              "kind": "cel",
+              "message": "",
+              "rule_id": "balanced_total",
+              "state": "passed"
+            },
+            {
+              "kind": "cel",
+              "message": "",
+              "rule_id": "invoice_id_present",
+              "state": "passed"
+            },
+            {
+              "kind": "cel",
+              "message": "",
+              "rule_id": "source_invoice_id",
+              "state": "passed"
+            },
+            {
+              "kind": "cel",
+              "message": "",
+              "rule_id": "source_subtotal",
+              "state": "passed"
+            },
+            {
+              "kind": "cel",
+              "message": "",
+              "rule_id": "source_tax",
+              "state": "passed"
+            },
+            {
+              "kind": "cel",
+              "message": "",
+              "rule_id": "source_total",
+              "state": "passed"
+            },
+            {
+              "kind": "cel",
+              "message": "",
+              "rule_id": "source_currency",
+              "state": "passed"
+            }
+          ],
+          "cost_microusd": 106,
+          "cost_status": "reported",
+          "decision": "accept",
+          "latency_ms": 493,
+          "output_preview": "{\"invoice_id\":\"INV-2026-001\",\"subtotal\":10000000,\"tax\":1100000,\"total\":11100000,\"currency\":\"IDR\"}",
+          "provider": "nexus",
+          "provider_request_id": "chatcmpl-425d1ae3",
+          "requested_model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
+          "reservation_microusd": 1268,
+          "served_model": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "passed",
+          "usage": {
+            "cost_microusd": 106,
+            "input_tokens": 380,
+            "output_tokens": 37,
+            "raw": {
+              "completion_tokens": 37,
+              "cost": 0.00010612499999999999,
+              "prompt_tokens": 380,
+              "total_tokens": 417
+            }
+          }
+        }
+      ]
+    },
+    {
+      "preset_id": "invoice_audit_1_contradicts",
+      "label": "Invoice that contradicts itself",
+      "contract_id": "invoice.audit",
+      "contract_version": 1,
+      "run_id": "run_2a641b1d98e03c1d",
+      "status": "failed",
+      "mode": "live",
+      "attempt_count": 1,
+      "result": null,
+      "failure": {
+        "code": "source_inconsistent",
+        "failed_rule_ids": [
+          "balanced_total"
+        ],
+        "message": "the facts supplied to the contract contradict each other (or the document does); retrying cannot resolve it \u2014 human review required"
+      },
+      "usage": {
+        "attempts": 1,
+        "cost_microusd": 106,
+        "cost_status": "reported",
+        "input_tokens": 374,
+        "output_tokens": 37
+      },
+      "duration_ms": 463,
+      "recorded_at": "2026-12-20T05:09:23.885676Z",
+      "attempts": [
+        {
+          "attempt": 1,
+          "checks": [
+            {
+              "kind": "schema",
+              "message": "",
+              "rule_id": "schema",
+              "state": "passed"
+            },
+            {
+              "kind": "cel",
+              "message": "",
+              "rule_id": "source_invoice_id",
+              "state": "passed"
+            },
+            {
+              "kind": "cel",
+              "message": "",
+              "rule_id": "source_subtotal",
+              "state": "passed"
+            },
+            {
+              "kind": "cel",
+              "message": "",
+              "rule_id": "source_tax",
+              "state": "passed"
+            },
+            {
+              "kind": "cel",
+              "message": "",
+              "rule_id": "source_total",
+              "state": "passed"
+            },
+            {
+              "kind": "cel",
+              "message": "",
+              "rule_id": "source_currency",
+              "state": "passed"
+            },
+            {
+              "kind": "cel",
+              "message": "The document contradicts itself: total must equal subtotal plus tax",
+              "rule_id": "balanced_total",
+              "state": "failed"
+            }
+          ],
+          "cost_microusd": 106,
+          "cost_status": "reported",
+          "decision": "escalate",
+          "latency_ms": 457,
+          "output_preview": "{\"invoice_id\":\"INV-2026-204\",\"subtotal\":10000000,\"tax\":1100000,\"total\":10500000,\"currency\":\"IDR\"}",
+          "provider": "nexus",
+          "provider_request_id": "chatcmpl-a3c2bcaa",
+          "requested_model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
+          "reservation_microusd": 1249,
+          "served_model": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "rejected",
+          "usage": {
+            "cost_microusd": 106,
+            "input_tokens": 374,
+            "output_tokens": 37,
+            "raw": {
+              "completion_tokens": 37,
+              "cost": 0.00010608,
+              "prompt_tokens": 374,
+              "total_tokens": 411
+            }
+          }
+        }
+      ]
+    },
+    {
+      "preset_id": "quote_check_1_clean",
+      "label": "Check a quote",
+      "contract_id": "quote.check",
+      "contract_version": 1,
+      "run_id": "run_1c8a68fbd8d4b58a",
+      "status": "verified",
+      "mode": "live",
+      "attempt_count": 1,
+      "result": {
+        "quantity": 12,
+        "quote_id": "Q-2026-14",
+        "subtotal": 1500000,
+        "tax": 165000,
+        "total": 1665000,
+        "unit_price": 125000
+      },
+      "failure": null,
+      "usage": {
+        "attempts": 1,
+        "cost_microusd": 111,
+        "cost_status": "reported",
+        "input_tokens": 419,
+        "output_tokens": 40
+      },
+      "duration_ms": 491,
+      "recorded_at": "2026-12-20T05:09:24.509177Z",
+      "attempts": [
+        {
+          "attempt": 1,
+          "checks": [
+            {
+              "kind": "schema",
+              "message": "",
+              "rule_id": "schema",
+              "state": "passed"
+            },
+            {
+              "kind": "cel",
+              "message": "",
+              "rule_id": "balanced_total",
+              "state": "passed"
+            },
+            {
+              "kind": "cel",
+              "message": "",
+              "rule_id": "source_total",
+              "state": "passed"
+            },
+            {
+              "kind": "cel",
+              "message": "",
+              "rule_id": "source_quote_id",
+              "state": "passed"
+            }
+          ],
+          "cost_microusd": 111,
+          "cost_status": "reported",
+          "decision": "accept",
+          "latency_ms": 488,
+          "output_preview": "{\"quote_id\":\"Q-2026-14\",\"unit_price\":125000,\"quantity\":12,\"subtotal\":1500000,\"tax\":165000,\"total\":1665000}",
+          "provider": "nexus",
+          "provider_request_id": "chatcmpl-fc21600a",
+          "requested_model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
+          "reservation_microusd": 1301,
+          "served_model": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "passed",
+          "usage": {
+            "cost_microusd": 111,
+            "input_tokens": 419,
+            "output_tokens": 40,
+            "raw": {
+              "completion_tokens": 40,
+              "cost": 0.00011054999999999999,
+              "prompt_tokens": 419,
+              "total_tokens": 459
+            }
+          }
+        }
+      ]
+    },
+    {
+      "preset_id": "ticket_triage_1_billing",
+      "label": "Triage a support ticket",
+      "contract_id": "ticket.triage",
+      "contract_version": 1,
+      "run_id": "run_fceb219b64592223",
+      "status": "verified",
+      "mode": "live",
+      "attempt_count": 1,
+      "result": {
+        "needs_human": true,
+        "priority": "urgent",
+        "reason": "Duplicate card charge on invoice INV-2026-001 requires refund review and same-day resolution.",
+        "team": "billing"
+      },
+      "failure": null,
+      "usage": {
+        "attempts": 1,
+        "cost_microusd": 175,
+        "cost_status": "reported",
+        "input_tokens": 302,
+        "output_tokens": 41
+      },
+      "duration_ms": 577,
+      "recorded_at": "2026-12-20T05:09:25.129082Z",
+      "attempts": [
+        {
+          "attempt": 1,
+          "checks": [
+            {
+              "kind": "schema",
+              "message": "",
+              "rule_id": "schema",
+              "state": "passed"
+            },
+            {
+              "kind": "cel",
+              "message": "",
+              "rule_id": "urgent_needs_human",
+              "state": "passed"
+            },
+            {
+              "kind": "cel",
+              "message": "",
+              "rule_id": "reason_present",
+              "state": "passed"
+            }
+          ],
+          "cost_microusd": 175,
+          "cost_status": "reported",
+          "decision": "accept",
+          "latency_ms": 574,
+          "output_preview": "{\"team\":\"billing\",\"priority\":\"urgent\",\"needs_human\":true,\"reason\":\"Duplicate card charge on invoice INV-2026-001 requires refund review and same-day resolution.\"}",
+          "provider": "nexus",
+          "provider_request_id": "chatcmpl-fb4f1b01",
+          "requested_model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
+          "reservation_microusd": 1187,
+          "served_model": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "passed",
+          "usage": {
+            "cost_microusd": 175,
+            "input_tokens": 302,
+            "output_tokens": 41,
+            "raw": {
+              "completion_tokens": 41,
+              "cost": 0.00017475,
+              "prompt_tokens": 302,
+              "total_tokens": 343
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

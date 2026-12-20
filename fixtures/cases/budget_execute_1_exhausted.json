@@ -1,0 +1,35 @@
+{
+  "id": "budget_execute_1_exhausted",
+  "label": "Stay inside a budget",
+  "contract_id": "budget.execute",
+  "contract_version": 1,
+  "input": {
+    "text": "Produce the expected result."
+  },
+  "trusted": {
+    "expected": {
+      "result": "OK"
+    }
+  },
+  "expected": {
+    "result": "OK"
+  },
+  "fixture": [
+    {
+      "text": "{\"result\": \"NOT OK\"}",
+      "cost_microusd": 40000
+    },
+    {
+      "text": "{\"result\": \"NOT OK\"}",
+      "cost_microusd": 40000
+    },
+    {
+      "text": "{\"result\": \"NOT OK\"}",
+      "cost_microusd": 10000
+    },
+    {
+      "text": "{\"result\": \"NOT OK\"}",
+      "cost_microusd": 10000
+    }
+  ]
+}

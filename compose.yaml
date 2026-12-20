@@ -1,0 +1,44 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      PORT: "8080"
+      DATABASE_PATH: /data/ravaka.db
+      FIXTURE_DIR: /app/fixtures
+      MODEL_PRICING_CONFIG: /app/config/models.json
+      RAVAKA_API_KEY: ${RAVAKA_API_KEY:-}
+      ENABLE_LIVE: ${ENABLE_LIVE:-false}
+      FIREWORKS_API_KEY: ${FIREWORKS_API_KEY:-}
+      FIREWORKS_BASE_URL: ${FIREWORKS_BASE_URL:-https://api.fireworks.ai/inference/v1}
+      FIREWORKS_MODEL: ${FIREWORKS_MODEL:-accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast}
+      MAX_WORKERS: ${MAX_WORKERS:-2}
+      MAX_QUEUE: ${MAX_QUEUE:-16}
+      DEMO_GLOBAL_BUDGET_MICROUSD: ${DEMO_GLOBAL_BUDGET_MICROUSD:-5000000}
+    volumes:
+      - ravaka-data:/data
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "/app/ravaka", "-healthcheck"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    environment:
+      BACKEND_URL: http://backend:8080
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  ravaka-data:

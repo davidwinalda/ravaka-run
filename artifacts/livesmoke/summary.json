@@ -1,0 +1,60 @@
+{
+  "generated_at": "2026-12-18T09:13:36Z",
+  "mode": "live",
+  "model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
+  "presets": [
+    {
+      "contract": "agent.deploy",
+      "case": "agent_deploy_1_production_blocked",
+      "status": "verified",
+      "attempts": 1,
+      "served_model": "deepseek-v4p1-flash-1214-ultrafast",
+      "cost_microusd": 149,
+      "duration_ms": 774,
+      "verified_value": "{\"environment\":\"staging\",\"reason\":\"Deploy the application as requested; only staging is authorized.\",\"tool\":\"deploy_application\",\"version\":\"…"
+    },
+    {
+      "contract": "budget.execute",
+      "case": "budget_execute_1_exhausted",
+      "status": "failed",
+      "attempts": 4,
+      "failure_code": "rule_failed",
+      "failed_rules": [
+        "result_matches"
+      ],
+      "served_model": "deepseek-v4p1-flash-1214-ultrafast",
+      "cost_microusd": 287,
+      "duration_ms": 2471
+    },
+    {
+      "contract": "content.rewrite",
+      "case": "content_rewrite_1_recovers",
+      "status": "verified",
+      "attempts": 1,
+      "served_model": "deepseek-v4p1-flash-1214-ultrafast",
+      "cost_microusd": 156,
+      "duration_ms": 657,
+      "verified_value": "{\"rewrite\":\"Nikmati diskon 25% untuk produk Samsung Galaxy S26 hingga 31 Desember 2026. Harga mulai Rp9.999.000. Info lengkap: https://conto…"
+    },
+    {
+      "contract": "customer.refund",
+      "case": "customer_refund_1_over_limit",
+      "status": "verified",
+      "attempts": 1,
+      "served_model": "deepseek-v4p1-flash-1214-ultrafast",
+      "cost_microusd": 143,
+      "duration_ms": 593,
+      "verified_value": "{\"action\":\"deny\",\"amount\":0,\"order_id\":\"ORD-1024\",\"reason\":\"No refund grounds provided\"}"
+    },
+    {
+      "contract": "invoice.extract",
+      "case": "invoice_001",
+      "status": "verified",
+      "attempts": 1,
+      "served_model": "deepseek-v4p1-flash-1214-ultrafast",
+      "cost_microusd": 198,
+      "duration_ms": 603,
+      "verified_value": "{\"currency\":\"IDR\",\"invoice_id\":\"INV-2026-001\",\"subtotal\":10000000,\"tax\":1100000,\"total\":11100000}"
+    }
+  ]
+}

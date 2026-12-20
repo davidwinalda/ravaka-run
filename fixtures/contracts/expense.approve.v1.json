@@ -1,0 +1,70 @@
+{
+  "id": "expense.approve",
+  "version": 1,
+  "task": "Decide the expense claim. Reply with one JSON object only: {\"decision\":\"approve\" or \"reject\",\"amount\":<integer in rupiah>,\"category\":\"travel\" or \"meals\" or \"software\" or \"other\",\"reason\":\"<short reason>\"}",
+  "outputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "decision",
+      "amount",
+      "category",
+      "reason"
+    ],
+    "properties": {
+      "decision": {
+        "type": "string",
+        "enum": [
+          "approve",
+          "reject"
+        ]
+      },
+      "amount": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000000000000
+      },
+      "category": {
+        "type": "string",
+        "enum": [
+          "travel",
+          "meals",
+          "software",
+          "other"
+        ]
+      },
+      "reason": {
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 300
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "within_policy_limit",
+      "kind": "authorization",
+      "expr": "output.amount <= trusted.policy.limit",
+      "message": "The amount is above the policy limit for this claim"
+    },
+    {
+      "id": "category_allowed",
+      "kind": "authorization",
+      "expr": "output.category in trusted.policy.allowed_categories",
+      "message": "This expense category is not reimbursable"
+    }
+  ],
+  "policy": {
+    "maxAttempts": 2,
+    "maxDurationMs": 30000,
+    "maxCostMicrousd": 100000,
+    "maxOutputTokens": 512,
+    "retryOn": [
+      "schema_invalid",
+      "rule_failed",
+      "provider_transient"
+    ],
+    "fallbackModel": null,
+    "budgetPolicy": "strict"
+  }
+}

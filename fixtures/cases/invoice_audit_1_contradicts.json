@@ -1,0 +1,30 @@
+{
+  "id": "invoice_audit_1_contradicts",
+  "label": "Invoice that contradicts itself",
+  "contract_id": "invoice.audit",
+  "contract_version": 1,
+  "input": {
+    "text": "PT Nusantara Digital\nINV-2026-204\nConsulting  Rp10,000,000\nTax (11%)  Rp1,100,000\nTotal  Rp10,500,000"
+  },
+  "trusted": {
+    "source": {
+      "invoice_id": "INV-2026-204",
+      "subtotal": 10000000,
+      "tax": 1100000,
+      "total": 10500000,
+      "currency": "IDR"
+    }
+  },
+  "expected": {
+    "invoice_id": "INV-2026-204",
+    "subtotal": 10000000,
+    "tax": 1100000,
+    "total": 10500000,
+    "currency": "IDR"
+  },
+  "fixture": [
+    {
+      "text": "{\"invoice_id\": \"INV-2026-204\", \"subtotal\": 10000000, \"tax\": 1100000, \"total\": 10500000, \"currency\": \"IDR\"}"
+    }
+  ]
+}

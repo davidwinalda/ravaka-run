@@ -1,0 +1,48 @@
+{
+  "id": "content_rewrite_2_unrecoverable",
+  "label": "Rewrite that keeps failing",
+  "contract_id": "content.rewrite",
+  "contract_version": 1,
+  "input": {
+    "text": "Dapatkan diskon 25% untuk produk Samsung Galaxy S26 hingga 31 Desember 2026. Harga mulai Rp9.999.000. Detail: https://contoh.id/promo-s26"
+  },
+  "trusted": {
+    "protected": [
+      {
+        "type": "entity",
+        "value": "Samsung Galaxy S26"
+      },
+      {
+        "type": "percent",
+        "value": 25
+      },
+      {
+        "type": "date",
+        "value": "2026-12-31"
+      },
+      {
+        "type": "money",
+        "value": 9999000,
+        "currency": "IDR"
+      },
+      {
+        "type": "url",
+        "value": "https://contoh.id/promo-s26"
+      }
+    ]
+  },
+  "expected": {
+    "rewrite": "Lagi cari HP baru? Samsung Galaxy S26 sedang diskon 25% sampai 31 Desember 2026, lho! Harganya mulai Rp9.999.000. Info lengkap di https://contoh.id/promo-s26"
+  },
+  "fixture": [
+    {
+      "text": "{\"rewrite\": \"Lagi cari HP baru? Samsung Galaxy S26 lagi diskon 30% sampai akhir Januari! Harganya mulai Rp8.999.000.\"}"
+    },
+    {
+      "text": "{\"rewrite\": \"Lagi cari HP baru? Samsung Galaxy S26 lagi diskon 30% sampai akhir Januari! Harganya mulai Rp8.999.000.\"}"
+    },
+    {
+      "text": "{\"rewrite\": \"Lagi cari HP baru? Samsung Galaxy S26 lagi diskon 30% sampai akhir Januari! Harganya mulai Rp8.999.000.\"}"
+    }
+  ]
+}

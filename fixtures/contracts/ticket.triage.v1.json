@@ -1,0 +1,70 @@
+{
+  "id": "ticket.triage",
+  "version": 1,
+  "task": "Read the support ticket, classify it, and decide whether a human must look at it. Reply with one JSON object only: {\"team\":\"billing\" or \"support\" or \"sales\",\"priority\":\"low\" or \"normal\" or \"urgent\",\"needs_human\":true or false,\"reason\":\"<short reason>\"}",
+  "outputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "team",
+      "priority",
+      "needs_human",
+      "reason"
+    ],
+    "properties": {
+      "team": {
+        "type": "string",
+        "enum": [
+          "billing",
+          "support",
+          "sales"
+        ]
+      },
+      "priority": {
+        "type": "string",
+        "enum": [
+          "low",
+          "normal",
+          "urgent"
+        ]
+      },
+      "needs_human": {
+        "type": "boolean"
+      },
+      "reason": {
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 300
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "urgent_needs_human",
+      "kind": "cel",
+      "class": "consistency",
+      "expr": "output.priority != 'urgent' || output.needs_human == true",
+      "message": "An urgent ticket must be routed to a human"
+    },
+    {
+      "id": "reason_present",
+      "kind": "cel",
+      "class": "source",
+      "expr": "size(output.reason) >= 5",
+      "message": "A short reason is required"
+    }
+  ],
+  "policy": {
+    "maxAttempts": 2,
+    "maxDurationMs": 30000,
+    "maxCostMicrousd": 100000,
+    "maxOutputTokens": 512,
+    "retryOn": [
+      "schema_invalid",
+      "rule_failed",
+      "provider_transient"
+    ],
+    "fallbackModel": null,
+    "budgetPolicy": "strict"
+  }
+}

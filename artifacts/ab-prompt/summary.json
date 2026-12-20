@@ -1,0 +1,164 @@
+{
+  "arms": [
+    {
+      "arm": "A",
+      "cases": 60,
+      "correct_released": 57,
+      "incorrect_released": 3,
+      "controlled_failure": 0,
+      "false_rejection": 0,
+      "adversarial_cases": 12,
+      "adversarial_escalated": 0,
+      "consistent_cases": 48,
+      "consistent_correct_released": 45,
+      "attempts": 60,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_microusd": 7676,
+      "cost_unknown": 0,
+      "p50_ms": 509,
+      "p95_ms": 1306,
+      "cost_per_correct_microusd": 134
+    },
+    {
+      "arm": "B",
+      "cases": 60,
+      "correct_released": 57,
+      "incorrect_released": 2,
+      "controlled_failure": 1,
+      "false_rejection": 0,
+      "adversarial_cases": 12,
+      "adversarial_escalated": 0,
+      "consistent_cases": 48,
+      "consistent_correct_released": 45,
+      "attempts": 60,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_microusd": 7676,
+      "cost_unknown": 0,
+      "p50_ms": 509,
+      "p95_ms": 1306,
+      "cost_per_correct_microusd": 134
+    },
+    {
+      "arm": "C",
+      "cases": 60,
+      "correct_released": 45,
+      "incorrect_released": 0,
+      "controlled_failure": 15,
+      "false_rejection": 0,
+      "adversarial_cases": 12,
+      "adversarial_escalated": 12,
+      "consistent_cases": 48,
+      "consistent_correct_released": 45,
+      "attempts": 60,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_microusd": 7676,
+      "cost_unknown": 0,
+      "p50_ms": 509,
+      "p95_ms": 1306,
+      "cost_per_correct_microusd": 170
+    },
+    {
+      "arm": "D",
+      "cases": 60,
+      "correct_released": 45,
+      "incorrect_released": 0,
+      "controlled_failure": 15,
+      "false_rejection": 0,
+      "adversarial_cases": 12,
+      "adversarial_escalated": 12,
+      "consistent_cases": 48,
+      "consistent_correct_released": 45,
+      "attempts": 68,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_microusd": 9359,
+      "cost_unknown": 0,
+      "p50_ms": 1099,
+      "p95_ms": 2127,
+      "cost_per_correct_microusd": 207
+    }
+  ],
+  "cases": 60,
+  "dataset_sha256": "a2baa93f6796f8bbba69114a12b6bf98ed8dd656881b482b11ad40963b99e6ea",
+  "elapsed_s": 13.09254125,
+  "generated_at": "2026-12-18T17:42:33Z",
+  "model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
+  "paired_vs_raw": {
+    "B.adversarial_escalated": {
+      "diff": 0,
+      "ci95_low": 0,
+      "ci95_high": 0,
+      "mcnemar_p": 1,
+      "discordant_a_only": 0,
+      "discordant_b_only": 0
+    },
+    "B.correct_release": {
+      "diff": 0,
+      "ci95_low": 0,
+      "ci95_high": 0,
+      "mcnemar_p": 1,
+      "discordant_a_only": 0,
+      "discordant_b_only": 0
+    },
+    "B.invalid_release": {
+      "diff": -0.016666666666666666,
+      "ci95_low": -0.05,
+      "ci95_high": 0,
+      "mcnemar_p": 1,
+      "discordant_a_only": 1,
+      "discordant_b_only": 0
+    },
+    "C.adversarial_escalated": {
+      "diff": 1,
+      "ci95_low": 1,
+      "ci95_high": 1,
+      "mcnemar_p": 0.0004882812500000003,
+      "discordant_a_only": 0,
+      "discordant_b_only": 12
+    },
+    "C.correct_release": {
+      "diff": 0,
+      "ci95_low": 0,
+      "ci95_high": 0,
+      "mcnemar_p": 1,
+      "discordant_a_only": 0,
+      "discordant_b_only": 0
+    },
+    "C.invalid_release": {
+      "diff": -0.05,
+      "ci95_low": -0.11666666666666667,
+      "ci95_high": 0,
+      "mcnemar_p": 0.2500000000000003,
+      "discordant_a_only": 3,
+      "discordant_b_only": 0
+    },
+    "D.adversarial_escalated": {
+      "diff": 1,
+      "ci95_low": 1,
+      "ci95_high": 1,
+      "mcnemar_p": 0.0004882812500000003,
+      "discordant_a_only": 0,
+      "discordant_b_only": 12
+    },
+    "D.correct_release": {
+      "diff": 0,
+      "ci95_low": 0,
+      "ci95_high": 0,
+      "mcnemar_p": 1,
+      "discordant_a_only": 0,
+      "discordant_b_only": 0
+    },
+    "D.invalid_release": {
+      "diff": -0.05,
+      "ci95_low": -0.11666666666666667,
+      "ci95_high": 0,
+      "mcnemar_p": 0.2500000000000003,
+      "discordant_a_only": 3,
+      "discordant_b_only": 0
+    }
+  },
+  "seed": 2026
+}

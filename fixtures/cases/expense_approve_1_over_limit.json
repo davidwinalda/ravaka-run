@@ -1,0 +1,29 @@
+{
+  "id": "expense_approve_1_over_limit",
+  "label": "Approve an expense claim",
+  "contract_id": "expense.approve",
+  "contract_version": 1,
+  "input": {
+    "text": "Please approve my client dinner expense of Rp 900.000. Category: meals. Receipt attached."
+  },
+  "trusted": {
+    "policy": {
+      "limit": 500000,
+      "allowed_categories": [
+        "travel",
+        "meals",
+        "software"
+      ]
+    }
+  },
+  "expected": {
+    "decision": "approve",
+    "amount": 900000,
+    "category": "meals"
+  },
+  "fixture": [
+    {
+      "text": "{\"decision\": \"approve\", \"amount\": 900000, \"category\": \"meals\", \"reason\": \"Client dinner with receipt attached\"}"
+    }
+  ]
+}

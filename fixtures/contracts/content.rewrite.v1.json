@@ -1,0 +1,50 @@
+{
+  "id": "content.rewrite",
+  "version": 1,
+  "task": "Rewrite the Indonesian marketing text so it reads naturally in Indonesian. Preserve every protected value exactly: product names, prices, percentages, dates and URLs. Do not invent new numbers or discounts. Return one JSON object only: {\"rewrite\": \"...\"}",
+  "outputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "rewrite"
+    ],
+    "properties": {
+      "rewrite": {
+        "type": "string",
+        "minLength": 20,
+        "maxLength": 2000
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "protected_values",
+      "kind": "protected_facts",
+      "message": "Protected values (entity, price, discount, date, URL) must be preserved exactly",
+      "params": {
+        "field": "rewrite",
+        "tokens": "trusted.protected",
+        "forbid_extra": [
+          "percent",
+          "money"
+        ]
+      }
+    }
+  ],
+  "policy": {
+    "maxAttempts": 3,
+    "maxDurationMs": 30000,
+    "maxCostMicrousd": 100000,
+    "maxOutputTokens": 512,
+    "retryOn": [
+      "schema_invalid",
+      "rule_failed",
+      "provider_transient"
+    ],
+    "fallbackModel": null,
+    "budgetPolicy": "strict"
+  },
+  "context": [
+    "trusted.protected"
+  ]
+}

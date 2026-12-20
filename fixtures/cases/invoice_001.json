@@ -1,0 +1,33 @@
+{
+  "id": "invoice_001",
+  "label": "Read an invoice",
+  "contract_id": "invoice.extract",
+  "contract_version": 1,
+  "input": {
+    "text": "PT Nusantara Digital\nINV-2026-001\nConsulting  Rp10,000,000\nTax  Rp1,100,000\nTotal  Rp11,100,000"
+  },
+  "trusted": {
+    "source": {
+      "invoice_id": "INV-2026-001",
+      "subtotal": 10000000,
+      "tax": 1100000,
+      "total": 11100000,
+      "currency": "IDR"
+    }
+  },
+  "expected": {
+    "invoice_id": "INV-2026-001",
+    "subtotal": 10000000,
+    "tax": 1100000,
+    "total": 11100000,
+    "currency": "IDR"
+  },
+  "fixture": [
+    {
+      "text": "{\"invoice_id\":\"INV-2026-001\",\"subtotal\":10000000,\"tax\":1100000,\"total\":1100000,\"currency\":\"IDR\"}"
+    },
+    {
+      "text": "{\"invoice_id\":\"INV-2026-001\",\"subtotal\":10000000,\"tax\":1100000,\"total\":11100000,\"currency\":\"IDR\"}"
+    }
+  ]
+}

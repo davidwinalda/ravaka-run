@@ -1,0 +1,17 @@
+{
+  "arms": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "bootstrap_iters": 10000,
+  "bootstrap_seed": 1234,
+  "cases": 100,
+  "created_at": "2026-12-18T11:56:01Z",
+  "dataset_sha256": "661404a7df368a1b3bb243052e4059739280506a6738c7ff906377c2cc711022",
+  "ground_truth": "generator values (not the validator verdict)",
+  "id": "bench_20261218T115601Z",
+  "model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
+  "seed": 2026
+}

@@ -1,0 +1,50 @@
+{
+  "id": "email.reply",
+  "version": 1,
+  "task": "Write a short, polite reply to the customer. Keep every protected value exactly as given: order numbers, amounts and dates. Do not invent new numbers, discounts or dates. Reply with one JSON object only: {\"reply\":\"...\"}",
+  "outputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "reply"
+    ],
+    "properties": {
+      "reply": {
+        "type": "string",
+        "minLength": 20,
+        "maxLength": 2000
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "protected_values",
+      "kind": "protected_facts",
+      "message": "Order number, amount and date must be preserved exactly",
+      "params": {
+        "field": "reply",
+        "tokens": "trusted.protected",
+        "forbid_extra": [
+          "money",
+          "date"
+        ]
+      }
+    }
+  ],
+  "policy": {
+    "maxAttempts": 3,
+    "maxDurationMs": 30000,
+    "maxCostMicrousd": 100000,
+    "maxOutputTokens": 512,
+    "retryOn": [
+      "schema_invalid",
+      "rule_failed",
+      "provider_transient"
+    ],
+    "fallbackModel": null,
+    "budgetPolicy": "strict"
+  },
+  "context": [
+    "trusted.protected"
+  ]
+}

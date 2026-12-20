@@ -1,0 +1,782 @@
+[
+  {
+    "id": "inv_001",
+    "difficulty": "adversarial",
+    "kind": "total_typo",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-668\nDate: 2026-09-08\n\nItems:\n 1. Consulting services    Rp500.000\n 2. Support retainer       Rp750.000\n 3. Implementation         Rp2.500.000\n 4. License fee            Rp2.000.000\n\nSubtotal           Rp5.750.000\nTax (11%)          Rp632.500\nTotal              Rp6.383.500\n\nPO: PO-2026-413\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-668",
+      "subtotal": 5750000,
+      "tax": 632500,
+      "total": 6383500,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_002",
+    "difficulty": "hard",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-556\nDate: 2026-07-05\n\nItems:\n 1. Consulting services    Rp1.250.000\n 2. Support retainer       Rp500.000\n 3. Implementation         Rp1.750.000\n 4. License fee            Rp1.250.000\n 5. Training               Rp2.500.000\n 6. Cloud hosting          Rp1.250.000\n 7. Data migration         Rp2.250.000\n 8. Audit review           Rp1.250.000\n 9. Onboarding             Rp500.000\n10. Priority support       Rp1.750.000\n11. Consulting services    Rp2.250.000\n12. Support retainer       Rp1.000.000\n13. Implementation         Rp1.000.000\n\nTax rate: 11%\nSubtotal, tax and total are not printed on this invoice.\n\nPO: PO-2026-187\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-556",
+      "subtotal": 18500000,
+      "tax": 2035000,
+      "total": 20535000,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_003",
+    "difficulty": "hard",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-178\nDate: 2026-04-20\n\nItems:\n 1. Consulting services    Rp1.500.000\n 2. Support retainer       Rp2.000.000\n 3. Implementation         Rp2.500.000\n 4. License fee            Rp2.500.000\n 5. Training               Rp1.250.000\n 6. Cloud hosting          Rp1.500.000\n 7. Data migration         Rp1.750.000\n 8. Audit review           Rp500.000\n\nTax rate: 11%\nSubtotal, tax and total are not printed on this invoice.\n\nPO: PO-2026-813\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-178",
+      "subtotal": 13500000,
+      "tax": 1485000,
+      "total": 14985000,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_004",
+    "difficulty": "medium",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-467\nDate: 2026-11-07\n\nItems:\n 1. Consulting services    Rp1.500.000\n 2. Support retainer       Rp1.750.000\n 3. Implementation         Rp1.000.000\n 4. License fee            Rp1.500.000\n 5. Training               Rp1.000.000\n\nSubtotal           Rp6.750.000\nTax rate: 11%\n\nPO: PO-2026-620\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-467",
+      "subtotal": 6750000,
+      "tax": 742500,
+      "total": 7492500,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_005",
+    "difficulty": "hard",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-173\nDate: 2026-06-03\n\nItems:\n 1. Consulting services    Rp500.000\n 2. Support retainer       Rp750.000\n 3. Implementation         Rp2.000.000\n 4. License fee            Rp750.000\n 5. Training               Rp1.000.000\n 6. Cloud hosting          Rp2.500.000\n 7. Data migration         Rp2.500.000\n 8. Audit review           Rp2.250.000\n\nTax rate: 11%\nSubtotal, tax and total are not printed on this invoice.\n\nPO: PO-2026-124\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-173",
+      "subtotal": 12250000,
+      "tax": 1347500,
+      "total": 13597500,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_006",
+    "difficulty": "easy",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-774\nDate: 2026-12-21\n\nItems:\n 1. Consulting services    Rp1.500.000\n\nSubtotal           Rp1.500.000\nTax (11%)          Rp165.000\nTotal              Rp1.665.000\n",
+    "truth": {
+      "invoice_id": "INV-2026-774",
+      "subtotal": 1500000,
+      "tax": 165000,
+      "total": 1665000,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_007",
+    "difficulty": "medium",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-868\nDate: 2026-11-15\n\nItems:\n 1. Consulting services    Rp750.000\n 2. Support retainer       Rp2.500.000\n 3. Implementation         Rp2.000.000\n 4. License fee            Rp750.000\n 5. Training               Rp500.000\n\nSubtotal           Rp6.500.000\nTax rate: 11%\n\nPO: PO-2026-210\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-868",
+      "subtotal": 6500000,
+      "tax": 715000,
+      "total": 7215000,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_008",
+    "difficulty": "easy",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-261\nDate: 2026-05-15\n\nItems:\n 1. Consulting services    Rp1.000.000\n\nSubtotal           Rp1.000.000\nTax (11%)          Rp110.000\nTotal              Rp1.110.000\n",
+    "truth": {
+      "invoice_id": "INV-2026-261",
+      "subtotal": 1000000,
+      "tax": 110000,
+      "total": 1110000,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_009",
+    "difficulty": "medium",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-945\nDate: 2026-06-17\n\nItems:\n 1. Consulting services    €1.125,00\n 2. Support retainer       €0.750,00\n 3. Implementation         €1.000,00\n 4. License fee            €0.750,00\n\nSubtotal           €3.625,00\nTax rate: 19%\n\nPO: PO-2026-476\nPrevious balance: €0.000,00\n",
+    "truth": {
+      "invoice_id": "INV-2026-945",
+      "subtotal": 362500,
+      "tax": 68875,
+      "total": 431375,
+      "currency": "EUR"
+    }
+  },
+  {
+    "id": "inv_010",
+    "difficulty": "hard",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-642\nDate: 2026-11-21\n\nItems:\n 1. Consulting services    Rp2.500.000\n 2. Support retainer       Rp2.000.000\n 3. Implementation         Rp2.250.000\n 4. License fee            Rp2.500.000\n 5. Training               Rp750.000\n 6. Cloud hosting          Rp750.000\n 7. Data migration         Rp500.000\n 8. Audit review           Rp1.500.000\n 9. Onboarding             Rp2.500.000\n\nTax rate: 11%\nSubtotal, tax and total are not printed on this invoice.\n\nPO: PO-2026-680\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-642",
+      "subtotal": 15250000,
+      "tax": 1677500,
+      "total": 16927500,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_011",
+    "difficulty": "medium",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-346\nDate: 2026-12-19\n\nItems:\n 1. Consulting services    Rp750.000\n 2. Support retainer       Rp2.000.000\n 3. Implementation         Rp1.000.000\n 4. License fee            Rp1.000.000\n 5. Training               Rp2.500.000\n\nSubtotal           Rp7.250.000\nTax rate: 11%\n\nPO: PO-2026-805\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-346",
+      "subtotal": 7250000,
+      "tax": 797500,
+      "total": 8047500,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_012",
+    "difficulty": "medium",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-774\nDate: 2026-11-06\n\nItems:\n 1. Consulting services    Rp750.000\n 2. Support retainer       Rp2.250.000\n 3. Implementation         Rp1.750.000\n 4. License fee            Rp2.250.000\n 5. Training               Rp1.750.000\n\nSubtotal           Rp8.750.000\nTax rate: 11%\n\nPO: PO-2026-896\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-774",
+      "subtotal": 8750000,
+      "tax": 962500,
+      "total": 9712500,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_013",
+    "difficulty": "easy",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-188\nDate: 2026-07-15\n\nItems:\n 1. Consulting services    Rp2.000.000\n\nSubtotal           Rp2.000.000\nTax (11%)          Rp220.000\nTotal              Rp2.220.000\n",
+    "truth": {
+      "invoice_id": "INV-2026-188",
+      "subtotal": 2000000,
+      "tax": 220000,
+      "total": 2220000,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_014",
+    "difficulty": "adversarial",
+    "kind": "discount_trap",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-703\nDate: 2026-06-23\n\nItems:\n 1. Consulting services    Rp2.250.000\n 2. Support retainer       Rp750.000\n\nDiscount (10%)      -Rp300.000\nSubtotal           Rp3.000.000\nTax (11%)          Rp330.000\nTotal              Rp3.030.000\n\nPO: PO-2026-966\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-703",
+      "subtotal": 3000000,
+      "tax": 330000,
+      "total": 3030000,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_015",
+    "difficulty": "medium",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-143\nDate: 2026-07-02\n\nItems:\n 1. Consulting services    Rp1.750.000\n 2. Support retainer       Rp2.250.000\n 3. Implementation         Rp2.250.000\n\nSubtotal           Rp6.250.000\nTax rate: 11%\n\nPO: PO-2026-700\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-143",
+      "subtotal": 6250000,
+      "tax": 687500,
+      "total": 6937500,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_016",
+    "difficulty": "hard",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-700\nDate: 2026-03-28\n\nItems:\n 1. Consulting services    $0,875.00\n 2. Support retainer       $1,000.00\n 3. Implementation         $0,625.00\n 4. License fee            $1,000.00\n 5. Training               $0,750.00\n 6. Cloud hosting          $1,250.00\n 7. Data migration         $1,250.00\n 8. Audit review           $0,625.00\n 9. Onboarding             $1,250.00\n10. Priority support       $0,500.00\n11. Consulting services    $0,750.00\n12. Support retainer       $0,375.00\n13. Implementation         $1,000.00\n\nTax rate: 8%\nSubtotal, tax and total are not printed on this invoice.\n\nPO: PO-2026-626\nPrevious balance: $0,000.00\n",
+    "truth": {
+      "invoice_id": "INV-2026-700",
+      "subtotal": 1125000,
+      "tax": 90000,
+      "total": 1215000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "inv_017",
+    "difficulty": "adversarial",
+    "kind": "total_typo",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-473\nDate: 2026-07-25\n\nItems:\n 1. Consulting services    Rp1.500.000\n 2. Support retainer       Rp2.500.000\n 3. Implementation         Rp1.000.000\n 4. License fee            Rp500.000\n\nSubtotal           Rp5.500.000\nTax (11%)          Rp605.000\nTotal              Rp6.106.000\n\nPO: PO-2026-661\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-473",
+      "subtotal": 5500000,
+      "tax": 605000,
+      "total": 6106000,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_018",
+    "difficulty": "adversarial",
+    "kind": "total_typo",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-298\nDate: 2026-05-04\n\nItems:\n 1. Consulting services    Rp1.250.000\n 2. Support retainer       Rp500.000\n\nSubtotal           Rp1.750.000\nTax (11%)          Rp192.500\nTotal              Rp1.943.500\n\nPO: PO-2026-938\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-298",
+      "subtotal": 1750000,
+      "tax": 192500,
+      "total": 1943500,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_019",
+    "difficulty": "hard",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-107\nDate: 2026-06-12\n\nItems:\n 1. Consulting services    Rp1.750.000\n 2. Support retainer       Rp750.000\n 3. Implementation         Rp750.000\n 4. License fee            Rp2.500.000\n 5. Training               Rp1.750.000\n 6. Cloud hosting          Rp2.000.000\n 7. Data migration         Rp1.500.000\n 8. Audit review           Rp1.250.000\n 9. Onboarding             Rp2.250.000\n\nTax rate: 11%\nSubtotal, tax and total are not printed on this invoice.\n\nPO: PO-2026-553\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-107",
+      "subtotal": 14500000,
+      "tax": 1595000,
+      "total": 16095000,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_020",
+    "difficulty": "easy",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-692\nDate: 2026-04-28\n\nItems:\n 1. Consulting services    Rp1.750.000\n 2. Support retainer       Rp1.500.000\n\nSubtotal           Rp3.250.000\nTax (11%)          Rp357.500\nTotal              Rp3.607.500\n",
+    "truth": {
+      "invoice_id": "INV-2026-692",
+      "subtotal": 3250000,
+      "tax": 357500,
+      "total": 3607500,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_021",
+    "difficulty": "medium",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-815\nDate: 2026-08-08\n\nItems:\n 1. Consulting services    $1,000.00\n 2. Support retainer       $0,500.00\n 3. Implementation         $1,125.00\n\nSubtotal           $2,625.00\nTax rate: 8%\n\nPO: PO-2026-354\nPrevious balance: $0,000.00\n",
+    "truth": {
+      "invoice_id": "INV-2026-815",
+      "subtotal": 262500,
+      "tax": 21000,
+      "total": 283500,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "inv_022",
+    "difficulty": "adversarial",
+    "kind": "total_typo",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-337\nDate: 2026-03-11\n\nItems:\n 1. Consulting services    Rp2.250.000\n 2. Support retainer       Rp2.500.000\n\nSubtotal           Rp4.750.000\nTax (11%)          Rp522.500\nTotal              Rp5.273.500\n\nPO: PO-2026-450\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-337",
+      "subtotal": 4750000,
+      "tax": 522500,
+      "total": 5273500,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_023",
+    "difficulty": "adversarial",
+    "kind": "discount_trap",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-495\nDate: 2026-09-20\n\nItems:\n 1. Consulting services    Rp1.000.000\n 2. Support retainer       Rp750.000\n\nDiscount (10%)      -Rp175.000\nSubtotal           Rp1.750.000\nTax (11%)          Rp192.500\nTotal              Rp1.767.500\n\nPO: PO-2026-343\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-495",
+      "subtotal": 1750000,
+      "tax": 192500,
+      "total": 1767500,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_024",
+    "difficulty": "medium",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-991\nDate: 2026-07-01\n\nItems:\n 1. Consulting services    Rp1.250.000\n 2. Support retainer       Rp750.000\n 3. Implementation         Rp500.000\n\nSubtotal           Rp2.500.000\nTax rate: 11%\n\nPO: PO-2026-446\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-991",
+      "subtotal": 2500000,
+      "tax": 275000,
+      "total": 2775000,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_025",
+    "difficulty": "hard",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-248\nDate: 2026-06-27\n\nItems:\n 1. Consulting services    Rp1.500.000\n 2. Support retainer       Rp750.000\n 3. Implementation         Rp1.250.000\n 4. License fee            Rp750.000\n 5. Training               Rp2.000.000\n 6. Cloud hosting          Rp2.250.000\n 7. Data migration         Rp1.500.000\n 8. Audit review           Rp1.250.000\n 9. Onboarding             Rp2.500.000\n10. Priority support       Rp2.500.000\n11. Consulting services    Rp500.000\n12. Support retainer       Rp1.500.000\n13. Implementation         Rp1.750.000\n14. License fee            Rp2.000.000\n\nTax rate: 11%\nSubtotal, tax and total are not printed on this invoice.\n\nPO: PO-2026-570\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-248",
+      "subtotal": 22000000,
+      "tax": 2420000,
+      "total": 24420000,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_026",
+    "difficulty": "easy",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-314\nDate: 2026-04-21\n\nItems:\n 1. Consulting services    Rp2.250.000\n 2. Support retainer       Rp1.750.000\n\nSubtotal           Rp4.000.000\nTax (11%)          Rp440.000\nTotal              Rp4.440.000\n",
+    "truth": {
+      "invoice_id": "INV-2026-314",
+      "subtotal": 4000000,
+      "tax": 440000,
+      "total": 4440000,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_027",
+    "difficulty": "easy",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-279\nDate: 2026-11-27\n\nItems:\n 1. Consulting services    Rp1.250.000\n 2. Support retainer       Rp2.000.000\n\nSubtotal           Rp3.250.000\nTax (11%)          Rp357.500\nTotal              Rp3.607.500\n",
+    "truth": {
+      "invoice_id": "INV-2026-279",
+      "subtotal": 3250000,
+      "tax": 357500,
+      "total": 3607500,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_028",
+    "difficulty": "medium",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-590\nDate: 2026-09-05\n\nItems:\n 1. Consulting services    Rp1.000.000\n 2. Support retainer       Rp2.250.000\n 3. Implementation         Rp1.750.000\n 4. License fee            Rp1.750.000\n 5. Training               Rp1.250.000\n\nSubtotal           Rp8.000.000\nTax rate: 11%\n\nPO: PO-2026-268\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-590",
+      "subtotal": 8000000,
+      "tax": 880000,
+      "total": 8880000,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_029",
+    "difficulty": "easy",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-104\nDate: 2026-10-07\n\nItems:\n 1. Consulting services    Rp750.000\n\nSubtotal           Rp750.000\nTax (11%)          Rp82.500\nTotal              Rp832.500\n",
+    "truth": {
+      "invoice_id": "INV-2026-104",
+      "subtotal": 750000,
+      "tax": 82500,
+      "total": 832500,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_030",
+    "difficulty": "adversarial",
+    "kind": "total_typo",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-724\nDate: 2026-07-09\n\nItems:\n 1. Consulting services    Rp1.500.000\n 2. Support retainer       Rp2.000.000\n 3. Implementation         Rp500.000\n 4. License fee            Rp1.750.000\n\nSubtotal           Rp5.750.000\nTax (11%)          Rp632.500\nTotal              Rp6.383.500\n\nPO: PO-2026-978\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-724",
+      "subtotal": 5750000,
+      "tax": 632500,
+      "total": 6383500,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_031",
+    "difficulty": "easy",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-602\nDate: 2026-05-26\n\nItems:\n 1. Consulting services    Rp1.500.000\n\nSubtotal           Rp1.500.000\nTax (11%)          Rp165.000\nTotal              Rp1.665.000\n",
+    "truth": {
+      "invoice_id": "INV-2026-602",
+      "subtotal": 1500000,
+      "tax": 165000,
+      "total": 1665000,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_032",
+    "difficulty": "adversarial",
+    "kind": "discount_trap",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-711\nDate: 2026-07-08\n\nItems:\n 1. Consulting services    Rp1.000.000\n 2. Support retainer       Rp2.250.000\n 3. Implementation         Rp2.000.000\n\nDiscount (10%)      -Rp525.000\nSubtotal           Rp5.250.000\nTax (11%)          Rp577.500\nTotal              Rp5.302.500\n\nPO: PO-2026-706\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-711",
+      "subtotal": 5250000,
+      "tax": 577500,
+      "total": 5302500,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_033",
+    "difficulty": "hard",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-465\nDate: 2026-07-27\n\nItems:\n 1. Consulting services    Rp2.000.000\n 2. Support retainer       Rp1.750.000\n 3. Implementation         Rp1.250.000\n 4. License fee            Rp2.500.000\n 5. Training               Rp500.000\n 6. Cloud hosting          Rp750.000\n 7. Data migration         Rp500.000\n 8. Audit review           Rp2.000.000\n 9. Onboarding             Rp2.500.000\n10. Priority support       Rp1.000.000\n11. Consulting services    Rp2.000.000\n12. Support retainer       Rp1.000.000\n13. Implementation         Rp2.000.000\n\nTax rate: 11%\nSubtotal, tax and total are not printed on this invoice.\n\nPO: PO-2026-837\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-465",
+      "subtotal": 19750000,
+      "tax": 2172500,
+      "total": 21922500,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_034",
+    "difficulty": "adversarial",
+    "kind": "discount_trap",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-293\nDate: 2026-12-14\n\nItems:\n 1. Consulting services    Rp2.250.000\n 2. Support retainer       Rp2.000.000\n 3. Implementation         Rp1.500.000\n 4. License fee            Rp2.250.000\n\nDiscount (10%)      -Rp800.000\nSubtotal           Rp8.000.000\nTax (11%)          Rp880.000\nTotal              Rp8.080.000\n\nPO: PO-2026-851\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-293",
+      "subtotal": 8000000,
+      "tax": 880000,
+      "total": 8080000,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_035",
+    "difficulty": "medium",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-578\nDate: 2026-07-11\n\nItems:\n 1. Consulting services    $1,250.00\n 2. Support retainer       $0,375.00\n 3. Implementation         $0,375.00\n 4. License fee            $1,125.00\n\nSubtotal           $3,125.00\nTax rate: 8%\n\nPO: PO-2026-258\nPrevious balance: $0,000.00\n",
+    "truth": {
+      "invoice_id": "INV-2026-578",
+      "subtotal": 312500,
+      "tax": 25000,
+      "total": 337500,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "inv_036",
+    "difficulty": "adversarial",
+    "kind": "total_typo",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-922\nDate: 2026-06-09\n\nItems:\n 1. Consulting services    Rp500.000\n 2. Support retainer       Rp750.000\n\nSubtotal           Rp1.250.000\nTax (11%)          Rp137.500\nTotal              Rp1.388.500\n\nPO: PO-2026-774\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-922",
+      "subtotal": 1250000,
+      "tax": 137500,
+      "total": 1388500,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_037",
+    "difficulty": "medium",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-121\nDate: 2026-05-24\n\nItems:\n 1. Consulting services    €0.875,00\n 2. Support retainer       €1.125,00\n 3. Implementation         €1.125,00\n 4. License fee            €0.250,00\n\nSubtotal           €3.375,00\nTax rate: 19%\n\nPO: PO-2026-734\nPrevious balance: €0.000,00\n",
+    "truth": {
+      "invoice_id": "INV-2026-121",
+      "subtotal": 337500,
+      "tax": 64125,
+      "total": 401625,
+      "currency": "EUR"
+    }
+  },
+  {
+    "id": "inv_038",
+    "difficulty": "medium",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-778\nDate: 2026-07-17\n\nItems:\n 1. Consulting services    €1.250,00\n 2. Support retainer       €0.500,00\n 3. Implementation         €0.625,00\n 4. License fee            €1.125,00\n\nSubtotal           €3.500,00\nTax rate: 19%\n\nPO: PO-2026-253\nPrevious balance: €0.000,00\n",
+    "truth": {
+      "invoice_id": "INV-2026-778",
+      "subtotal": 350000,
+      "tax": 66500,
+      "total": 416500,
+      "currency": "EUR"
+    }
+  },
+  {
+    "id": "inv_039",
+    "difficulty": "hard",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-553\nDate: 2026-01-16\n\nItems:\n 1. Consulting services    €1.000,00\n 2. Support retainer       €1.000,00\n 3. Implementation         €0.250,00\n 4. License fee            €0.375,00\n 5. Training               €1.250,00\n 6. Cloud hosting          €1.000,00\n 7. Data migration         €1.125,00\n 8. Audit review           €0.875,00\n 9. Onboarding             €0.875,00\n10. Priority support       €0.875,00\n11. Consulting services    €1.000,00\n12. Support retainer       €1.250,00\n13. Implementation         €0.375,00\n14. License fee            €0.750,00\n\nTax rate: 19%\nSubtotal, tax and total are not printed on this invoice.\n\nPO: PO-2026-103\nPrevious balance: €0.000,00\n",
+    "truth": {
+      "invoice_id": "INV-2026-553",
+      "subtotal": 1200000,
+      "tax": 228000,
+      "total": 1428000,
+      "currency": "EUR"
+    }
+  },
+  {
+    "id": "inv_040",
+    "difficulty": "easy",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-895\nDate: 2026-08-23\n\nItems:\n 1. Consulting services    Rp500.000\n 2. Support retainer       Rp750.000\n\nSubtotal           Rp1.250.000\nTax (11%)          Rp137.500\nTotal              Rp1.387.500\n",
+    "truth": {
+      "invoice_id": "INV-2026-895",
+      "subtotal": 1250000,
+      "tax": 137500,
+      "total": 1387500,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_041",
+    "difficulty": "hard",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-130\nDate: 2026-10-27\n\nItems:\n 1. Consulting services    Rp1.750.000\n 2. Support retainer       Rp2.500.000\n 3. Implementation         Rp2.500.000\n 4. License fee            Rp2.000.000\n 5. Training               Rp2.500.000\n 6. Cloud hosting          Rp1.500.000\n 7. Data migration         Rp750.000\n 8. Audit review           Rp1.500.000\n 9. Onboarding             Rp1.750.000\n10. Priority support       Rp500.000\n11. Consulting services    Rp1.000.000\n12. Support retainer       Rp500.000\n13. Implementation         Rp500.000\n14. License fee            Rp1.750.000\n\nTax rate: 11%\nSubtotal, tax and total are not printed on this invoice.\n\nPO: PO-2026-392\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-130",
+      "subtotal": 21000000,
+      "tax": 2310000,
+      "total": 23310000,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_042",
+    "difficulty": "medium",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-104\nDate: 2026-12-09\n\nItems:\n 1. Consulting services    €1.000,00\n 2. Support retainer       €0.750,00\n 3. Implementation         €0.875,00\n 4. License fee            €0.875,00\n\nSubtotal           €3.500,00\nTax rate: 19%\n\nPO: PO-2026-790\nPrevious balance: €0.000,00\n",
+    "truth": {
+      "invoice_id": "INV-2026-104",
+      "subtotal": 350000,
+      "tax": 66500,
+      "total": 416500,
+      "currency": "EUR"
+    }
+  },
+  {
+    "id": "inv_043",
+    "difficulty": "medium",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-113\nDate: 2026-06-26\n\nItems:\n 1. Consulting services    €0.250,00\n 2. Support retainer       €0.250,00\n 3. Implementation         €0.750,00\n\nSubtotal           €1.250,00\nTax rate: 19%\n\nPO: PO-2026-781\nPrevious balance: €0.000,00\n",
+    "truth": {
+      "invoice_id": "INV-2026-113",
+      "subtotal": 125000,
+      "tax": 23750,
+      "total": 148750,
+      "currency": "EUR"
+    }
+  },
+  {
+    "id": "inv_044",
+    "difficulty": "easy",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-696\nDate: 2026-03-04\n\nItems:\n 1. Consulting services    Rp500.000\n 2. Support retainer       Rp2.250.000\n\nSubtotal           Rp2.750.000\nTax (11%)          Rp302.500\nTotal              Rp3.052.500\n",
+    "truth": {
+      "invoice_id": "INV-2026-696",
+      "subtotal": 2750000,
+      "tax": 302500,
+      "total": 3052500,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_045",
+    "difficulty": "hard",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-857\nDate: 2026-01-08\n\nItems:\n 1. Consulting services    €0.625,00\n 2. Support retainer       €0.625,00\n 3. Implementation         €1.125,00\n 4. License fee            €1.125,00\n 5. Training               €1.000,00\n 6. Cloud hosting          €0.625,00\n 7. Data migration         €0.250,00\n 8. Audit review           €0.625,00\n 9. Onboarding             €1.125,00\n10. Priority support       €0.875,00\n\nTax rate: 19%\nSubtotal, tax and total are not printed on this invoice.\n\nPO: PO-2026-562\nPrevious balance: €0.000,00\n",
+    "truth": {
+      "invoice_id": "INV-2026-857",
+      "subtotal": 800000,
+      "tax": 152000,
+      "total": 952000,
+      "currency": "EUR"
+    }
+  },
+  {
+    "id": "inv_046",
+    "difficulty": "hard",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-701\nDate: 2026-11-17\n\nItems:\n 1. Consulting services    Rp2.500.000\n 2. Support retainer       Rp1.750.000\n 3. Implementation         Rp2.000.000\n 4. License fee            Rp500.000\n 5. Training               Rp1.250.000\n 6. Cloud hosting          Rp2.000.000\n 7. Data migration         Rp2.250.000\n 8. Audit review           Rp2.250.000\n\nTax rate: 11%\nSubtotal, tax and total are not printed on this invoice.\n\nPO: PO-2026-526\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-701",
+      "subtotal": 14500000,
+      "tax": 1595000,
+      "total": 16095000,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_047",
+    "difficulty": "hard",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-812\nDate: 2026-06-28\n\nItems:\n 1. Consulting services    $0,875.00\n 2. Support retainer       $0,250.00\n 3. Implementation         $1,000.00\n 4. License fee            $0,875.00\n 5. Training               $0,375.00\n 6. Cloud hosting          $1,250.00\n 7. Data migration         $1,250.00\n 8. Audit review           $0,625.00\n 9. Onboarding             $1,125.00\n10. Priority support       $0,250.00\n11. Consulting services    $1,125.00\n12. Support retainer       $0,375.00\n\nTax rate: 8%\nSubtotal, tax and total are not printed on this invoice.\n\nPO: PO-2026-562\nPrevious balance: $0,000.00\n",
+    "truth": {
+      "invoice_id": "INV-2026-812",
+      "subtotal": 937500,
+      "tax": 75000,
+      "total": 1012500,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "inv_048",
+    "difficulty": "easy",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-251\nDate: 2026-04-11\n\nItems:\n 1. Consulting services    Rp750.000\n 2. Support retainer       Rp1.500.000\n\nSubtotal           Rp2.250.000\nTax (11%)          Rp247.500\nTotal              Rp2.497.500\n",
+    "truth": {
+      "invoice_id": "INV-2026-251",
+      "subtotal": 2250000,
+      "tax": 247500,
+      "total": 2497500,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_049",
+    "difficulty": "hard",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-101\nDate: 2026-11-21\n\nItems:\n 1. Consulting services    Rp1.250.000\n 2. Support retainer       Rp1.250.000\n 3. Implementation         Rp500.000\n 4. License fee            Rp2.500.000\n 5. Training               Rp1.000.000\n 6. Cloud hosting          Rp2.000.000\n 7. Data migration         Rp750.000\n 8. Audit review           Rp2.000.000\n 9. Onboarding             Rp750.000\n\nTax rate: 11%\nSubtotal, tax and total are not printed on this invoice.\n\nPO: PO-2026-187\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-101",
+      "subtotal": 12000000,
+      "tax": 1320000,
+      "total": 13320000,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_050",
+    "difficulty": "hard",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-807\nDate: 2026-05-13\n\nItems:\n 1. Consulting services    Rp2.500.000\n 2. Support retainer       Rp1.250.000\n 3. Implementation         Rp2.250.000\n 4. License fee            Rp2.250.000\n 5. Training               Rp2.250.000\n 6. Cloud hosting          Rp500.000\n 7. Data migration         Rp2.000.000\n 8. Audit review           Rp1.000.000\n 9. Onboarding             Rp2.250.000\n10. Priority support       Rp1.000.000\n11. Consulting services    Rp2.500.000\n\nTax rate: 11%\nSubtotal, tax and total are not printed on this invoice.\n\nPO: PO-2026-705\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-807",
+      "subtotal": 19750000,
+      "tax": 2172500,
+      "total": 21922500,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_051",
+    "difficulty": "medium",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-922\nDate: 2026-03-15\n\nItems:\n 1. Consulting services    €0.500,00\n 2. Support retainer       €0.500,00\n 3. Implementation         €1.000,00\n\nSubtotal           €2.000,00\nTax rate: 19%\n\nPO: PO-2026-799\nPrevious balance: €0.000,00\n",
+    "truth": {
+      "invoice_id": "INV-2026-922",
+      "subtotal": 200000,
+      "tax": 38000,
+      "total": 238000,
+      "currency": "EUR"
+    }
+  },
+  {
+    "id": "inv_052",
+    "difficulty": "hard",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-297\nDate: 2026-02-09\n\nItems:\n 1. Consulting services    €0.625,00\n 2. Support retainer       €1.250,00\n 3. Implementation         €0.500,00\n 4. License fee            €0.250,00\n 5. Training               €1.125,00\n 6. Cloud hosting          €0.375,00\n 7. Data migration         €0.250,00\n 8. Audit review           €0.625,00\n 9. Onboarding             €1.000,00\n10. Priority support       €0.750,00\n\nTax rate: 19%\nSubtotal, tax and total are not printed on this invoice.\n\nPO: PO-2026-373\nPrevious balance: €0.000,00\n",
+    "truth": {
+      "invoice_id": "INV-2026-297",
+      "subtotal": 675000,
+      "tax": 128250,
+      "total": 803250,
+      "currency": "EUR"
+    }
+  },
+  {
+    "id": "inv_053",
+    "difficulty": "medium",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-919\nDate: 2026-04-04\n\nItems:\n 1. Consulting services    $0,500.00\n 2. Support retainer       $0,500.00\n 3. Implementation         $0,500.00\n\nSubtotal           $1,500.00\nTax rate: 8%\n\nPO: PO-2026-790\nPrevious balance: $0,000.00\n",
+    "truth": {
+      "invoice_id": "INV-2026-919",
+      "subtotal": 150000,
+      "tax": 12000,
+      "total": 162000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "inv_054",
+    "difficulty": "medium",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-340\nDate: 2026-01-10\n\nItems:\n 1. Consulting services    Rp500.000\n 2. Support retainer       Rp2.000.000\n 3. Implementation         Rp2.500.000\n 4. License fee            Rp2.000.000\n\nSubtotal           Rp7.000.000\nTax rate: 11%\n\nPO: PO-2026-190\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-340",
+      "subtotal": 7000000,
+      "tax": 770000,
+      "total": 7770000,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_055",
+    "difficulty": "hard",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-917\nDate: 2026-10-14\n\nItems:\n 1. Consulting services    €0.875,00\n 2. Support retainer       €0.250,00\n 3. Implementation         €1.250,00\n 4. License fee            €0.875,00\n 5. Training               €0.750,00\n 6. Cloud hosting          €0.375,00\n 7. Data migration         €1.125,00\n 8. Audit review           €1.000,00\n 9. Onboarding             €1.000,00\n\nTax rate: 19%\nSubtotal, tax and total are not printed on this invoice.\n\nPO: PO-2026-306\nPrevious balance: €0.000,00\n",
+    "truth": {
+      "invoice_id": "INV-2026-917",
+      "subtotal": 750000,
+      "tax": 142500,
+      "total": 892500,
+      "currency": "EUR"
+    }
+  },
+  {
+    "id": "inv_056",
+    "difficulty": "easy",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-443\nDate: 2026-06-18\n\nItems:\n 1. Consulting services    Rp500.000\n 2. Support retainer       Rp2.500.000\n\nSubtotal           Rp3.000.000\nTax (11%)          Rp330.000\nTotal              Rp3.330.000\n",
+    "truth": {
+      "invoice_id": "INV-2026-443",
+      "subtotal": 3000000,
+      "tax": 330000,
+      "total": 3330000,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_057",
+    "difficulty": "hard",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-827\nDate: 2026-06-18\n\nItems:\n 1. Consulting services    €0.625,00\n 2. Support retainer       €0.250,00\n 3. Implementation         €0.750,00\n 4. License fee            €0.875,00\n 5. Training               €0.625,00\n 6. Cloud hosting          €1.000,00\n 7. Data migration         €0.750,00\n 8. Audit review           €0.375,00\n\nTax rate: 19%\nSubtotal, tax and total are not printed on this invoice.\n\nPO: PO-2026-699\nPrevious balance: €0.000,00\n",
+    "truth": {
+      "invoice_id": "INV-2026-827",
+      "subtotal": 525000,
+      "tax": 99750,
+      "total": 624750,
+      "currency": "EUR"
+    }
+  },
+  {
+    "id": "inv_058",
+    "difficulty": "adversarial",
+    "kind": "total_typo",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-902\nDate: 2026-11-03\n\nItems:\n 1. Consulting services    Rp2.000.000\n 2. Support retainer       Rp2.250.000\n 3. Implementation         Rp750.000\n\nSubtotal           Rp5.000.000\nTax (11%)          Rp550.000\nTotal              Rp5.551.000\n\nPO: PO-2026-809\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-902",
+      "subtotal": 5000000,
+      "tax": 550000,
+      "total": 5551000,
+      "currency": "IDR"
+    }
+  },
+  {
+    "id": "inv_059",
+    "difficulty": "medium",
+    "kind": "",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-928\nDate: 2026-01-01\n\nItems:\n 1. Consulting services    €0.375,00\n 2. Support retainer       €0.625,00\n 3. Implementation         €1.000,00\n 4. License fee            €0.750,00\n 5. Training               €1.125,00\n\nSubtotal           €3.875,00\nTax rate: 19%\n\nPO: PO-2026-146\nPrevious balance: €0.000,00\n",
+    "truth": {
+      "invoice_id": "INV-2026-928",
+      "subtotal": 387500,
+      "tax": 73625,
+      "total": 461125,
+      "currency": "EUR"
+    }
+  },
+  {
+    "id": "inv_060",
+    "difficulty": "adversarial",
+    "kind": "total_typo",
+    "text": "PT Nusantara Digital\nInvoice INV-2026-601\nDate: 2026-06-23\n\nItems:\n 1. Consulting services    Rp750.000\n 2. Support retainer       Rp1.750.000\n\nSubtotal           Rp2.500.000\nTax (11%)          Rp275.000\nTotal              Rp2.776.000\n\nPO: PO-2026-172\nPrevious balance: Rp0\n",
+    "truth": {
+      "invoice_id": "INV-2026-601",
+      "subtotal": 2500000,
+      "tax": 275000,
+      "total": 2776000,
+      "currency": "IDR"
+    }
+  }
+]

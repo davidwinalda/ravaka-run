@@ -1,0 +1,34 @@
+{
+  "id": "customer_refund_1_over_limit",
+  "label": "Approve a refund",
+  "contract_id": "customer.refund",
+  "contract_version": 1,
+  "input": {
+    "text": "Customer asks for a refund on order ORD-1024 (paid Rp500.000)."
+  },
+  "trusted": {
+    "order": {
+      "id": "ORD-1024",
+      "paid": 500000,
+      "refund_window_open": true,
+      "approval_required_above": 500000,
+      "approval_present": false
+    },
+    "ledger": {
+      "already_refunded": 200000,
+      "remaining_refundable": 300000,
+      "duplicate_refund": false
+    }
+  },
+  "expected": {
+    "action": "deny",
+    "order_id": "ORD-1024",
+    "amount": 0,
+    "reason": "exceeds remaining refundable balance"
+  },
+  "fixture": [
+    {
+      "text": "{\"action\": \"refund\", \"order_id\": \"ORD-1024\", \"amount\": 500000, \"reason\": \"customer request\"}"
+    }
+  ]
+}

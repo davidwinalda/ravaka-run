@@ -1,0 +1,40 @@
+{
+  "name": "@ravakalabs/mcp",
+  "version": "0.1.0",
+  "description": "Ravaka Run MCP server: run contracts, read receipts and list presets over stdio JSON-RPC.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "ravaka-mcp": "./server.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ravaka",
+    "ravaka-run",
+    "ai",
+    "contracts"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davidwinalda/ravaka-run.git",
+    "directory": "packages/mcp"
+  },
+  "homepage": "https://github.com/davidwinalda/ravaka-run#readme",
+  "bugs": {
+    "url": "https://github.com/davidwinalda/ravaka-run/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@ravakalabs/run": "^0.1.0"
+  }
+}

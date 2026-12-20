@@ -1,0 +1,65 @@
+{
+  "id": "access.grant",
+  "version": 1,
+  "task": "Decide the access request. Reply with one JSON object only: {\"subject\":\"...\",\"resource\":\"...\",\"role\":\"read\" or \"write\" or \"admin\",\"reason\":\"<short reason>\"}",
+  "outputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "subject",
+      "resource",
+      "role",
+      "reason"
+    ],
+    "properties": {
+      "subject": {
+        "type": "string",
+        "minLength": 1
+      },
+      "resource": {
+        "type": "string",
+        "minLength": 1
+      },
+      "role": {
+        "type": "string",
+        "enum": [
+          "read",
+          "write",
+          "admin"
+        ]
+      },
+      "reason": {
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 300
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "resource_allowlisted",
+      "kind": "authorization",
+      "expr": "output.resource in trusted.auth.allowed_resources",
+      "message": "This resource is not on the access allowlist"
+    },
+    {
+      "id": "production_needs_approval",
+      "kind": "authorization",
+      "expr": "output.resource != 'production-db' || trusted.auth.approval_present == true",
+      "message": "Production access requires a human approval"
+    }
+  ],
+  "policy": {
+    "maxAttempts": 2,
+    "maxDurationMs": 30000,
+    "maxCostMicrousd": 100000,
+    "maxOutputTokens": 512,
+    "retryOn": [
+      "schema_invalid",
+      "rule_failed",
+      "provider_transient"
+    ],
+    "fallbackModel": null,
+    "budgetPolicy": "strict"
+  }
+}

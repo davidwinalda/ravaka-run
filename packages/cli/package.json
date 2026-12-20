@@ -1,0 +1,37 @@
+{
+  "name": "@ravakalabs/cli",
+  "version": "0.1.0",
+  "description": "Ravaka Run CLI: init a project, run the demo, start the server, inspect contracts.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "ravaka": "./bin/ravaka.mjs"
+  },
+  "files": [
+    "bin",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "ravaka",
+    "ravaka-run",
+    "cli",
+    "ai",
+    "contracts",
+    "verification"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davidwinalda/ravaka-run.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/davidwinalda/ravaka-run#readme",
+  "bugs": {
+    "url": "https://github.com/davidwinalda/ravaka-run/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

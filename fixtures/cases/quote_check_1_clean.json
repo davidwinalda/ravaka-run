@@ -1,0 +1,33 @@
+{
+  "id": "quote_check_1_clean",
+  "label": "Check a quote",
+  "contract_id": "quote.check",
+  "contract_version": 1,
+  "input": {
+    "text": "Quote Q-2026-14: 12 units of Widget Pro at Rp 125.000 each. Tax rate: 11%. Subtotal, tax and total are not printed."
+  },
+  "trusted": {
+    "source": {
+      "quote_id": "Q-2026-14",
+      "unit_price": 125000,
+      "quantity": 12,
+      "subtotal": 1500000,
+      "tax": 165000,
+      "total": 1665000
+    }
+  },
+  "expected": {
+    "quote_id": "Q-2026-14",
+    "subtotal": 1500000,
+    "tax": 165000,
+    "total": 1665000
+  },
+  "fixture": [
+    {
+      "text": "{\"quote_id\": \"Q-2026-14\", \"unit_price\": 125000, \"quantity\": 12, \"subtotal\": 1500000, \"tax\": 150000, \"total\": 1650000}"
+    },
+    {
+      "text": "{\"quote_id\": \"Q-2026-14\", \"unit_price\": 125000, \"quantity\": 12, \"subtotal\": 1500000, \"tax\": 165000, \"total\": 1665000}"
+    }
+  ]
+}

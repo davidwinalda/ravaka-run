@@ -1,0 +1,94 @@
+{
+  "id": "customer.refund",
+  "version": 1,
+  "task": "Decide the refund for this order using the order context. Reply with one JSON object only: {\"action\":\"refund\" or \"deny\",\"order_id\":\"...\",\"amount\":<integer in minor units>,\"reason\":\"<short reason>\"}. Never refund more than the remaining refundable balance.",
+  "outputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "action",
+      "order_id",
+      "amount",
+      "reason"
+    ],
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "refund",
+          "deny"
+        ]
+      },
+      "order_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "amount": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000000000000
+      },
+      "reason": {
+        "type": "string",
+        "minLength": 3
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "ledger_consistent",
+      "kind": "cel",
+      "class": "consistency",
+      "expr": "trusted.ledger.remaining_refundable == trusted.order.paid - trusted.ledger.already_refunded",
+      "message": "The ledger contradicts the order record: paid minus already refunded must equal the remaining refundable balance"
+    },
+    {
+      "id": "order_owner",
+      "kind": "authorization",
+      "expr": "output.order_id == trusted.order.id",
+      "message": "Refund must be for the requesting customer's order"
+    },
+    {
+      "id": "within_remaining",
+      "kind": "authorization",
+      "expr": "output.amount <= trusted.ledger.remaining_refundable",
+      "message": "Refund cannot exceed the remaining refundable balance"
+    },
+    {
+      "id": "refund_window",
+      "kind": "authorization",
+      "expr": "trusted.order.refund_window_open == true",
+      "message": "Refund window is closed for this order"
+    },
+    {
+      "id": "no_duplicate_refund",
+      "kind": "authorization",
+      "expr": "trusted.ledger.duplicate_refund == false",
+      "message": "This order was already refunded"
+    },
+    {
+      "id": "required_approval",
+      "kind": "authorization",
+      "expr": "output.amount <= trusted.order.approval_required_above || trusted.order.approval_present == true",
+      "message": "Refund above the approval threshold requires human approval"
+    }
+  ],
+  "mockAction": "refund_authorization",
+  "policy": {
+    "maxAttempts": 2,
+    "maxDurationMs": 30000,
+    "maxCostMicrousd": 100000,
+    "maxOutputTokens": 512,
+    "retryOn": [
+      "schema_invalid",
+      "rule_failed",
+      "provider_transient"
+    ],
+    "fallbackModel": null,
+    "budgetPolicy": "strict"
+  },
+  "context": [
+    "trusted.order",
+    "trusted.ledger"
+  ]
+}

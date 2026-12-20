@@ -1,0 +1,43 @@
+{
+  "pricing_version": "2026-12-18.1",
+  "verified_at": "2026-12-18",
+  "source_url": "https://docs.fireworks.ai/nexus/apis-and-sdks",
+  "note": "Rates are USD per million tokens, stored as integer micro-USD per million tokens. Verified against the account's Nexus model store on 2026-12-18. 'auto' has no published rate: the served model is chosen at request time.",
+  "models": {
+    "accounts/fireworks/models/deepseek-v4p1-flash-1214": {
+      "provider": "fireworks",
+      "label": "DeepSeek V4.1 Flash 1214",
+      "input_microusd_per_mtok": 150000,
+      "output_microusd_per_mtok": 600000,
+      "verified_at": "2026-12-18",
+      "source_url": "Nexus account model store"
+    },
+    "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast": {
+      "provider": "fireworks",
+      "label": "DeepSeek V4.1 Flash 1214 Ultra-fast",
+      "input_microusd_per_mtok": 375000,
+      "output_microusd_per_mtok": 1500000,
+      "verified_at": "2026-12-18",
+      "source_url": "Nexus account model store"
+    },
+    "accounts/fireworks/models/minimax-m4": {
+      "provider": "fireworks",
+      "label": "MiniMax M4",
+      "input_microusd_per_mtok": 800000,
+      "output_microusd_per_mtok": 3100000,
+      "verified_at": "2026-12-18",
+      "source_url": "Nexus account model store"
+    }
+  },
+  "auto": {
+    "id": "auto",
+    "provider": "nexus",
+    "label": "Nexus Auto",
+    "pricing": "unknown",
+    "auto_candidates": [
+      "accounts/fireworks/models/deepseek-v4p1-flash-1214",
+      "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
+      "accounts/fireworks/models/minimax-m4"
+    ]
+  }
+}

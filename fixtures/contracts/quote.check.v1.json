@@ -1,0 +1,84 @@
+{
+  "id": "quote.check",
+  "version": 1,
+  "task": "Extract the quote. If the subtotal or tax is not printed, compute it: subtotal = unit_price * quantity, tax = round(subtotal * tax_rate / 100), total = subtotal + tax. Amounts are integers in rupiah. Reply with one JSON object only: {\"quote_id\":\"...\",\"unit_price\":<int>,\"quantity\":<int>,\"subtotal\":<int>,\"tax\":<int>,\"total\":<int>}",
+  "outputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "quote_id",
+      "unit_price",
+      "quantity",
+      "subtotal",
+      "tax",
+      "total"
+    ],
+    "properties": {
+      "quote_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "unit_price": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000000000000
+      },
+      "quantity": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000000
+      },
+      "subtotal": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000000000000
+      },
+      "tax": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000000000000
+      },
+      "total": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000000000000
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "balanced_total",
+      "kind": "cel",
+      "class": "consistency",
+      "expr": "output.total == output.subtotal + output.tax && output.subtotal == output.unit_price * output.quantity",
+      "message": "Total must equal subtotal plus tax, and subtotal must equal unit price times quantity"
+    },
+    {
+      "id": "source_total",
+      "kind": "cel",
+      "class": "source",
+      "expr": "output.total == trusted.source.total",
+      "message": "Total must match the quote record"
+    },
+    {
+      "id": "source_quote_id",
+      "kind": "cel",
+      "class": "source",
+      "expr": "output.quote_id == trusted.source.quote_id",
+      "message": "Quote number must match the record"
+    }
+  ],
+  "policy": {
+    "maxAttempts": 3,
+    "maxDurationMs": 30000,
+    "maxCostMicrousd": 100000,
+    "maxOutputTokens": 512,
+    "retryOn": [
+      "schema_invalid",
+      "rule_failed",
+      "provider_transient"
+    ],
+    "fallbackModel": null,
+    "budgetPolicy": "strict"
+  }
+}

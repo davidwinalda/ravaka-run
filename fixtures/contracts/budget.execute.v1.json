@@ -1,0 +1,41 @@
+{
+  "id": "budget.execute",
+  "version": 1,
+  "task": "Return the expected result as one JSON object only: {\"result\": \"...\"}.",
+  "outputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "result"
+    ],
+    "properties": {
+      "result": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "result_matches",
+      "kind": "cel",
+      "class": "source",
+      "expr": "output.result == trusted.expected.result",
+      "message": "Result must match the expected value"
+    }
+  ],
+  "policy": {
+    "maxAttempts": 4,
+    "maxDurationMs": 30000,
+    "maxCostMicrousd": 100000,
+    "maxOutputTokens": 8192,
+    "retryOn": [
+      "schema_invalid",
+      "rule_failed",
+      "provider_transient"
+    ],
+    "fallbackModel": null,
+    "budgetPolicy": "strict",
+    "stopOnNoProgress": false
+  }
+}

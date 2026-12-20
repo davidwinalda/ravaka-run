@@ -1,0 +1,102 @@
+{
+  "id": "invoice.audit",
+  "version": 1,
+  "task": "Read the invoice and copy the numbers exactly as printed. Do not recompute, round or correct them \u2014 if the printed numbers do not add up, copy them anyway. Reply with one JSON object only: {\"invoice_id\":\"...\",\"subtotal\":<integer>,\"tax\":<integer>,\"total\":<integer>,\"currency\":\"IDR\" or \"USD\" or \"EUR\"}",
+  "outputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "invoice_id",
+      "subtotal",
+      "tax",
+      "total",
+      "currency"
+    ],
+    "properties": {
+      "invoice_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "subtotal": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000000000000
+      },
+      "tax": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000000000000
+      },
+      "total": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000000000000
+      },
+      "currency": {
+        "type": "string",
+        "enum": [
+          "IDR",
+          "USD",
+          "EUR"
+        ]
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "source_invoice_id",
+      "kind": "cel",
+      "class": "source",
+      "expr": "output.invoice_id == trusted.source.invoice_id",
+      "message": "Invoice number must match the record"
+    },
+    {
+      "id": "source_subtotal",
+      "kind": "cel",
+      "class": "source",
+      "expr": "output.subtotal == trusted.source.subtotal",
+      "message": "Subtotal must match what was printed"
+    },
+    {
+      "id": "source_tax",
+      "kind": "cel",
+      "class": "source",
+      "expr": "output.tax == trusted.source.tax",
+      "message": "Tax must match what was printed"
+    },
+    {
+      "id": "source_total",
+      "kind": "cel",
+      "class": "source",
+      "expr": "output.total == trusted.source.total",
+      "message": "Total must match what was printed"
+    },
+    {
+      "id": "source_currency",
+      "kind": "cel",
+      "class": "source",
+      "expr": "output.currency == trusted.source.currency",
+      "message": "Currency must match the document"
+    },
+    {
+      "id": "balanced_total",
+      "kind": "cel",
+      "class": "consistency",
+      "expr": "output.total == output.subtotal + output.tax",
+      "message": "The document contradicts itself: total must equal subtotal plus tax"
+    }
+  ],
+  "policy": {
+    "maxAttempts": 2,
+    "maxDurationMs": 30000,
+    "maxCostMicrousd": 100000,
+    "maxOutputTokens": 512,
+    "retryOn": [
+      "schema_invalid",
+      "rule_failed",
+      "provider_transient"
+    ],
+    "fallbackModel": null,
+    "budgetPolicy": "strict"
+  }
+}
