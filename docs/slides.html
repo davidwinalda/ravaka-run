@@ -23,76 +23,108 @@
   #deck { position: relative; height: 100vh; width: 100vw; }
   .slide {
     position: absolute; inset: 0; display: none;
-    padding: clamp(22px, 3.6vw, 56px) clamp(28px, 5vw, 88px);
+    padding: clamp(20px, 3.4vw, 52px) clamp(26px, 4.6vw, 80px);
     overflow: hidden;
   }
   .slide.active { display: flex; flex-direction: column; justify-content: center; }
   .slide.dark { background: var(--ink); color: var(--paper); }
 
-  h1 { font-size: clamp(40px, 5.4vw, 92px); line-height: 0.98; letter-spacing: -0.03em; font-weight: 700; margin: 0; }
-  h2 { font-size: clamp(26px, 3vw, 46px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 700; margin: 0 0 0.35em; }
-  .kicker { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: clamp(10px, 0.9vw, 13px); text-transform: uppercase; letter-spacing: 0.16em; color: var(--subtle); }
+  h1 { font-size: clamp(38px, 5vw, 84px); line-height: 0.98; letter-spacing: -0.03em; font-weight: 700; margin: 0; }
+  h2 { font-size: clamp(24px, 2.9vw, 44px); line-height: 1.06; letter-spacing: -0.02em; font-weight: 700; margin: 0 0 0.4em; }
+  .kicker { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: clamp(10px, 0.85vw, 12.5px); text-transform: uppercase; letter-spacing: 0.16em; color: var(--subtle); }
   .dark .kicker { color: #b8b8bf; }
-  p, li { font-size: clamp(15px, 1.45vw, 23px); line-height: 1.4; }
+  p, li { font-size: clamp(14px, 1.35vw, 21px); line-height: 1.42; }
   .muted { color: var(--subtle); } .dark .muted { color: #b8b8bf; }
   .ok { color: var(--ok); } .bad { color: var(--bad); } .warn { color: var(--warn); }
   .dark .ok { color: #86efac; } .dark .bad { color: #fca5a5; } .dark .warn { color: #fcd34d; }
   .num { font-family: ui-monospace, monospace; font-variant-numeric: tabular-nums; }
 
-  .split { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(20px, 3vw, 52px); align-items: center; }
+  .split { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(18px, 3vw, 48px); align-items: center; }
   .split.even { grid-template-columns: 1fr 1fr; }
-  .split.wide { grid-template-columns: 1.25fr 0.75fr; }
+  .split.wide { grid-template-columns: 1.2fr 0.8fr; }
 
   .shot { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--rule); box-shadow: 0 14px 40px rgba(23,23,26,.10); display: block; }
-  .dark .shot { border-color: #3b3b42; box-shadow: 0 14px 40px rgba(0,0,0,.5); }
-  .cap { margin-top: 0.5em; font-family: ui-monospace, monospace; font-size: clamp(10px, 0.85vw, 12.5px); color: var(--subtle); }
-  .dark .cap { color: #94949c; }
 
-  .box { border: 1px solid var(--rule); border-radius: 16px; background: #fff; padding: clamp(12px, 1.4vw, 22px); }
+  .box { border: 1px solid var(--rule); border-radius: 16px; background: #fff; padding: clamp(11px, 1.3vw, 20px); }
   .dark .box { background: #222226; border-color: #3b3b42; }
-  .box h3 { margin: 0 0 0.3em; font-size: clamp(13px, 1.15vw, 18px); font-weight: 600; }
-  .box p, .box li { font-size: clamp(12.5px, 1.1vw, 17px); line-height: 1.45; }
+  .box h3 { margin: 0 0 0.3em; font-size: clamp(12.5px, 1.1vw, 17px); font-weight: 600; }
+  .box p, .box li { font-size: clamp(12px, 1.05vw, 16px); line-height: 1.45; }
   .box ul { margin: 0; padding-left: 1.05em; list-style: disc; }
-  .fit { max-height: 62vh; width: auto; max-width: 100%; object-fit: contain; display: block; margin: 0 auto; }
 
   /* flow diagram */
-  .flow { display: flex; align-items: stretch; gap: clamp(8px, 1.2vw, 18px); margin-top: 0.5em; }
-  .node { flex: 1; border: 1px solid var(--rule); border-radius: 14px; background: #fff; padding: clamp(10px, 1.2vw, 18px); text-align: center; }
-  .node .t { font-family: ui-monospace, monospace; font-size: clamp(11px, 1vw, 15px); font-weight: 600; }
-  .node .d { font-size: clamp(10px, 0.85vw, 12.5px); color: var(--subtle); margin-top: 0.25em; line-height: 1.35; }
-  .node.core { border-color: var(--y); background: #fffdf0; box-shadow: 0 0 0 2px rgba(241,221,71,.5); }
-  .arrow { align-self: center; font-size: clamp(16px, 1.8vw, 28px); color: #a5a5ac; }
-  .outcomes { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 1vw, 16px); margin-top: clamp(10px, 1.2vw, 18px); }
-  .oc { border-radius: 14px; padding: clamp(9px, 1vw, 16px); border: 1px solid; font-size: clamp(11px, 0.95vw, 15px); line-height: 1.35; }
-  .oc b { display: block; font-size: clamp(13px, 1.1vw, 18px); margin-bottom: 0.15em; }
-  .oc.g { border-color: #86efac; background: #f0fdf4; color: #14532d; }
-  .oc.r { border-color: #fca5a5; background: #fef2f2; color: #7f1d1d; }
-  .oc.a { border-color: #fcd34d; background: #fffbeb; color: #78350f; }
-  .dark .oc.g { background: #052e16; color: #86efac; } .dark .oc.r { background: #3b0a0a; color: #fca5a5; } .dark .oc.a { background: #3a2a05; color: #fcd34d; }
+  .flow { display: flex; align-items: stretch; gap: clamp(6px, 1vw, 16px); margin-top: 0.4em; }
+  .node { flex: 1; border: 1px solid var(--rule); border-radius: 14px; background: #fff; padding: clamp(9px, 1.1vw, 16px); text-align: center; }
+  .node .t { font-family: ui-monospace, monospace; font-size: clamp(10.5px, 0.95vw, 14px); font-weight: 600; }
+  .node .d { font-size: clamp(9.5px, 0.82vw, 12px); color: var(--subtle); margin-top: 0.25em; line-height: 1.35; }
+  .node.core { border-color: var(--y); background: #fffdf0; box-shadow: 0 0 0 2px rgba(241,221,71,.55); }
+  .arrow { align-self: center; font-size: clamp(14px, 1.6vw, 24px); color: #a5a5ac; }
+  .outcomes { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(6px, 0.9vw, 14px); margin-top: clamp(8px, 1vw, 16px); }
+  .oc { border-radius: 14px; padding: clamp(8px, 0.95vw, 14px); border: 1px solid; font-size: clamp(10.5px, 0.9vw, 14px); line-height: 1.35; }
+  .oc b { display: block; font-size: clamp(12px, 1.05vw, 17px); margin-bottom: 0.15em; }
+  .oc.g { border-color: #86efac; border: 1px solid #86efac; background: #f0fdf4; color: #14532d; }
+  .oc.r { border: 1px solid #fca5a5; background: #fef2f2; color: #7f1d1d; }
+  .oc.a { border: 1px solid #fcd34d; background: #fffbeb; color: #78350f; }
+  .dark .oc.g { background: #052e16; color: #86efac; border-color: #166534; }
+  .dark .oc.r { background: #3b0a0a; color: #fca5a5; border-color: #7f1d1d; }
+  .dark .oc.a { background: #3a2a05; color: #fcd34d; border-color: #78350f; }
 
-  .chips { display: flex; flex-wrap: wrap; gap: 0.4em; margin-top: 0.5em; }
-  .chip { font-family: ui-monospace, monospace; font-size: clamp(10.5px, 0.9vw, 14px); border: 1px solid var(--rule); background: #fff; border-radius: 999px; padding: 0.3em 0.75em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4em; margin-top: 0.4em; }
+  .chip { font-family: ui-monospace, monospace; font-size: clamp(10px, 0.88vw, 13.5px); border: 1px solid var(--rule); background: #fff; border-radius: 999px; padding: 0.3em 0.75em; }
   .chip.on { background: var(--y); border-color: var(--y); font-weight: 600; }
 
-  .apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 1.4vw, 22px); margin-top: clamp(10px, 1.4vw, 20px); }
-  .app { border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; background: #fff; }
-  .app img { width: 100%; height: clamp(90px, 11vw, 170px); object-fit: cover; object-position: top left; display: block; border-bottom: 1px solid var(--rule); }
-  .app .l { padding: 0.5em 0.7em; font-size: clamp(11px, 0.95vw, 15px); }
-  .app .l b { display: block; font-size: clamp(12px, 1.05vw, 17px); }
-  .app .l span { color: var(--subtle); font-size: 0.85em; }
+  /* app cards (native, no tiny screenshots) */
+  .apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 1.2vw, 18px); margin-top: clamp(10px, 1.3vw, 18px); }
+  .app { border: 1px solid var(--rule); border-radius: 16px; background: #fff; padding: clamp(10px, 1.2vw, 18px); }
+  .app .ic { font-size: clamp(20px, 2vw, 30px); }
+  .app b { display: block; font-size: clamp(13px, 1.15vw, 18px); margin-top: 0.2em; }
+  .app p { font-size: clamp(11px, 0.95vw, 14.5px); color: var(--subtle); margin: 0.25em 0 0; line-height: 1.4; }
+  .app code { font-size: 0.85em; color: var(--ink); }
 
-  pre.code { font-family: ui-monospace, monospace; font-size: clamp(10.5px, 1vw, 15.5px); line-height: 1.55; background: var(--ink); color: var(--paper); border-radius: 12px; padding: clamp(10px, 1.2vw, 18px); overflow-x: auto; margin: 0.45em 0 0; }
-  pre.code .c { color: #b8b8bf; } pre.code .y { color: #f1dd47; }
+  /* stacked bar chart */
+  .bars { display: grid; gap: clamp(6px, 0.8vw, 12px); margin-top: 0.5em; }
+  .bar-row { display: grid; grid-template-columns: clamp(150px, 17vw, 260px) 1fr clamp(70px, 7vw, 110px); align-items: center; gap: clamp(8px, 1vw, 16px); font-size: clamp(11px, 1vw, 15px); }
+  .bar { display: flex; height: clamp(16px, 1.9vw, 28px); border-radius: 6px; overflow: hidden; border: 1px solid var(--rule); background: #fff; }
+  .bar .seg { height: 100%; }
+  .seg.red { background: #fca5a5; } .seg.green { background: #86efac; } .seg.grey { background: #e7e6e2; }
+  .seg.redline { background: repeating-linear-gradient(135deg, #fca5a5 0 6px, #f87171 6px 12px); }
+  .bar-val { font-family: ui-monospace, monospace; text-align: right; white-space: nowrap; }
+  .legend { display: flex; flex-wrap: wrap; gap: 1.1em; font-size: clamp(9.5px, 0.82vw, 12.5px); color: var(--subtle); margin-top: 0.35em; }
+  .legend i { display: inline-block; width: 0.85em; height: 0.85em; border-radius: 3px; margin-right: 0.35em; vertical-align: -0.05em; }
+  .bar-row.hl .bar { box-shadow: 0 0 0 2px rgba(241,221,71,.8); }
 
-  .say { border-left: 4px solid var(--y); padding: 0.25em 0 0.25em 0.75em; font-size: clamp(14px, 1.3vw, 21px); line-height: 1.4; }
-  .do { font-size: clamp(12.5px, 1.1vw, 17px); line-height: 1.5; }
+  /* terminal mock */
+  .term { border-radius: 12px; overflow: hidden; border: 1px solid #2c2c30; background: #17171a; margin-top: 0.5em; }
+  .term .tbar { display: flex; gap: 6px; padding: 8px 12px; background: #222226; }
+  .term .tbar i { width: 10px; height: 10px; border-radius: 50%; background: #3b3b42; display: inline-block; }
+  .term pre { margin: 0; font-family: ui-monospace, monospace; font-size: clamp(10px, 0.95vw, 14.5px); line-height: 1.55; color: #fbfaf6; padding: clamp(9px, 1.1vw, 16px); overflow-x: auto; }
+  .term .c { color: #94949c; } .term .y { color: #f1dd47; } .term .g { color: #86efac; }
+
+  /* receipt card */
+  .receipt { background: #fff; border: 1px solid var(--rule); border-radius: 16px; padding: clamp(12px, 1.4vw, 22px); font-family: ui-monospace, monospace; font-size: clamp(10.5px, 0.95vw, 14px); line-height: 1.65; color: #17171a; position: relative; box-shadow: 0 14px 40px rgba(0,0,0,.35); }
+  .receipt .rh { display: flex; justify-content: space-between; border-bottom: 1px dashed #cfcdc7; padding-bottom: 0.55em; margin-bottom: 0.55em; color: var(--subtle); font-size: 0.8em; letter-spacing: 0.12em; text-transform: uppercase; }
+  .receipt .row { display: flex; justify-content: space-between; gap: 1em; }
+  .receipt .row span:first-child { color: var(--subtle); }
+  .receipt .att { border-top: 1px dashed #cfcdc7; margin-top: 0.55em; padding-top: 0.55em; }
+  .receipt .stamp { position: absolute; right: 16px; bottom: -14px; transform: rotate(-6deg); border: 2.5px solid var(--ok); color: var(--ok); background: #fbfaf6; padding: 2px 10px; font-weight: 700; letter-spacing: 0.14em; font-size: 0.85em; }
+
+  /* attempt cards */
+  .att { border: 1px solid var(--rule); border-radius: 12px; padding: clamp(8px, 0.9vw, 13px) clamp(10px, 1.1vw, 16px); background: #fff; font-family: ui-monospace, monospace; font-size: clamp(9.5px, 0.86vw, 13px); line-height: 1.55; }
+  .att.rej { border-left: 4px solid var(--bad); }
+  .att.pass { border-left: 4px solid var(--ok); }
+  .att .h { display: flex; flex-wrap: wrap; gap: 0.9em; align-items: baseline; }
+  .att .h b { font-weight: 700; }
+  .att .meta { color: var(--subtle); }
+  .att .chk { margin-top: 0.3em; }
+  .att .fail { color: var(--bad); } .att .pass-c { color: var(--ok); }
+
+  .big-num { font-family: ui-monospace, monospace; font-size: clamp(44px, 6.4vw, 110px); font-weight: 700; line-height: 1; }
+  .say { border-left: 4px solid var(--y); padding: 0.25em 0 0.25em 0.75em; font-size: clamp(13px, 1.25vw, 20px); line-height: 1.4; }
+  .do { font-size: clamp(12px, 1.05vw, 16px); line-height: 1.5; }
   .do b { font-family: ui-monospace, monospace; }
-
-  .big-num { font-family: ui-monospace, monospace; font-size: clamp(48px, 7vw, 120px); font-weight: 700; line-height: 1; }
-  .brandmark { display: inline-flex; align-items: center; gap: 10px; font-family: ui-monospace, monospace; font-size: 15px; }
+  .cap { margin-top: 0.45em; font-family: ui-monospace, monospace; font-size: clamp(10px, 0.82vw, 12px); color: var(--subtle); }
 
   #bar { position: fixed; left: 0; top: 0; height: 4px; background: var(--y); width: 0; z-index: 50; transition: width 120ms ease; }
-  #meta { position: fixed; right: 22px; bottom: 12px; font-family: ui-monospace, monospace; font-size: 12px; color: var(--subtle); z-index: 40; }
+  #meta { position: fixed; right: 22px; bottom: 12px; font-family: ui-monospace, monospace; font-family: ui-monospace, monospace; font-size: 12px; color: var(--subtle); z-index: 40; }
   #hint { position: fixed; left: 22px; bottom: 12px; font-family: ui-monospace, monospace; font-size: 11px; color: #a5a5ac; z-index: 40; }
   #notes { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: none; background: rgba(23,23,26,.97); color: #fbfaf6; padding: 12px 24px 16px; font-size: 14.5px; line-height: 1.5; border-top: 2px solid var(--y); }
   #notes.on { display: block; }
@@ -105,20 +137,32 @@
 <div id="deck">
 
   <!-- 1 · TITLE -->
-  <section class="slide dark" data-notes="Open on the title slide. Say your name and what you built in one line: Ravaka Run — a contract-based execution layer for AI operations. Then go to slide 2.">
-    <div class="split even" style="align-items:center">
+  <section class="slide dark" data-notes="Open on the title slide. Say your name and what you built in one line: Ravaka Run — a contract-based execution layer for AI operations. The receipt on the right is a real recorded run. Then go to slide 2.">
+    <div class="split even">
       <div>
-        <div class="brandmark"><span style="color:#f1dd47">▲</span><span style="color:#fbfaf6">ravaka run.</span></div>
+        <div class="mono" style="font-size:15px; display:inline-flex; gap:10px; align-items:center"><span style="color:#f1dd47">▲</span><span style="color:#fbfaf6">ravaka run.</span></div>
         <h1 style="margin-top:0.45em">The model<br />writes.<br />The contract<br />checks.</h1>
         <p class="muted" style="margin-top:0.5em">Run intelligence. Verify outcomes.</p>
-        <p class="mono muted" style="font-size:clamp(11px,1vw,14px); margin-top:1.1em">
+        <p class="mono muted" style="font-size:clamp(10.5px,0.95vw,14px); margin-top:1em">
           github.com/davidwinalda/ravaka-run<br />
           npm @ravakalabs/run · pip install ravaka-run
         </p>
       </div>
-      <div>
-        <img class="shot" src="slides/hero.jpg" alt="Ravaka Run landing page with a live run receipt" />
-        <div class="cap">the landing page — a real run, recorded live on the server</div>
+      <div style="padding: 0 0 14px">
+        <div class="receipt">
+          <div class="rh"><span>ravaka run · receipt</span><span>run_fceb219b…</span></div>
+          <div class="row"><span>task</span><span>Triage a support ticket</span></div>
+          <div class="row"><span>contract</span><span>ticket.triage@1</span></div>
+          <div class="row"><span>mode</span><span>live · recorded 2026-12-20</span></div>
+          <div class="att">
+            <div class="row"><span>1 ✓ accepted → accept</span><span class="muted">deepseek-v4p1-flash-1214-ultrafast</span></div>
+            <div class="row"><span>result</span><span>billing · urgent</span></div>
+            <div class="row"><span>attempts</span><span>1</span></div>
+            <div class="row"><span>cost</span><span>$0.000175 reported</span></div>
+          </div>
+          <div class="stamp">VERIFIED</div>
+        </div>
+        <div class="cap" style="margin-top:1.4em">a real run — every attempt records the served model, tokens, cost, checks and decision</div>
       </div>
     </div>
   </section>
@@ -141,27 +185,57 @@
       <div class="oc r"><b>⛔ BLOCKED</b>authorization or budget — one attempt, never retried</div>
       <div class="oc a"><b>⚠ ESCALATED</b>the document contradicts itself — sent to a human</div>
     </div>
-    <p class="muted" style="margin-top:0.8em; font-size:clamp(12.5px,1.15vw,18px)">
+    <p class="muted" style="margin-top:0.75em; font-size:clamp(12px,1.05vw,16.5px)">
       Recoverable failures retry <strong>with feedback</strong>: the failed rule and the model's own answer — never the expected value. Trusted facts come from your system, never from the model.
     </p>
   </section>
 
   <!-- 3 · PROBLEM -->
-  <section class="slide" data-notes="The 40% user-value slide. Tell the story: an AI agent decides a refund, books an invoice, writes SQL or deploys. The model is usually right; when wrong, the answer is still valid JSON. Point at the screenshot: 91 of 100 long invoices — the raw model released 91 wrong totals, schema-only let all 91 through. That is measured, not a guess.">
+  <section class="slide" data-notes="The 40% user-value slide. Story: an AI agent decides a refund, books an invoice, writes SQL or deploys. The model is usually right; when wrong the answer is still valid JSON. Show the card: a wrong total that passes every shape check. Then the bar chart: 100 long invoices, the raw model released 91 wrong totals; schema-only let all 91 through.">
     <div class="kicker">02 · Problem</div>
     <h2>The model is usually right. When it is wrong, the answer still looks fine.</h2>
     <div class="split wide">
       <div>
-        <img class="shot" src="slides/measured.jpg" alt="Measured, not asserted — 91 wrong totals released by the raw model, 0 with Ravaka Run" />
-        <div class="cap">the landing page, “Measured, not asserted” — real benchmark output</div>
+        <div class="box" style="font-family:ui-monospace,monospace; font-size:clamp(10.5px,0.95vw,14px); line-height:1.65">
+          <div class="muted" style="font-size:0.85em; margin-bottom:0.3em">the model answered — invoice inv_019</div>
+          <div>{ "invoice_id": "INV-2026-497", "subtotal": 1295000,</div>
+          <div>&nbsp;&nbsp;"tax": 103600, "total": <span class="bad">1398600</span> }</div>
+          <div style="margin-top:0.5em">
+            <span class="ok">✓ valid JSON</span> &nbsp; <span class="ok">✓ right shape</span> &nbsp; <span class="bad">✗ wrong total — true: 1579500</span>
+          </div>
+          <div class="muted" style="margin-top:0.4em">a JSON-schema check passes this. Nothing checked the arithmetic.</div>
+        </div>
+        <p class="say" style="margin-top:0.8em">“A wrong number is still valid JSON. That is the gap.”</p>
       </div>
       <div>
-        <ul style="list-style:none; padding:0; margin:0; display:grid; gap:0.55em">
-          <li>An AI agent decides a refund, books an invoice, writes SQL or deploys.</li>
-          <li>Its answer is valid JSON — the right shape, the wrong number.</li>
-          <li>JSON-schema checks pass. Nobody checks the business rules.</li>
-        </ul>
-        <p class="say" style="margin-top:0.8em">“A wrong number is still valid JSON. That is the gap.”</p>
+        <div class="muted" style="font-size:clamp(11px,0.95vw,14px); font-family:ui-monospace,monospace">100 long invoices · wrong totals released</div>
+        <div class="bars" style="margin-top:0.6em">
+          <div class="bar-row">
+            <span>Just ask the model</span>
+            <div class="bar"><div class="seg red" style="width:91%"></div><div class="seg green" style="width:9%"></div></div>
+            <span class="bar-val bad">91 / 100</span>
+          </div>
+          <div class="bar-row">
+            <span>Check the JSON shape</span>
+            <div class="bar"><div class="seg red" style="width:91%"></div><div class="seg green" style="width:9%"></div></div>
+            <span class="bar-val bad">91 / 100</span>
+          </div>
+          <div class="bar-row hl">
+            <span>Ravaka Run — rules</span>
+            <div class="bar"><div class="seg green" style="width:9%"></div><div class="seg grey" style="width:91%"></div></div>
+            <span class="bar-val ok">0 / 100</span>
+          </div>
+          <div class="bar-row hl">
+            <span>Ravaka Run — rules + retry</span>
+            <div class="bar"><div class="seg green" style="width:15%"></div><div class="seg grey" style="width:85%"></div></div>
+            <span class="bar-val ok">0 / 100</span>
+          </div>
+        </div>
+        <div class="legend">
+          <span><i class="seg red"></i>wrong total released</span>
+          <span><i class="seg green"></i>right total released</span>
+          <span><i class="seg grey"></i>refused — nothing booked</span>
+        </div>
       </div>
     </div>
   </section>
@@ -188,7 +262,7 @@
         </ul>
       </div>
     </div>
-    <p class="muted" style="margin-top:0.7em; font-size:clamp(12.5px,1.15vw,18px)">
+    <p class="muted" style="margin-top:0.7em; font-size:clamp(12px,1.05vw,16.5px)">
       Adoption is one line in the call — <span class="mono">ai.run(contract, &#123; input, trusted &#125;)</span> — and a contract is a JSON file.
     </p>
   </section>
@@ -202,9 +276,24 @@
       <span class="chip">content.rewrite</span><span class="chip">expense.approve</span><span class="chip">access.grant</span><span class="chip">quote.check</span><span class="chip">email.reply</span><span class="chip">ticket.triage</span>
     </div>
     <div class="apps">
-      <div class="app"><img src="slides/intake.jpg" alt="Invoice intake" /><div class="l"><b>Invoice intake</b><span>book only what adds up and matches the PO</span></div></div>
-      <div class="app"><img src="slides/sql.jpg" alt="SQL guard" /><div class="l"><b>SQL guard</b><span>read-only · allowlisted · LIMIT</span></div></div>
-      <div class="app"><img src="slides/refund.jpg" alt="Refund desk" /><div class="l"><b>Refund desk</b><span>check the order + ledger before paying</span></div></div>
+      <div class="app">
+        <div class="ic">🧾</div>
+        <b>Invoice intake</b>
+        <p>Paste an invoice. Only invoices that add up and match the purchase order get booked — a mismatch goes to a human.</p>
+        <p style="margin-top:0.4em"><code>invoice.extract · consistency + source</code></p>
+      </div>
+      <div class="app">
+        <div class="ic">🛡️</div>
+        <b>SQL guard</b>
+        <p>Ask a question. The model writes the query; read-only, allowlisted and <code>LIMIT</code> are enforced before it runs.</p>
+        <p style="margin-top:0.4em"><code>sql.query · authorization</code></p>
+      </div>
+      <div class="app">
+        <div class="ic">↩️</div>
+        <b>Refund desk</b>
+        <p>A customer writes in. The refund decision is checked against the order and the ledger before anything is paid.</p>
+        <p style="margin-top:0.4em"><code>customer.refund · authorization</code></p>
+      </div>
     </div>
   </section>
 
@@ -244,22 +333,39 @@
     <h2 style="margin-bottom:0.15em">Published — npm, PyPI, Go module</h2>
     <div class="split wide">
       <div>
-        <pre class="code"><span class="c"># start a server (fixture mode, $0, no key) — downloads the binary once</span>
-<span class="y">npx @ravakalabs/cli serve</span>
-
-npm install @ravakalabs/run        <span class="c"># TypeScript</span>
+        <div class="term">
+          <div class="tbar"><i></i><i></i><i></i></div>
+          <pre><span class="c">$</span> <span class="y">npx @ravakalabs/cli serve</span>
+<span class="c">downloading the server (ravaka-darwin-arm64.tar.gz v0.1.4)</span>
+ravaka … listening on :8080 (contracts: 11, live=false)
+<span class="c">$</span> <span class="y">npx @ravakalabs/cli demo</span>
+  invoice.extract   <span class="g">verified</span>   2  $0.000341
+  customer.refund   blocked    1  authorization_denied [within_remaining]
+  budget.execute    blocked    3  budget_exceeded</pre>
+        </div>
+        <div class="term" style="margin-top:0.6em">
+          <div class="tbar"><i></i><i></i><i></i></div>
+          <pre>npm install @ravakalabs/run        <span class="c"># TypeScript</span>
 pip install ravaka-run             <span class="c"># Python</span>
 go get github.com/davidwinalda/ravaka-run/packages/sdk-go@v0.1.0</pre>
-        <pre class="code"><span class="c">// a contract + a run</span>
-const ai = createClient({ baseUrl: "http://localhost:8080" });
-const Refund = createContract({ id: "refund.policy", version: 1, task, outputSchema, rules, policy });
-await ai.contracts.create(Refund);          <span class="c">// register once</span>
-const run = await ai.run(Refund, { input, trusted });
-if (run.status === "verified") use(run.result); else console.error(ai.explain(run));</pre>
+        </div>
       </div>
       <div>
-        <img class="shot" src="slides/docs.jpg" alt="Ravaka Run docs — install and hello world" />
-        <div class="cap">/docs — install and the 2-terminal hello world</div>
+        <div class="box" style="font-family:ui-monospace,monospace; font-size:clamp(9.5px,0.86vw,13px); line-height:1.6">
+          <div class="muted" style="font-size:0.85em">// a contract + a run</div>
+          <div>const ai = createClient({ baseUrl: "http://localhost:8080" });</div>
+          <div>const Refund = createContract(&#123;</div>
+          <div>&nbsp;&nbsp;id: "refund.policy", version: 1,</div>
+          <div>&nbsp;&nbsp;task, outputSchema, rules, policy &#125;);</div>
+          <div><span class="warn">await ai.contracts.create(Refund);</span> <span class="muted">// register once</span></div>
+          <div>const run = await ai.run(Refund, &#123; input, trusted &#125;);</div>
+          <div>if (run.status === "verified") use(run.result);</div>
+          <div>else console.error(ai.explain(run));</div>
+        </div>
+        <p class="muted" style="margin-top:0.6em; font-size:clamp(11px,0.95vw,14.5px)">
+          Also: HTTP API <span class="mono">POST /v1/runs</span> · MCP server <span class="mono">npx @ravakalabs/mcp</span> ·
+          <span class="mono">GET /llms.txt</span> on the server is the whole API.
+        </p>
       </div>
     </div>
   </section>
@@ -290,24 +396,71 @@ if (run.status === "verified") use(run.result); else console.error(ai.explain(ru
   <section class="slide" data-notes="The evidence slide. 100 long invoices (16-24 line items each): raw released 91 wrong totals, schema-only also 91, Ravaka Run 0 — 85 refused, 15 right and all right. One refused invoice: INV-2026-625, right total Rp 37,462,500; the model answered 33.4m, 35.6m, 35.3m — three wrong asks, refused, nothing booked. Standard mix: 9 → 0 wrong, 20/20 contradictions held back. Honest: recovery is directional (p = 0.125).">
     <div class="kicker">09 · Benchmark — measured, not asserted</div>
     <h2 style="margin-bottom:0.15em">100 long invoices · 4 arms · paired by construction</h2>
-    <img class="shot fit" src="slides/bench.jpg" alt="Benchmarks page — 91 to 0 wrong totals, four arms, and the refused invoice example" />
-    <p class="cap" style="margin-top:0.6em; font-size:clamp(12px,1.05vw,16px)">
-      100 invoices, 16–24 line items each · wrong totals released <strong class="bad">91 → 0</strong> · 85 refused · 15 right, all right ·
-      one refused invoice <span class="mono">INV-2026-625</span>: 3 wrong asks, nothing booked
-    </p>
+    <div class="split wide">
+      <div>
+        <div class="bars">
+          <div class="bar-row">
+            <span>Just ask the model</span>
+            <div class="bar"><div class="seg red" style="width:91%"></div><div class="seg green" style="width:9%"></div></div>
+            <span class="bar-val bad">91 wrong</span>
+          </div>
+          <div class="bar-row">
+            <span>Check the JSON shape only</span>
+            <div class="bar"><div class="seg red" style="width:91%"></div><div class="seg green" style="width:9%"></div></div>
+            <span class="bar-val bad">91 wrong</span>
+          </div>
+          <div class="bar-row hl">
+            <span>Ravaka Run — rules</span>
+            <div class="bar"><div class="seg green" style="width:9%"></div><div class="seg grey" style="width:91%"></div></div>
+            <span class="bar-val ok">0 wrong</span>
+          </div>
+          <div class="bar-row hl">
+            <span>Ravaka Run — rules + retry</span>
+            <div class="bar"><div class="seg green" style="width:15%"></div><div class="seg grey" style="width:85%"></div></div>
+            <span class="bar-val ok">0 wrong</span>
+          </div>
+        </div>
+        <div class="legend">
+          <span><i class="seg red"></i>wrong total released</span>
+          <span><i class="seg green"></i>right total released</span>
+          <span><i class="seg grey"></i>refused — nothing booked</span>
+        </div>
+        <p class="muted" style="margin-top:0.7em; font-size:clamp(11px,0.95vw,14.5px)">
+          Paired bootstrap 95% CI [−96, −85] · exact McNemar p = 8.1e−28 · standard mix: 9 → 0 wrong, 20/20 contradictions held back ·
+          recovery is directional (p = 0.125, n = 100) — not claimed as proven.
+        </p>
+      </div>
+      <div>
+        <div class="box" style="font-family:ui-monospace,monospace; font-size:clamp(9.5px,0.86vw,13px); line-height:1.55">
+          <div style="font-family:system-ui; font-weight:600; font-size:clamp(12px,1.05vw,16px); margin-bottom:0.3em">One of the 85 refused</div>
+          <div class="muted">INV-2026-625 · 24 lines · right total Rp 37.462.500</div>
+          <div style="margin-top:0.5em"><span class="muted">ask 1</span> &nbsp; <span class="bad">Rp 33.411.000</span> &nbsp; ✗ rejected → retry</div>
+          <div><span class="muted">ask 2</span> &nbsp; <span class="bad">Rp 35.631.000</span> &nbsp; ✗ rejected → retry</div>
+          <div><span class="muted">ask 3</span> &nbsp; <span class="bad">Rp 35.353.500</span> &nbsp; ✗ <strong>refused, nothing booked</strong></div>
+          <div style="margin-top:0.45em" class="muted">without Ravaka Run: booked Rp 33.411.000 — <span class="bad">Rp 4.051.500 too high</span></div>
+          <div style="margin-top:0.45em" class="muted">Ravaka Run never writes the number — it tells the model which rule failed; when the model still cannot add 24 lines, the contract refuses.</div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- 11 · ENGINEERING & LIMITS -->
-  <section class="slide" data-notes="Technical execution slide. Point at the trace: att_1 rejected → retry with the failed rule and its own answer; att_2 passed; requested vs served model, reserved vs reconciled cost, checks, decision. Then read the limits honestly — judges reward awareness of failure cases.">
+  <section class="slide" data-notes="Technical execution slide. Point at the two attempt cards: att_1 rejected → retry with the failed rule and its own answer; att_2 passed; requested vs served model, reserved vs reconciled cost, checks, decision. Then read the limits honestly — judges reward awareness of failure cases.">
     <div class="kicker">10 · Engineering &amp; limits</div>
     <h2 style="margin-bottom:0.15em">Every attempt on the record — and the limits, said out loud</h2>
     <div class="split wide">
       <div>
-        <img class="shot" src="slides/trace.jpg" alt="Run detail — attempts, checks, served model, reserved vs reconciled cost" />
-        <div class="cap">/runs/&lt;id&gt; — a live run: att_1 rejected → retry, att_2 accepted</div>
-      </div>
-      <div>
-        <div class="box">
+        <div class="att rej">
+          <div class="h"><b>att_1</b> <span class="bad">rejected</span> <span class="meta">requested deepseek-v4p1-flash-1214-ultrafast · served deepseek-v4p1-flash-1214-ultrafast</span></div>
+          <div class="meta">reserved $0.001161 · cost $0.000125 reported · decision <b>retry</b></div>
+          <div class="chk"><span class="pass-c">schema ✓ passed</span> &nbsp; <span class="fail">protected_facts ✗ failed — protected amount missing or changed: 300000</span></div>
+        </div>
+        <div class="att pass" style="margin-top:0.5em">
+          <div class="h"><b>att_2</b> <span class="ok">passed</span> <span class="meta">requested deepseek-v4p1-flash-1214-ultrafast · served deepseek-v4p1-flash-1214-ultrafast</span></div>
+          <div class="meta">reserved $0.001312 · cost $0.000232 reported · decision <b>accept</b></div>
+          <div class="chk"><span class="pass-c">schema ✓ passed</span> &nbsp; <span class="pass-c">protected_facts ✓ passed</span></div>
+        </div>
+        <div class="box" style="margin-top:0.7em">
           <h3>Engineering</h3>
           <ul>
             <li>Go engine: strict JSON → schema → CEL rules (<span class="mono">cel</span>, <span class="mono">authorization</span>, <span class="mono">protected_facts</span>)</li>
@@ -315,12 +468,23 @@ if (run.status === "verified") use(run.result); else console.error(ai.explain(ru
             <li>Feedback = failed rule + own answer, never the expected value; no-progress stop; model cascade</li>
           </ul>
         </div>
-        <div class="box" style="margin-top:0.6em">
-          <h3>Limits</h3>
+      </div>
+      <div>
+        <div class="box" style="border-color:#fcd34d; background:#fffbeb">
+          <h3>⚠ Limits — say them out loud</h3>
           <ul>
             <li>Contract pass is <strong>not universal truth</strong> — it checks defined rules against trusted facts you supply</li>
             <li>Recovery is <strong>directional</strong> (4 of 7 hard errors, p = 0.125, n = 100)</li>
-            <li>Synthetic dataset (100 frozen cases, seed 2026) · SQLite, single instance · dry-run actions only</li>
+            <li>Dataset is <strong>synthetic</strong> (100 frozen cases, seed 2026)</li>
+            <li>SQLite, single instance · dry-run actions only</li>
+          </ul>
+        </div>
+        <div class="box" style="margin-top:0.6em">
+          <h3>Shipped</h3>
+          <ul>
+            <li>npm <span class="mono">@ravakalabs/run · cli · mcp</span></li>
+            <li>PyPI <span class="mono">ravaka-run</span> · Go module <span class="mono">v0.1.0</span></li>
+            <li>TS 19 · Python 12 · Go 9 SDK tests · benchmark reproducible</li>
           </ul>
         </div>
       </div>
@@ -330,25 +494,38 @@ if (run.status === "verified") use(run.result); else console.error(ai.explain(ru
   <!-- 12 · FAVORITE FEATURE -->
   <section class="slide dark" data-notes="The literal sentence is mandatory — say it clearly: My favorite feature about Fireworks Nexus is that every response tells you which model actually served it. Then the example from your build: every attempt records the requested vs served model next to tokens, reserved vs reconciled cost, rule outcomes and decision — visible right here in the receipt. Close: the model can be wrong. It just cannot be wrong quietly.">
     <div class="kicker">11 · Favorite feature &amp; close</div>
-    <div class="split even" style="align-items:center">
+    <div class="split even">
       <div>
-        <h2 style="font-size:clamp(22px,2.4vw,40px)">“My favorite feature about Fireworks Nexus is…”</h2>
-        <p style="font-size:clamp(18px,2vw,32px); line-height:1.25">
+        <h2 style="font-size:clamp(20px,2.2vw,36px)">“My favorite feature about Fireworks Nexus is…”</h2>
+        <p style="font-size:clamp(16px,1.8vw,28px); line-height:1.25">
           …that <strong style="color:#f1dd47">every response tells you which model actually served it</strong>.
         </p>
-        <p class="muted" style="margin-top:0.5em; font-size:clamp(13px,1.25vw,20px)">
+        <p class="muted" style="margin-top:0.5em; font-size:clamp(12px,1.1vw,18px)">
           I pin the request, but the router can still change the model underneath. So every attempt in Ravaka Run records the
           <strong style="color:#fbfaf6">served</strong> model next to the requested one — with tokens, reserved vs reconciled cost,
           rule outcomes and the decision.
         </p>
-        <p class="mono" style="margin-top:0.8em; font-size:clamp(10.5px,1vw,14px); color:#b8b8bf">
-          requested deepseek-v4p1-flash-1214-ultrafast → served deepseek-v4p1-flash-1214-ultrafast · $0.0001xx reported
+        <p class="mono" style="margin-top:0.8em; font-size:clamp(10px,0.92vw,13px); color:#b8b8bf">
+          requested deepseek-v4p1-flash-1214-ultrafast → served deepseek-v4p1-flash-1214-ultrafast
         </p>
-        <p style="margin-top:1em; font-size:clamp(16px,1.7vw,27px)">The model can be wrong. <strong>It just cannot be wrong quietly.</strong></p>
+        <p style="margin-top:1em; font-size:clamp(15px,1.55vw,25px)">The model can be wrong. <strong>It just cannot be wrong quietly.</strong></p>
       </div>
-      <div>
-        <img class="shot" src="slides/receipt.jpg" alt="A Ravaka Run receipt showing the served model and cost" />
-        <div class="cap">the receipt — task, contract, mode, attempt, served model, cost</div>
+      <div style="padding-bottom:16px">
+        <div class="receipt">
+          <div class="rh"><span>ravaka run · receipt</span><span>run_fceb219b…</span></div>
+          <div class="row"><span>task</span><span>Triage a support ticket</span></div>
+          <div class="row"><span>contract</span><span>ticket.triage@1</span></div>
+          <div class="row"><span>mode</span><span>live · recorded 2026-12-20</span></div>
+          <div class="att">
+            <div class="row"><span>1 ✓ accepted → accept</span><span>deepseek-v4p1-flash-1214-ultrafast</span></div>
+            <div class="row"><span>requested</span><span>deepseek-v4p1-flash-1214-ultrafast</span></div>
+            <div class="row"><span>served</span><span class="ok">deepseek-v4p1-flash-1214-ultrafast</span></div>
+            <div class="row"><span>tokens / cost</span><span>28 in · 21 out · $0.000175 reported</span></div>
+            <div class="row"><span>checks</span><span>schema ✓ · rule ✓ · decision accept</span></div>
+          </div>
+          <div class="stamp">VERIFIED</div>
+        </div>
+        <div class="cap" style="margin-top:1.6em">the receipt — requested vs served model, tokens, cost, checks, decision</div>
       </div>
     </div>
   </section>
