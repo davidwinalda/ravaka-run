@@ -1,6 +1,6 @@
 {
   "name": "@ravakalabs/cli",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Ravaka Run CLI: init a project, run the demo, start the server, inspect contracts.",
   "license": "MIT",
   "type": "module",

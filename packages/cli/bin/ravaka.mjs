@@ -3,15 +3,15 @@
 //
 //   ravaka init            scaffold a project: config + a contract + an example
 //   ravaka demo            run the presets (fixture mode, $0) and print the outcomes
-//   ravaka serve           start the local server (go run ./cmd/server, or docker compose)
+//   ravaka serve           start the local server (repo: go run / compose; from npm: downloads the release binary)
 //   ravaka contracts       list the contracts registered on the server
 //   ravaka run <id> [...]  run one contract and print the receipt
 //
 // Env: RAVAKA_URL (default http://localhost:8080).
 
-import { spawn } from "node:child_process";
-import { readFileSync } from "node:fs";
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { spawn, spawnSync } from "node:child_process";
+import { readFileSync, existsSync, mkdirSync, writeFileSync, chmodSync, rmSync } from "node:fs";
+import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -185,8 +185,65 @@ async function cmdServe() {
     child.on("exit", (code) => process.exit(code ?? 0));
     return;
   }
-  console.error("no backend found (expected ./backend/go.mod or ./compose.yaml)");
-  process.exit(1);
+  // Installed from npm (no repo around): download the prebuilt server binary once.
+  await cmdServeFromRelease();
+}
+
+const RELEASE_BASE =
+  process.env.RAVAKA_RELEASE_BASE ??
+  "https://github.com/davidwinalda/ravaka-run/releases/latest/download";
+
+function platformAsset() {
+  const os = process.platform === "darwin" ? "darwin" : process.platform === "linux" ? "linux" : null;
+  const arch = process.arch === "arm64" ? "arm64" : process.arch === "x64" ? "amd64" : null;
+  if (!os || !arch) return null;
+  return `ravaka-${os}-${arch}.tar.gz`;
+}
+
+async function cmdServeFromRelease() {
+  const asset = platformAsset();
+  if (!asset) {
+    console.error(`no prebuilt server for ${process.platform}/${process.arch} — use the repo: go run ./cmd/server`);
+    process.exit(1);
+  }
+  const dir = join(homedir(), ".ravaka", "server");
+  const bin = join(dir, "ravaka-server");
+  if (!existsSync(bin)) {
+    const url = `${RELEASE_BASE}/${asset}`;
+    console.log(c.dim(`downloading the server (${asset})`));
+    console.log(c.dim(`  from ${url}`));
+    mkdirSync(dir, { recursive: true });
+    let res;
+    try {
+      res = await fetch(url, { redirect: "follow" });
+    } catch (e) {
+      console.error(`could not reach the release: ${e.message ?? e}`);
+      process.exit(1);
+    }
+    if (!res.ok) {
+      console.error(`download failed (HTTP ${res.status}). Is the GitHub release published?`);
+      process.exit(1);
+    }
+    const tmp = join(dir, asset);
+    writeFileSync(tmp, Buffer.from(await res.arrayBuffer()));
+    const ex = spawnSync("tar", ["-xzf", tmp, "-C", dir], { stdio: "inherit" });
+    if (ex.status !== 0) {
+      console.error("could not extract the server archive (needs `tar`)");
+      process.exit(1);
+    }
+    rmSync(tmp, { force: true });
+    chmodSync(bin, 0o755);
+  }
+  const env = {
+    ...process.env,
+    PORT: process.env.PORT ?? "8080",
+    DATABASE_PATH: process.env.DATABASE_PATH ?? join(homedir(), ".ravaka", "ravaka.db"),
+    FIXTURE_DIR: process.env.FIXTURE_DIR ?? join(dir, "fixtures"),
+    MODEL_PRICING_CONFIG: process.env.MODEL_PRICING_CONFIG ?? join(dir, "config", "models.json"),
+  };
+  console.log(c.dim(`starting: ravaka-server  (fixture mode unless ENABLE_LIVE=true)  → http://localhost:${env.PORT}`));
+  const child = spawn(bin, [], { cwd: dir, stdio: "inherit", env });
+  child.on("exit", (code) => process.exit(code ?? 0));
 }
 
 const DEMO = [
@@ -282,7 +339,7 @@ function help() {
 
   ${c.bold("commands")}
     init [dir]        scaffold ravaka.config.json, a contract and an example
-    serve             start the local server (go run ./cmd/server)
+    serve             start the local server (repo: go run; installed from npm: downloads the release binary)
     demo              run the presets in fixture mode ($0) and print the outcomes
     contracts         list contracts registered on the server
     run <id> [json]   run one contract; flags: --trusted '<json>'  --live
