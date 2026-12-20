@@ -154,22 +154,37 @@
         </p>
       </div>
       <div>
-        <div style="border:1px solid #3b3b42; background:#222226; border-radius:22px; padding:clamp(18px,2.4vw,40px)">
-          <div class="mono" style="font-size:clamp(10px,0.9vw,13px); letter-spacing:.14em; text-transform:uppercase; color:#b8b8bf">
-            100 long invoices · wrong totals released
+        <div class="mono" style="font-size:clamp(10px,0.88vw,12.5px); letter-spacing:.14em; text-transform:uppercase; color:#94949c; margin-bottom:0.8em">
+          every answer gets one of three outcomes
+        </div>
+        <div style="display:grid; gap:clamp(10px,1.1vw,16px)">
+          <div style="border:1px solid #166534; background:#0b2a18; border-radius:16px; padding:clamp(12px,1.4vw,20px) clamp(14px,1.6vw,24px)">
+            <div style="display:flex; align-items:baseline; gap:0.7em">
+              <span style="font-size:clamp(18px,1.8vw,28px); color:#86efac">✓</span>
+              <span style="font-size:clamp(17px,1.6vw,26px); font-weight:700; color:#86efac; letter-spacing:-0.01em">VERIFIED</span>
+              <span class="mono" style="font-size:clamp(10px,0.86vw,13px); color:#b8b8bf; margin-left:auto">released to your app</span>
+            </div>
+            <div style="font-size:clamp(11.5px,1vw,15px); color:#b8b8bf; margin-top:0.35em">passed every check — the only status that carries a result</div>
           </div>
-          <div style="display:flex; align-items:baseline; gap:clamp(10px,1.4vw,22px); margin-top:0.35em">
-            <span style="font-size:clamp(52px,6.6vw,116px); font-weight:700; line-height:1; color:#fca5a5; font-variant-numeric:tabular-nums; letter-spacing:-0.03em">91</span>
-            <span style="font-size:clamp(28px,3.4vw,58px); color:#94949c">→</span>
-            <span style="font-size:clamp(52px,6.6vw,116px); font-weight:700; line-height:1; color:#f1dd47; font-variant-numeric:tabular-nums; letter-spacing:-0.03em">0</span>
+          <div style="border:1px solid #7f1d1d; background:#2a0f0f; border-radius:16px; padding:clamp(12px,1.4vw,20px) clamp(14px,1.6vw,24px)">
+            <div style="display:flex; align-items:baseline; gap:0.7em">
+              <span style="font-size:clamp(18px,1.8vw,28px); color:#fca5a5">⛔</span>
+              <span style="font-size:clamp(17px,1.6vw,26px); font-weight:700; color:#fca5a5; letter-spacing:-0.01em">BLOCKED</span>
+              <span class="mono" style="font-size:clamp(10px,0.86vw,13px); color:#b8b8bf; margin-left:auto">never retried</span>
+            </div>
+            <div style="font-size:clamp(11.5px,1vw,15px); color:#b8b8bf; margin-top:0.35em">permission or budget — a retry cannot grant permission</div>
           </div>
-          <div style="font-size:clamp(12px,1.05vw,17px); line-height:1.45; color:#b8b8bf; margin-top:0.7em">
-            Just ask the model: <span class="bad" style="color:#fca5a5">91 wrong totals released</span>.<br />
-            With Ravaka Run: <span style="color:#86efac">0 wrong</span> — every total it released was right.
+          <div style="border:1px solid #78350f; background:#2a1d06; border-radius:16px; padding:clamp(12px,1.4vw,20px) clamp(14px,1.6vw,24px)">
+            <div style="display:flex; align-items:baseline; gap:0.7em">
+              <span style="font-size:clamp(18px,1.8vw,28px); color:#fcd34d">⚠</span>
+              <span style="font-size:clamp(17px,1.6vw,26px); font-weight:700; color:#fcd34d; letter-spacing:-0.01em">ESCALATED</span>
+              <span class="mono" style="font-size:clamp(10px,0.86vw,13px); color:#b8b8bf; margin-left:auto">sent to a human</span>
+            </div>
+            <div style="font-size:clamp(11.5px,1vw,15px); color:#b8b8bf; margin-top:0.35em">the source contradicts itself — asking again cannot fix it</div>
           </div>
-          <div class="mono" style="font-size:clamp(9.5px,0.82vw,12px); color:#94949c; margin-top:0.9em; border-top:1px dashed #3b3b42; padding-top:0.7em">
-            measured on the long-invoice benchmark · 100 frozen documents · seed 2026
-          </div>
+        </div>
+        <div class="mono" style="font-size:clamp(9.5px,0.82vw,12px); color:#94949c; margin-top:1em; border-top:1px dashed #3b3b42; padding-top:0.7em">
+          JSON Schema · CEL rules · budget reserved before dispatch · evidence per attempt
         </div>
       </div>
     </div>
