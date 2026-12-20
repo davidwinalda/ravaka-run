@@ -298,7 +298,7 @@ language; the framework recipes in `examples/frameworks/` are written with them.
 
 ```bash
 npm install @ravakalabs/run             # TypeScript
-pip install ravaka-run                  # Python  (import ravaka_run) — until it is on PyPI: pip install ./packages/sdk-python
+pip install ravaka-run                  # Python  (import ravaka_run)
 go get github.com/davidwinalda/ravaka-run/packages/sdk-go@v0.1.0   # Go
 ```
 

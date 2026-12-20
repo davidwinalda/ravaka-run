@@ -1,11 +1,10 @@
 # Publishing — npm, PyPI, Go module
 
 **Status 2026-12-20.**
-Published: npm `@ravakalabs/run@0.1.1`, `@ravakalabs/cli@0.1.2`, `@ravakalabs/mcp@0.1.1` ·
-Go module `github.com/davidwinalda/ravaka-run/packages/sdk-go@v0.1.0` · GitHub Release `v0.1.2`
-with the server binaries (`ravaka-<os>-<arch>.tar.gz`) so `npx @ravakalabs/cli serve` works
-without cloning the repo.
-**Still to publish: PyPI `ravaka-run@0.1.0`** (built and verified locally — `twine upload` only).
+Published: npm `@ravakalabs/run@0.1.3`, `@ravakalabs/cli@0.1.3`, `@ravakalabs/mcp@0.1.1` ·
+PyPI `ravaka-run@0.1.0` · Go module `github.com/davidwinalda/ravaka-run/packages/sdk-go@v0.1.0` ·
+GitHub Release `v0.1.4` with the server binaries (`ravaka-<os>-<arch>.tar.gz`) so
+`npx @ravakalabs/cli serve` works without cloning the repo (and auto-updates).
 
 npm scope: the `ravaka` org name is taken, so the packages live under the free org
 **`ravakalabs`** (`@ravakalabs/*`, public). PyPI: `ravaka-run`.
@@ -56,9 +55,9 @@ Quick check (no network, no auth): `make publish-check`
    gh repo create ravaka/ravaka-run --public --source=. --push   # or create it in the UI
    ```
 4. **License** — MIT was added as the default; confirm that is what you want.
-5. Install lines in `README.md`, `QUICKSTART.md`, `/docs` and `llms.txt` now point at the
+5. Install lines in `README.md`, `QUICKSTART.md`, `/docs` and `llms.txt` point at the
    published packages (`npm install @ravakalabs/run`, `pip install ravaka-run`,
-   `go get …@v0.1.0`) — PyPI `ravaka-run` still needs the `twine upload`.
+   `go get …@v0.1.0`).
 
 ## Versioning — one product version, two kinds of tag
 

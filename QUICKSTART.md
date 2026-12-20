@@ -168,7 +168,7 @@ An **SDK** is per language; a **framework** is a recipe that uses it.
 | Language | Package | Install |
 |---|---|---|
 | TypeScript | `@ravakalabs/run` | `npm install @ravakalabs/run` |
-| Python | `ravaka_run` | `pip install ravaka-run` (until PyPI publish: `pip install ./packages/sdk-python`) |
+| Python | `ravaka_run` | `pip install ravaka-run` |
 | Go | `github.com/davidwinalda/ravaka-run/packages/sdk-go` | `go get github.com/davidwinalda/ravaka-run/packages/sdk-go@v0.1.0` |
 
 Published: npm `@ravakalabs/run`, `@ravakalabs/cli`, `@ravakalabs/mcp` · PyPI `ravaka-run` · Go module `v0.1.0`.

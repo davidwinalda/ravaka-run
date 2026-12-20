@@ -90,6 +90,6 @@ docker compose up --build -d && curl -s localhost:8080/healthz
   demonstrated with fixtures; the live model obeyed the contract on the happy
   path.
 - License: MIT. Published 2026-12-20: npm `@ravakalabs/run` / `@ravakalabs/cli` /
-  `@ravakalabs/mcp`, Go module `v0.1.0`; PyPI `ravaka-run` still to upload — see `docs/PUBLISH.md`.
+  `@ravakalabs/mcp`, PyPI `ravaka-run`, Go module `v0.1.0` — see `docs/PUBLISH.md`.
 - Renamed from "Invariant" to **Ravaka Run** on 2026-12-20; the npm scope `@ravakalabs/run`,
   PyPI name `ravaka-run` and GitHub repo `ravaka-run` have not been checked for availability yet.

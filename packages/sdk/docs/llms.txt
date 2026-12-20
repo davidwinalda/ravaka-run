@@ -78,7 +78,7 @@ source_inconsistent · deadline_exceeded · cancelled · interrupted
 ## Install (one SDK per language)
 
     npm install @ravakalabs/run          # TypeScript
-    pip install ravaka-run               # Python  (import ravaka_run) — until PyPI publish: pip install ./packages/sdk-python
+    pip install ravaka-run               # Python  (import ravaka_run)
     go get github.com/davidwinalda/ravaka-run/packages/sdk-go@v0.1.0   # Go
 
 Start the server (fixture mode, $0, no key):  npx @ravakalabs/cli serve
