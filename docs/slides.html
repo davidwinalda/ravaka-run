@@ -137,32 +137,40 @@
 <div id="deck">
 
   <!-- 1 · TITLE -->
-  <section class="slide dark" data-notes="Open on the title slide. Say your name and what you built in one line: Ravaka Run — a contract-based execution layer for AI operations. The receipt on the right is a real recorded run. Then go to slide 2.">
+  <section class="slide dark" data-notes="Open on the title slide. Say your name and what you built in one line: Ravaka Run — a contract-based execution layer for AI operations. Then go to slide 2.">
     <div class="split even">
       <div>
-        <div class="mono" style="font-size:15px; display:inline-flex; gap:10px; align-items:center"><span style="color:#f1dd47">▲</span><span style="color:#fbfaf6">ravaka run.</span></div>
-        <h1 style="margin-top:0.45em">The model<br />writes.<br />The contract<br />checks.</h1>
+        <div style="display:flex; align-items:center; gap:14px">
+          <img src="brand/icon-yellow.svg" alt="Ravaka Run" style="height:clamp(38px,3.6vw,54px); width:auto; border-radius:14px" />
+          <span style="font-size:clamp(17px,1.6vw,24px); font-weight:700; letter-spacing:-0.02em; color:#fbfaf6">
+            ravaka<span style="display:inline-block; background:#f1dd47; color:#17171a; border-radius:999px; padding:0 0.45em; margin-left:0.3em">run</span>
+          </span>
+        </div>
+        <h1 style="margin-top:0.55em">The model<br />writes.<br />The contract<br />checks.</h1>
         <p class="muted" style="margin-top:0.5em">Run intelligence. Verify outcomes.</p>
         <p class="mono muted" style="font-size:clamp(10.5px,0.95vw,14px); margin-top:1em">
           github.com/davidwinalda/ravaka-run<br />
           npm @ravakalabs/run · pip install ravaka-run
         </p>
       </div>
-      <div style="padding: 0 0 14px">
-        <div class="receipt">
-          <div class="rh"><span>ravaka run · receipt</span><span>run_fceb219b…</span></div>
-          <div class="row"><span>task</span><span>Triage a support ticket</span></div>
-          <div class="row"><span>contract</span><span>ticket.triage@1</span></div>
-          <div class="row"><span>mode</span><span>live · recorded 2026-12-20</span></div>
-          <div class="att">
-            <div class="row"><span>1 ✓ accepted → accept</span><span class="muted">deepseek-v4p1-flash-1214-ultrafast</span></div>
-            <div class="row"><span>result</span><span>billing · urgent</span></div>
-            <div class="row"><span>attempts</span><span>1</span></div>
-            <div class="row"><span>cost</span><span>$0.000175 reported</span></div>
+      <div>
+        <div style="border:1px solid #3b3b42; background:#222226; border-radius:22px; padding:clamp(18px,2.4vw,40px)">
+          <div class="mono" style="font-size:clamp(10px,0.9vw,13px); letter-spacing:.14em; text-transform:uppercase; color:#b8b8bf">
+            100 long invoices · wrong totals released
           </div>
-          <div class="stamp">VERIFIED</div>
+          <div style="display:flex; align-items:baseline; gap:clamp(10px,1.4vw,22px); margin-top:0.35em">
+            <span style="font-size:clamp(52px,6.6vw,116px); font-weight:700; line-height:1; color:#fca5a5; font-variant-numeric:tabular-nums; letter-spacing:-0.03em">91</span>
+            <span style="font-size:clamp(28px,3.4vw,58px); color:#94949c">→</span>
+            <span style="font-size:clamp(52px,6.6vw,116px); font-weight:700; line-height:1; color:#f1dd47; font-variant-numeric:tabular-nums; letter-spacing:-0.03em">0</span>
+          </div>
+          <div style="font-size:clamp(12px,1.05vw,17px); line-height:1.45; color:#b8b8bf; margin-top:0.7em">
+            Just ask the model: <span class="bad" style="color:#fca5a5">91 wrong totals released</span>.<br />
+            With Ravaka Run: <span style="color:#86efac">0 wrong</span> — every total it released was right.
+          </div>
+          <div class="mono" style="font-size:clamp(9.5px,0.82vw,12px); color:#94949c; margin-top:0.9em; border-top:1px dashed #3b3b42; padding-top:0.7em">
+            measured on the long-invoice benchmark · 100 frozen documents · seed 2026
+          </div>
         </div>
-        <div class="cap" style="margin-top:1.4em">a real run — every attempt records the served model, tokens, cost, checks and decision</div>
       </div>
     </div>
   </section>
