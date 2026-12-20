@@ -8,12 +8,68 @@ fails. Ravaka Run returns a verified result or a controlled failure — never an
 
 ---
 
-## 1 · Start it (fixture mode, no API key, $0)
+## 1 · Hello world (fixture mode, no API key, $0)
+
+**Terminal 1 — start the server** (downloads the binary once, no repo, no Go install):
+
+```bash
+npx @ravakalabs/cli serve          # → http://localhost:8080 (fixture mode, $0)
+```
+
+**Terminal 2 — a 20-line app** with the published SDK:
+
+```bash
+mkdir ravaka-hello && cd ravaka-hello && npm init -y && npm install @ravakalabs/run
+```
+
+`hello.mjs`:
+
+```js
+import { createClient } from "@ravakalabs/run";
+
+const ai = createClient({ baseUrl: "http://localhost:8080" });
+
+const run = await ai.run(
+  { contract_id: "invoice.extract", contract_version: 1 },
+  {
+    input: { text: "INV-2026-001 subtotal 10000000 tax 1100000 total 11100000 IDR" },
+    trusted: {
+      source: { invoice_id: "INV-2026-001", subtotal: 10000000, tax: 1100000, total: 11100000, currency: "IDR" },
+    },
+    mode: "fixture",
+  },
+);
+
+console.log("status:", run.status);
+console.log("result:", run.result ?? run.failure);
+
+const trace = await ai.getAttempts(run.id);
+for (const a of trace.attempts) {
+  const failed = a.checks.filter((c) => c.state !== "passed").map((c) => c.rule_id);
+  console.log(`attempt ${a.attempt}: ${a.status} → ${a.decision}${failed.length ? "  failed: " + failed.join(", ") : ""}`);
+}
+```
+
+```bash
+node hello.mjs
+```
+
+```
+status: verified
+result: { currency: 'IDR', invoice_id: 'INV-2026-001', subtotal: 10000000, tax: 1100000, total: 11100000 }
+attempt 1: rejected → retry  failed: balanced_total, source_total
+attempt 2: passed → accept
+```
+
+One command, no code: `npx @ravakalabs/cli demo` prints the presets (verified / blocked /
+failed) in ~5 seconds.
+
+### Full stack (landing, playground, docs, the three apps)
 
 ```bash
 cp .env.example .env
 docker compose up --build -d
-open http://localhost:3000          # landing, /playground, /docs, /intake, /sql, /refund, /benchmarks
+open http://localhost:3000          # landing, /playground, /docs, /intake, /sql, /refund, /runs, /benchmarks
 curl -s localhost:8080/healthz
 ```
 
@@ -26,14 +82,6 @@ cd backend && DATABASE_PATH=./data/ravaka.db FIXTURE_DIR=../fixtures \
 
 # web (separate shell)
 cd apps/web && npm install && npm run dev
-```
-
-Or with the CLI (no dependencies):
-
-```bash
-node packages/cli/bin/ravaka.mjs init      # ravaka.config.json + a contract + an example
-node packages/cli/bin/ravaka.mjs serve     # start the local server
-node packages/cli/bin/ravaka.mjs demo      # run the presets, $0, prints the outcomes
 ```
 
 Fixture mode replays scripted responses and spends nothing. It is labelled `fixture`
@@ -115,7 +163,7 @@ An **SDK** is per language; a **framework** is a recipe that uses it.
 | Language | Package | Install |
 |---|---|---|
 | TypeScript | `@ravakalabs/run` | `npm install @ravakalabs/run` |
-| Python | `ravaka_run` | `pip install ravaka-run` |
+| Python | `ravaka_run` | `pip install ravaka-run` (until PyPI publish: `pip install ./packages/sdk-python`) |
 | Go | `github.com/davidwinalda/ravaka-run/packages/sdk-go` | `go get github.com/davidwinalda/ravaka-run/packages/sdk-go@v0.1.0` |
 
 Published: npm `@ravakalabs/run`, `@ravakalabs/cli`, `@ravakalabs/mcp` · PyPI `ravaka-run` · Go module `v0.1.0`.

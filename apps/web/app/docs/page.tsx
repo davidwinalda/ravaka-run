@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Copy } from "@/components/Copy";
+import { CodeBlock, Copy } from "@/components/Copy";
 import { CodeTabs } from "@/components/docs/CodeTabs";
 import { InstallTabs } from "@/components/docs/InstallTabs";
 import { FRAMEWORKS, GROUPS, PRIMITIVES, QUICKSTART_PROMPT, SDKS } from "@/lib/docs";
@@ -36,6 +36,59 @@ export default function DocsHome() {
         scripted answers and spends nothing.
       </p>
       <InstallTabs />
+
+      <h2 id="hello-world" className="mt-10 border-b border-border pb-2 text-[20px] font-semibold">
+        Hello world — 2 terminals, $0
+      </h2>
+      <p className="mt-4 text-[15px] leading-7">
+        No repo, no Go install: the CLI downloads the server binary once and runs it in fixture mode.
+      </p>
+      <CodeBlock
+        label="terminal 1 — start the server"
+        code={`npx @ravakalabs/cli serve          # → http://localhost:8080 (fixture, $0)`}
+      />
+      <CodeBlock
+        label="terminal 2 — a 20-line app"
+        code={`mkdir ravaka-hello && cd ravaka-hello && npm init -y && npm install @ravakalabs/run`}
+      />
+      <CodeBlock
+        label="hello.mjs"
+        code={`import { createClient } from "@ravakalabs/run";
+
+const ai = createClient({ baseUrl: "http://localhost:8080" });
+
+const run = await ai.run(
+  { contract_id: "invoice.extract", contract_version: 1 },
+  {
+    input: { text: "INV-2026-001 subtotal 10000000 tax 1100000 total 11100000 IDR" },
+    trusted: {
+      source: { invoice_id: "INV-2026-001", subtotal: 10000000, tax: 1100000, total: 11100000, currency: "IDR" },
+    },
+    mode: "fixture",
+  },
+);
+
+console.log("status:", run.status);
+console.log("result:", run.result ?? run.failure);
+
+const trace = await ai.getAttempts(run.id);
+for (const a of trace.attempts) {
+  const failed = a.checks.filter((c) => c.state !== "passed").map((c) => c.rule_id);
+  console.log(\`attempt \${a.attempt}: \${a.status} → \${a.decision}\${failed.length ? "  failed: " + failed.join(", ") : ""}\`);
+}`}
+      />
+      <CodeBlock
+        label="node hello.mjs"
+        code={`status: verified
+result: { currency: 'IDR', invoice_id: 'INV-2026-001', subtotal: 10000000, tax: 1100000, total: 11100000 }
+attempt 1: rejected → retry  failed: balanced_total, source_total
+attempt 2: passed → accept`}
+      />
+      <p className="mt-4 text-[15px] leading-7 text-subtle">
+        Attempt 1 had a wrong total, the engine told the model which rules failed, attempt 2 was right — and
+        only the verified answer is released. One command, no code:{" "}
+        <code className="font-mono text-[13px]">npx @ravakalabs/cli demo</code>.
+      </p>
 
       <h2 id="quick-start" className="mt-10 border-b border-border pb-2 text-[20px] font-semibold">
         Quick Start

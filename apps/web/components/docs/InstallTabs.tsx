@@ -15,7 +15,7 @@ const ai = createClient({ baseUrl: "http://localhost:8080" });`,
   {
     key: "py",
     label: "Python",
-    install: `pip install ravaka-run`,
+    install: `pip install ravaka-run   # until PyPI publish: pip install ./packages/sdk-python`,
     call: `from ravaka_run import create_client, create_contract, create_policy, create_rule
 
 ai = create_client("http://localhost:8080")`,

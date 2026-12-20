@@ -74,7 +74,81 @@ significant at n=100).
 
 Full methodology, per-difficulty breakdown and limits: [`docs/BENCHMARK.md`](docs/BENCHMARK.md).
 
-## Quickstart (fixture mode, no API key)
+## Quickstart — hello world (fixture mode, $0, no API key)
+
+**Terminal 1 — start the server.** No repo, no Go install: the CLI downloads the server
+binary once and runs it.
+
+```bash
+npx @ravakalabs/cli serve
+# downloading the server (ravaka-darwin-arm64.tar.gz) …
+# ravaka … listening on :8080 (contracts: 11, pricing 2026-12-18.1, live=false)
+```
+
+**Terminal 2 — a 20-line app** with the published SDK.
+
+```bash
+mkdir ravaka-hello && cd ravaka-hello && npm init -y && npm install @ravakalabs/run
+```
+
+`hello.mjs`:
+
+```js
+import { createClient } from "@ravakalabs/run";
+
+const ai = createClient({ baseUrl: "http://localhost:8080" });
+
+const run = await ai.run(
+  { contract_id: "invoice.extract", contract_version: 1 },
+  {
+    input: { text: "INV-2026-001 subtotal 10000000 tax 1100000 total 11100000 IDR" },
+    trusted: {
+      source: { invoice_id: "INV-2026-001", subtotal: 10000000, tax: 1100000, total: 11100000, currency: "IDR" },
+    },
+    mode: "fixture",
+  },
+);
+
+console.log("status:", run.status);
+console.log("result:", run.result ?? run.failure);
+
+const trace = await ai.getAttempts(run.id);
+for (const a of trace.attempts) {
+  const failed = a.checks.filter((c) => c.state !== "passed").map((c) => c.rule_id);
+  console.log(`attempt ${a.attempt}: ${a.status} → ${a.decision}${failed.length ? "  failed: " + failed.join(", ") : ""}`);
+}
+```
+
+```bash
+node hello.mjs
+```
+
+```
+status: verified
+result: { currency: 'IDR', invoice_id: 'INV-2026-001', subtotal: 10000000, tax: 1100000, total: 11100000 }
+attempt 1: rejected → retry  failed: balanced_total, source_total
+attempt 2: passed → accept
+```
+
+That is the whole idea in one screen: attempt 1 had a wrong total, the engine told the model
+which rules failed, attempt 2 was right — and only the verified answer is released.
+
+**See it block** — change the call to `customer.refund` and an order with a closed refund
+window (or run the same contract against the over-limit preset): the answer is `blocked`
+with `authorization_denied` and `failed_rule_ids: ["within_remaining"]` — one attempt, never
+retried, because a retry cannot grant permission.
+
+**One command, no code:**
+
+```bash
+npx @ravakalabs/cli demo      # the presets: verified / blocked / failed, in ~5 seconds
+```
+
+> Port 8080 already in use? `PORT=8081 npx @ravakalabs/cli serve` and use
+> `baseUrl: "http://localhost:8081"`. Fixture mode replays scripted answers and spends
+> nothing; it is labelled `fixture` everywhere in the API and the UI.
+
+### Full stack (landing, playground, docs, the three apps)
 
 ```bash
 cp .env.example .env
@@ -82,9 +156,6 @@ docker compose up --build -d
 open http://localhost:3000          # landing, /playground, /docs, /intake, /sql, /refund, /runs, /benchmarks
 curl -s localhost:8080/healthz
 ```
-
-Fixture mode replays scripted responses and spends nothing. It is labelled
-`fixture` everywhere in the API and the UI.
 
 Without Docker:
 
@@ -221,7 +292,7 @@ language; the framework recipes in `examples/frameworks/` are written with them.
 
 ```bash
 npm install @ravakalabs/run             # TypeScript
-pip install ravaka-run                  # Python  (import ravaka_run)
+pip install ravaka-run                  # Python  (import ravaka_run) — until it is on PyPI: pip install ./packages/sdk-python
 go get github.com/davidwinalda/ravaka-run/packages/sdk-go@v0.1.0   # Go
 ```
 
