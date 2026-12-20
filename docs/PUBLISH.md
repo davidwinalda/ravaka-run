@@ -1,8 +1,14 @@
 # Publishing — npm, PyPI, Go module
 
-State as of 2026-12-20: **packages are built and verified locally, not published.**
-Names checked on the public registries: `@ravakalabs/run`, `@ravakalabs/cli`, `@ravakalabs/mcp` (npm) and
-`ravaka-run` (PyPI) all return 404 — free at the time of checking.
+**Status 2026-12-20.**
+Published: npm `@ravakalabs/run@0.1.0`, `@ravakalabs/cli@0.1.2`, `@ravakalabs/mcp@0.1.0` ·
+Go module `github.com/davidwinalda/ravaka-run/packages/sdk-go@v0.1.0` · GitHub Release `v0.1.2`
+with the server binaries (`ravaka-<os>-<arch>.tar.gz`) so `npx @ravakalabs/cli serve` works
+without cloning the repo.
+**Still to publish: PyPI `ravaka-run@0.1.0`** (built and verified locally — `twine upload` only).
+
+npm scope: the `ravaka` org name is taken, so the packages live under the free org
+**`ravakalabs`** (`@ravakalabs/*`, public). PyPI: `ravaka-run`.
 
 ## What is ready
 
@@ -20,7 +26,17 @@ publishing**), repository/homepage/bugs URLs pointing at `github.com/davidwinald
 
 Quick check (no network, no auth): `make publish-check`
 
-## What is still needed
+## Release checklist (for the next version)
+
+1. bump the version: `packages/sdk/package.json`, `packages/cli/package.json`,
+   `packages/mcp/package.json`, `packages/sdk-python/pyproject.toml` (+ `__version__`),
+2. `git tag vX.Y.Z && git push origin vX.Y.Z` → the `release` workflow builds the server
+   binaries + attaches them to the GitHub Release,
+3. `git tag packages/sdk-go/vX.Y.Z && git push origin packages/sdk-go/vX.Y.Z` → Go module,
+4. `npm publish --access public` in `packages/sdk`, `packages/cli`, `packages/mcp`,
+5. `python3 -m build && python3 -m twine upload dist/*` in `packages/sdk-python`.
+
+## What was needed for the first publish
 
 1. **npm auth** — `~/.npmrc` has a token but `npm whoami` returns 401 (expired). Log in again:
    ```bash
@@ -40,10 +56,9 @@ Quick check (no network, no auth): `make publish-check`
    gh repo create ravaka/ravaka-run --public --source=. --push   # or create it in the UI
    ```
 4. **License** — MIT was added as the default; confirm that is what you want.
-5. After publishing, flip the install lines in `README.md`, `QUICKSTART.md`,
-   `apps/web/components/docs/InstallTabs.tsx`, `apps/web/lib/docs.ts` (SDKS table) and
-   `apps/web/app/llms.txt/route.ts` from "not published yet — from this repo" to
-   `npm install @ravakalabs/run` / `pip install ravaka-run`.
+5. Install lines in `README.md`, `QUICKSTART.md`, `/docs` and `llms.txt` now point at the
+   published packages (`npm install @ravakalabs/run`, `pip install ravaka-run`,
+   `go get …@v0.1.0`) — PyPI `ravaka-run` still needs the `twine upload`.
 
 ## Versioning — one product version, two kinds of tag
 

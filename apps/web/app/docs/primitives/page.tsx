@@ -17,8 +17,9 @@ export default function AllPrimitives() {
         Import from <code className="font-mono text-[13px]">@ravakalabs/run</code> (TypeScript),{" "}
         <code className="font-mono text-[13px]">ravaka_run</code> (Python) or{" "}
         <code className="font-mono text-[13px]">packages/sdk-go</code> (Go) unless another entry
-        point is shown. Not on npm/PyPI yet — install from this repo
-        (<code className="font-mono text-[13px]">npm install ./packages/sdk</code>).
+        point is shown. Install from npm or PyPI:
+        <code className="font-mono text-[13px]">npm install @ravakalabs/run</code> ·{" "}
+        <code className="font-mono text-[13px]">pip install ravaka-run</code>.
       </p>
 
       {GROUPS.map((g) => {

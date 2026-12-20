@@ -76,7 +76,6 @@ export default function DocsHome() {
           )}
           <span className="font-mono text-[11.5px] text-faint">
             {SDKS.find((x) => x.lang === lang)?.install}
-            <span className="ml-2 text-[11px]">(not published yet — from this repo)</span>
           </span>
           <span className="ml-auto"><Copy text={prompt} label="Copy Prompt" /></span>
         </div>

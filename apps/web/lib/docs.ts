@@ -279,7 +279,7 @@ export const SDKS = [
   {
     lang: "TypeScript",
     pkg: "@ravakalabs/run",
-    install: "npm install ./packages/sdk",
+    install: "npm install @ravakalabs/run",
     published: "npm install @ravakalabs/run",
     importLine: 'import { createClient, createContract, createRule, createPolicy } from "@ravakalabs/run";',
     client: 'const ai = createClient({ baseUrl: "http://localhost:8080" });',
@@ -287,7 +287,7 @@ export const SDKS = [
   {
     lang: "Python",
     pkg: "ravaka_run",
-    install: "pip install ./packages/sdk-python",
+    install: "pip install ravaka-run",
     published: "pip install ravaka-run",
     importLine: "from ravaka_run import create_client, create_contract, create_rule, create_policy",
     client: 'ai = create_client("http://localhost:8080")',
@@ -295,8 +295,8 @@ export const SDKS = [
   {
     lang: "Go",
     pkg: "github.com/davidwinalda/ravaka-run/packages/sdk-go",
-    install: "go get ./packages/sdk-go",
-    published: "go get github.com/davidwinalda/ravaka-run/packages/sdk-go",
+    install: "go get github.com/davidwinalda/ravaka-run/packages/sdk-go@v0.1.0",
+    published: "go get github.com/davidwinalda/ravaka-run/packages/sdk-go@v0.1.0",
     importLine: 'import "github.com/davidwinalda/ravaka-run/packages/sdk-go"',
     client: 'client := ravaka.New("http://localhost:8080", "")',
   },
@@ -435,9 +435,9 @@ export const NAV: { group: string; items: { label: string; href: string }[] }[] 
 export const QUICKSTART_PROMPT = (framework: string, sdk: string) => {
   const where = framework ? `this ${framework} project` : `this ${sdk} project`;
   const install =
-    sdk === "TypeScript" ? "npm install ./packages/sdk"
-    : sdk === "Python" ? "pip install ./packages/sdk-python"
-    : "go get ./packages/sdk-go";
+    sdk === "TypeScript" ? "npm install @ravakalabs/run"
+    : sdk === "Python" ? "pip install ravaka-run"
+    : "go get github.com/davidwinalda/ravaka-run/packages/sdk-go@v0.1.0";
   const build =
     sdk === "TypeScript" ? "createContract + createRule + createPolicy"
     : sdk === "Python" ? "create_contract + create_rule + create_policy"
@@ -450,10 +450,10 @@ export const QUICKSTART_PROMPT = (framework: string, sdk: string) => {
 
 1. Install the ${sdk} SDK — one SDK per language:
      ${install}
-2. Start the server (fixture mode, no key needed):
-     docker compose up --build -d
+2. Start the server (fixture mode, no key needed, $0):
+     npx @ravakalabs/cli serve          # downloads the server binary and starts it
+     or: docker compose up --build -d
      or: cd backend && go run ./cmd/server
-     (CLI from this repo: node packages/cli/bin/ravaka.mjs serve — not on npm yet)
 3. Read GET /llms.txt on the running server. It is the whole API.
 4. Add a contract with ${build},
    register it with POST /v1/contracts, then call:

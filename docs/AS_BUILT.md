@@ -67,7 +67,8 @@ only to demonstrate the budget cap. In live mode it always ends `failed`.
 | Public guest mode / per-session quotas | ✗ | `RAVAKA_API_KEY` auth + global demo budget only; local single-user mode |
 | Postgres | ✗ | SQLite, single instance |
 | `demo_quota` per-session rows | ✗ | the table exists; the global cap is enforced via `attempts` |
-| npm / PyPI publication | ✗ | SDKs and the CLI install from the repo (`npm install ./packages/sdk`, `pip install ./packages/sdk-python`, `replace … => ./packages/sdk-go`); docs say so |
+| npm / Go publication | ✓ 2026-12-20 | npm `@ravakalabs/run` 0.1.0 · `@ravakalabs/cli` 0.1.2 · `@ravakalabs/mcp` 0.1.0 · Go module `…/packages/sdk-go@v0.1.0` · GitHub Release `v0.1.2` server binaries (so `ravaka serve` runs without the repo) |
+| PyPI publication | ☐ | `ravaka-run` 0.1.0 is built and verified locally — `twine upload` still to run |
 
 ## 4c · Documentation sync (2026-12-19)
 

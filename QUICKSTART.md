@@ -112,13 +112,13 @@ cd backend && go run ./cmd/server
 
 An **SDK** is per language; a **framework** is a recipe that uses it.
 
-| Language | Package | Install (from this repo) |
+| Language | Package | Install |
 |---|---|---|
-| TypeScript | `@ravakalabs/run` | `npm install ./packages/sdk` |
-| Python | `ravaka_run` | `pip install ./packages/sdk-python` |
-| Go | `github.com/davidwinalda/ravaka-run/packages/sdk-go` | `replace … => ./packages/sdk-go` in `go.mod` |
+| TypeScript | `@ravakalabs/run` | `npm install @ravakalabs/run` |
+| Python | `ravaka_run` | `pip install ravaka-run` |
+| Go | `github.com/davidwinalda/ravaka-run/packages/sdk-go` | `go get github.com/davidwinalda/ravaka-run/packages/sdk-go@v0.1.0` |
 
-> Not published to npm/PyPI yet — the install lines above are the ones that work today.
+Published: npm `@ravakalabs/run`, `@ravakalabs/cli`, `@ravakalabs/mcp` · PyPI `ravaka-run` · Go module `v0.1.0`.
 
 ```ts
 import { createClient, createContract, createRule, createPolicy } from "@ravakalabs/run";

@@ -1,5 +1,9 @@
 # Publishing the repo (manual)
 
+**Done 2026-12-20** — repo is public at `github.com/davidwinalda/ravaka-run`, tags `v0.1.0`,
+`v0.1.2`, `packages/sdk-go/v0.1.0` pushed, npm + PyPI + Go module published. This file is the
+record of how it was done.
+
 For the maintainer. 256 files, ~4.1 MB, no secrets or databases (`*.db`, `.env*`, `data/`,
 `node_modules/`, `.next/`, `dist/`, compiled Go binaries are git-ignored).
 
@@ -84,5 +88,5 @@ npm needs the 2FA code (`--otp=`). The packages are published under the free org
 
 After the first npm/PyPI publish, the install lines in `README.md`, `QUICKSTART.md`,
 `apps/web/components/docs/InstallTabs.tsx`, `apps/web/lib/docs.ts` and
-`apps/web/app/llms.txt/route.ts` should change from "not published yet — from this repo" to
-`npm install @ravakalabs/run` / `pip install ravaka-run`.
+`apps/web/app/llms.txt/route.ts` now point at the published packages
+(`npm install @ravakalabs/run` / `pip install ravaka-run`).

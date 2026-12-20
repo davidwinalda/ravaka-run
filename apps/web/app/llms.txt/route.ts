@@ -80,11 +80,14 @@ schema_invalid · rule_failed · provider_transient · provider_rate_limited ·
 provider_terminal · authorization_denied · budget_exceeded · budget_policy_unknown ·
 source_inconsistent · deadline_exceeded · cancelled · interrupted
 
-## Install (one SDK per language — not on npm/PyPI yet, install from the repo)
+## Install (one SDK per language)
 
-    npm install ./packages/sdk           # TypeScript  @ravakalabs/run
-    pip install ./packages/sdk-python    # Python      ravaka_run
-    # Go: replace github.com/davidwinalda/ravaka-run/packages/sdk-go => ./packages/sdk-go
+    npm install @ravakalabs/run          # TypeScript
+    pip install ravaka-run               # Python  (import ravaka_run)
+    go get github.com/davidwinalda/ravaka-run/packages/sdk-go@v0.1.0   # Go
+
+Start the server (fixture mode, $0):  npx @ravakalabs/cli serve
+CLI:  npx @ravakalabs/cli init | serve | demo | contracts | run
 
 An SDK is per language. A framework (Next.js, Express, FastAPI, Flask, OpenAI tools,
 LangChain) is a recipe that uses an SDK — see /docs/frameworks. Go has an SDK, no

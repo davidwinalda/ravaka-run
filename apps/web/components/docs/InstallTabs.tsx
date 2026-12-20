@@ -7,8 +7,7 @@ const LANGS = [
   {
     key: "ts",
     label: "TypeScript",
-    install: `npm install ./packages/sdk        # from this repo
-# not on npm yet — once published: npm install @ravakalabs/run`,
+    install: `npm install @ravakalabs/run`,
     call: `import { createClient, createContract, createPolicy, createRule } from "@ravakalabs/run";
 
 const ai = createClient({ baseUrl: "http://localhost:8080" });`,
@@ -16,8 +15,7 @@ const ai = createClient({ baseUrl: "http://localhost:8080" });`,
   {
     key: "py",
     label: "Python",
-    install: `pip install ./packages/sdk-python   # from this repo
-# not on PyPI yet — once published: pip install ravaka-run`,
+    install: `pip install ravaka-run`,
     call: `from ravaka_run import create_client, create_contract, create_policy, create_rule
 
 ai = create_client("http://localhost:8080")`,
@@ -25,24 +23,22 @@ ai = create_client("http://localhost:8080")`,
   {
     key: "go",
     label: "Go",
-    install: `# in go.mod, point the module at this repo:
-#   require github.com/davidwinalda/ravaka-run/packages/sdk-go v0.0.0
-#   replace github.com/davidwinalda/ravaka-run/packages/sdk-go => ./packages/sdk-go
-# not published yet — no go get today`,
+    install: `go get github.com/davidwinalda/ravaka-run/packages/sdk-go@v0.1.0`,
     call: `import "github.com/davidwinalda/ravaka-run/packages/sdk-go"
 
 client := ravaka.New("http://localhost:8080", "")`,
   },
 ];
 
-const SERVER = `docker compose up --build -d        # fixture mode, no key needed
-# or, without Docker:
+const SERVER = `npx @ravakalabs/cli serve            # downloads the server binary, fixture mode, $0
+# or, with Docker:
+docker compose up --build -d
+# or, from the repo:
 cd backend && go run ./cmd/server`;
 
-const CLI = `node packages/cli/bin/ravaka.mjs init    # config + a contract + an example
-node packages/cli/bin/ravaka.mjs serve   # start the local server
-node packages/cli/bin/ravaka.mjs demo    # run the presets in fixture mode ($0)
-# not on npm yet — once published: npx @ravakalabs/cli <cmd>`;
+const CLI = `npx @ravakalabs/cli init      # config + a contract + an example
+npx @ravakalabs/cli serve     # downloads the server binary and starts it
+npx @ravakalabs/cli demo      # run the presets in fixture mode ($0)`;
 
 export function InstallTabs() {
   const [lang, setLang] = useState(LANGS[0].key);

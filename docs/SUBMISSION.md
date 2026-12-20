@@ -89,7 +89,7 @@ docker compose up --build -d && curl -s localhost:8080/healthz
 - Blocked-path presets (refund over limit, production deploy, budget cap) are
   demonstrated with fixtures; the live model obeyed the contract on the happy
   path.
-- License: MIT (added 2026-12-20, confirm before publishing). Packages are not published yet —
-  see `docs/PUBLISH.md`.
+- License: MIT. Published 2026-12-20: npm `@ravakalabs/run` / `@ravakalabs/cli` /
+  `@ravakalabs/mcp`, Go module `v0.1.0`; PyPI `ravaka-run` still to upload — see `docs/PUBLISH.md`.
 - Renamed from "Invariant" to **Ravaka Run** on 2026-12-20; the npm scope `@ravakalabs/run`,
   PyPI name `ravaka-run` and GitHub repo `ravaka-run` have not been checked for availability yet.

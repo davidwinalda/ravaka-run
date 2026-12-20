@@ -220,9 +220,9 @@ Small composable primitives — one job each, usable alone or composed. One SDK 
 language; the framework recipes in `examples/frameworks/` are written with them.
 
 ```bash
-npm install ./packages/sdk              # TypeScript  (not on npm yet)
-pip install ./packages/sdk-python       # Python
-# Go: replace github.com/davidwinalda/ravaka-run/packages/sdk-go => ./packages/sdk-go
+npm install @ravakalabs/run             # TypeScript
+pip install ravaka-run                  # Python  (import ravaka_run)
+go get github.com/davidwinalda/ravaka-run/packages/sdk-go@v0.1.0   # Go
 ```
 
 ```ts

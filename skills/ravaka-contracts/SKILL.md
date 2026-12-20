@@ -29,9 +29,9 @@ curl -s -X POST $BASE/v1/contracts/draft \
 ```
 
 Or compose it yourself from the primitives. One SDK per language — TypeScript
-`@ravakalabs/run` (`npm install ./packages/sdk`), Python `ravaka_run`
-(`pip install ./packages/sdk-python`), Go `packages/sdk-go` (not on npm/PyPI yet;
-install from the repo). TypeScript below; Python and Go expose the same primitives:
+`@ravakalabs/run` (`npm install @ravakalabs/run`), Python `ravaka_run`
+(`pip install ravaka-run`), Go `github.com/davidwinalda/ravaka-run/packages/sdk-go`
+(`go get …@v0.1.0`). TypeScript below; Python and Go expose the same primitives:
 
 ```ts
 import { createClient, createContract, createRule, createPolicy, createRunner } from "@ravakalabs/run";
