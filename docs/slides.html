@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ravaka Run — demo deck</title>
+<link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style>
+  :root {
+    --brand-yellow: #f1dd47;
+    --brand-ink: #17171a;
+    --brand-paper: #fbfaf6;
+    --brand-rule: #e7e6e2;
+    --brand-subtle: #626269;
+    --brand-verified: #166534;
+    --brand-blocked: #b91c1c;
+    --brand-warn: #92400e;
+    /* daisyUI 5 theme variables */
+    --color-base-100: #fbfaf6;
+    --color-base-200: #f1efe9;
+    --color-base-300: #e7e6e2;
+    --color-base-content: #17171a;
+    --color-primary: #f1dd47;
+    --color-primary-content: #17171a;
+    --color-secondary: #17171a;
+    --color-secondary-content: #fbfaf6;
+    --color-accent: #f1dd47;
+    --color-accent-content: #17171a;
+    --color-neutral: #17171a;
+    --color-neutral-content: #fbfaf6;
+    --color-info: #17171a;
+    --color-info-content: #fbfaf6;
+    --color-success: #166534;
+    --color-success-content: #fbfaf6;
+    --color-warning: #92400e;
+    --color-warning-content: #fbfaf6;
+    --color-error: #b91c1c;
+    --color-error-content: #fbfaf6;
+  }
+  html, body { height: 100%; margin: 0; background: var(--brand-paper); color: var(--brand-ink); }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+
+  #deck { position: relative; height: 100vh; width: 100vw; }
+  .slide {
+    position: absolute; inset: 0; display: none;
+    padding: clamp(28px, 5vw, 72px) clamp(32px, 7vw, 120px);
+    overflow-y: auto;
+  }
+  .slide.active { display: flex; flex-direction: column; justify-content: center; }
+  .slide.dark { background: var(--brand-ink); color: var(--brand-paper); }
+
+  h1 { font-size: clamp(44px, 6.4vw, 104px); line-height: 0.98; letter-spacing: -0.03em; font-weight: 700; margin: 0; }
+  h2 { font-size: clamp(30px, 3.6vw, 56px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 700; margin: 0 0 0.35em; }
+  .kicker { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: clamp(11px, 1vw, 14px); text-transform: uppercase; letter-spacing: 0.16em; color: var(--brand-subtle); }
+  .dark .kicker { color: #b8b8bf; }
+  p, li { font-size: clamp(18px, 1.9vw, 30px); line-height: 1.35; }
+  ul.big { list-style: none; padding: 0; margin: 0.4em 0 0; display: grid; gap: 0.5em; }
+  ul.big li { padding-left: 1.25em; position: relative; }
+  ul.big li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 0.5em; height: 0.5em; background: var(--brand-yellow); border-radius: 2px; }
+  .muted { color: var(--brand-subtle); }
+  .dark .muted { color: #b8b8bf; }
+  .pill { display: inline-block; background: var(--brand-yellow); color: var(--brand-ink); font-family: ui-monospace, monospace; font-size: 0.42em; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.35em 0.8em; border-radius: 999px; vertical-align: middle; margin-left: 0.6em; }
+  .num { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .big-num { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: clamp(56px, 8vw, 140px); font-size: clamp(56px, 8vw, 140px); font-weight: 700; line-height: 1; }
+  .ok { color: var(--brand-verified); } .bad { color: var(--brand-blocked); } .warn { color: var(--brand-warn); }
+  .dark .ok { color: #86efac; } .dark .bad { color: #fca5a5; } .dark .warn { color: #fcd34d; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 3vw, 56px); align-items: start; }
+  .box { border: 1px solid var(--brand-rule); border-radius: 16px; background: #fff; padding: clamp(14px, 1.8vw, 28px); }
+  .dark .box { background: #222226; border-color: #3b3b42; }
+  .box h3 { margin: 0 0 0.35em; font-size: clamp(15px, 1.3vw, 20px); font-weight: 600; }
+  .box p, .box li { font-size: clamp(14px, 1.25vw, 20px); line-height: 1.4; }
+  .box ul { margin: 0; padding-left: 1.1em; }
+
+  table.deck { width: 100%; border-collapse: collapse; margin-top: 0.5em; }
+  table.deck th { text-align: left; font-weight: 500; font-size: clamp(12px, 1vw, 15px); color: var(--brand-subtle); border-bottom: 1px solid var(--brand-rule); padding: 0.5em 0.6em 0.5em 0; }
+  table.deck td { font-size: clamp(15px, 1.4vw, 22px); padding: 0.45em 0.6em 0.45em 0; border-bottom: 1px solid var(--brand-rule); }
+  .dark table.deck th { color: #b8b8bf; } .dark table.deck th, .dark table.deck td { border-color: #3b3b42; }
+  .hl td { background: rgba(241, 221, 71, 0.18); }
+
+  pre.code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: clamp(12px, 1.15vw, 18px); line-height: 1.55; background: var(--brand-ink); color: var(--brand-paper); border-radius: 12px; padding: clamp(12px, 1.4vw, 22px); overflow-x: auto; margin: 0.5em 0 0; }
+  pre.code .c { color: #b8b8bf; } pre.code .y { color: #f1dd47; }
+
+  /* chrome */
+  #bar { position: fixed; left: 0; top: 0; height: 4px; background: var(--brand-yellow); width: 0; z-index: 50; transition: width 120ms ease; }
+  #meta { position: fixed; right: 22px; bottom: 14px; font-family: ui-monospace, monospace; font-size: 12px; color: var(--brand-subtle); z-index: 40; }
+  #hint { position: fixed; left: 22px; bottom: 14px; font-family: ui-monospace, monospace; font-size: 11px; color: #a5a5ac; z-index: 40; }
+  #notes {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: none;
+    background: rgba(23, 23, 26, 0.96); color: #fbfaf6; padding: 14px 24px 18px;
+    font-size: 15px; line-height: 1.5; border-top: 2px solid var(--brand-yellow);
+  }
+  #notes.on { display: block; }
+  #notes .nlabel { font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #f1dd47; }
+  .brandmark { display: inline-flex; align-items: center; gap: 10px; font-family: ui-monospace, monospace; font-size: 15px; font-size: 15px; }
+  .brandmark img { height: 34px; }
+  .logo-dark { display: none; } .dark .logo-light { display: none; } .dark .logo-dark { display: inline; }
+  .say { border-left: 4px solid var(--brand-yellow); padding: 0.3em 0 0.3em 0.8em; font-size: clamp(16px, 1.5vw, 24px); line-height: 1.4; }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<div id="deck">
+
+  <!-- 1 · TITLE -->
+  <section class="slide dark" data-notes="Open on the title slide. Say your name and what you built in one line: Ravaka Run, a contract-based execution layer for AI operations. Smile, breathe, go to the next slide.">
+    <div class="brandmark">
+      <span style="color:#f1dd47">▲</span>
+      <span style="color:#fbfaf6">ravaka run.</span>
+    </div>
+    <h1 style="margin-top:0.5em">The model writes.<br />The contract checks.</h1>
+    <p class="muted" style="margin-top:0.5em; max-width:26ch">Run intelligence. Verify outcomes.</p>
+    <p class="mono muted" style="font-size:clamp(12px,1.1vw,16px); margin-top:1.6em">
+      github.com/davidwinalda/ravaka-run · npm @ravakalabs/run · pip install ravaka-run
+    </p>
+  </section>
+
+  <!-- 2 · WHAT IS RAVAKA RUN -->
+  <section class="slide" data-notes="Explain it in one sentence first: you declare what a good answer must satisfy, and Ravaka Run makes sure only answers that satisfy it reach your app. Then the three verbs: verify, recover, block.">
+    <div class="kicker">01 · What is Ravaka Run</div>
+    <h2>A contract-based execution layer for AI operations</h2>
+    <ul class="big">
+      <li>You declare what a result must satisfy — <strong>JSON Schema + rules (CEL) + limits</strong>.</li>
+      <li>Ravaka Run runs the model, checks the answer against your trusted facts, and returns a <strong>verified result or a controlled failure</strong> — never an unchecked one.</li>
+      <li>Failures are classified: <strong class="ok">recover</strong> (retry with feedback) · <strong class="bad">block</strong> (permission / budget — never retried) · <strong class="warn">escalate</strong> (the document contradicts itself).</li>
+    </ul>
+    <p class="muted" style="margin-top:0.6em; font-size:clamp(15px,1.4vw,22px)">
+      One Go engine. SDKs for TypeScript, Python and Go. A CLI, an MCP server, and an HTTP API.
+    </p>
+  </section>
+
+  <!-- 3 · PROBLEM -->
+  <section class="slide" data-notes="This is the 40% user-value slide. Tell the story of a refund or invoice agent. A wrong number is still valid JSON — schema validation lets it through. Point at the 91 of 100 number: that is measured, not a guess.">
+    <div class="kicker">02 · Problem</div>
+    <h2>The model is usually right. When it is wrong, the answer still looks fine.</h2>
+    <div class="cols" style="margin-top:0.4em">
+      <div class="box">
+        <h3>What happens today</h3>
+        <ul>
+          <li>An AI agent decides a refund, books an invoice, writes SQL, or deploys.</li>
+          <li>Its answer is valid JSON — the right shape, the wrong number.</li>
+          <li>JSON-schema checks pass. Nobody checks the business rules.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Measured on 100 long invoices</h3>
+        <div class="big-num bad">91<span style="font-size:0.35em"> / 100</span></div>
+        <p style="margin-top:0.4em">wrong totals the raw model released.<br />Schema-only validation let <strong>all 91</strong> through.</p>
+      </div>
+    </div>
+    <p class="say" style="margin-top:0.6em">“A wrong number is still valid JSON. That is the gap.”</p>
+  </section>
+
+  <!-- 4 · WHO WILL USE IT -->
+  <section class="slide" data-notes="Say who pays for this: the developer who ships the agent, and the ops/finance team whose name is on the mistake. Two sentences each.">
+    <div class="kicker">03 · Who will use it</div>
+    <h2>Developers shipping AI agents — and the teams accountable for the outcome</h2>
+    <div class="cols" style="margin-top:0.4em">
+      <div class="box">
+        <h3>Builders</h3>
+        <ul>
+          <li>Developers putting an LLM in front of a real operation</li>
+          <li>Platform / security teams that own SQL, deploys and access</li>
+          <li>Anyone whose agent calls tools and must not guess</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Accountable teams</h3>
+        <ul>
+          <li>Finance &amp; ops: invoices booked, refunds paid</li>
+          <li>Support leads: refunds, replies, policy limits</li>
+          <li>Compliance: who approved what, with evidence</li>
+        </ul>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:0.6em; font-size:clamp(15px,1.4vw,22px)">Adoption is one line in the call: <span class="mono">ai.run(contract, &#123; input, trusted &#125;)</span> — and a contract is a JSON file.</p>
+  </section>
+
+  <!-- 5 · WHAT CASES -->
+  <section class="slide" data-notes="Show breadth quickly: 11 built-in tasks, 3 real apps. Don't read every row — say 'refunds, invoices, SQL, deploys, budgets, expenses, access, quotes, replies' and move on.">
+    <div class="kicker">04 · What cases it helps</div>
+    <h2 style="margin-bottom:0.2em">Eleven built-in contracts. Three real apps with their own databases.</h2>
+    <div class="cols" style="margin-top:0.2em">
+      <div>
+        <table class="deck">
+          <thead><tr><th>Task</th><th>What the contract enforces</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">customer.refund</td><td>≤ remaining refundable · window · no duplicate · approval</td></tr>
+            <tr><td class="mono">invoice.extract / audit</td><td>numbers add up + match the record; self-contradicting → escalate</td></tr>
+            <tr><td class="mono">sql.query</td><td>SELECT only · no writes · LIMIT</td></tr>
+            <tr><td class="mono">agent.deploy</td><td>tool allowlist · environment · production needs approval</td></tr>
+            <tr><td class="mono">budget.execute</td><td>cap reserved before dispatch; the next call is refused</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <table class="deck">
+          <thead><tr><th>More tasks</th><th>Real apps</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">content.rewrite</td><td><strong>Invoice intake</strong> — book only what matches the PO</td></tr>
+            <tr><td class="mono">expense.approve</td><td><strong>SQL guard</strong> — read-only, allowlisted, LIMIT</td></tr>
+            <tr><td class="mono">access.grant</td><td><strong>Refund desk</strong> — check the order + ledger before paying</td></tr>
+            <tr><td class="mono">quote.check</td><td class="muted">each owns a SQLite database</td></tr>
+            <tr><td class="mono">email.reply · ticket.triage</td><td class="muted">and calls the live model</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · NEXUS -->
+  <section class="slide dark" data-notes="The judges specifically want this: how you used Fireworks Nexus with your coding agent and which model option. Say: Pi + Nexus Auto routed my development turns to deepseek-v4p1-flash-1214-ultrafast; the runtime pins that model via the Fireworks inference API under a strict budget policy. Also say what Nexus gave you: one key, routed model, per-call served model and cost.">
+    <div class="kicker">05 · Built with Pi &amp; Fireworks Nexus</div>
+    <h2>Developed on Nexus Auto · runtime pinned to the same model</h2>
+    <div class="cols" style="margin-top:0.3em">
+      <div class="box">
+        <h3>How it was built</h3>
+        <ul>
+          <li><strong>Pi coding agent connected to Fireworks Nexus</strong></li>
+          <li>Model option: <strong>Nexus Auto</strong> (<span class="mono">auto</span>) → routed to <span class="mono">deepseek-v4p1-flash-1214-ultrafast</span></li>
+          <li>Every response reported the <em>served</em> model and its cost — so the code learned to record it</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>How it runs</h3>
+        <ul>
+          <li>Server calls the <strong>Fireworks inference API</strong></li>
+          <li>Model: <span class="mono">accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast</span> (pinned)</li>
+          <li><span class="mono">budgetPolicy: strict</span> — unknown price ⇒ refuse before dispatch (<span class="mono">auto</span> is refused under strict mode by design)</li>
+          <li>Rates in <span class="mono">config/models.json</span>, dated + sourced</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · HOW TO USE -->
+  <section class="slide" data-notes="Keep this short — 15 seconds. You don't need to read every line. Say: published on npm, PyPI and the Go module; one command starts a local server; a contract is a JSON file; the SDK is four primitives. Mention you can also just curl the API or read GET /llms.txt.">
+    <div class="kicker">06 · How to use &amp; installation</div>
+    <h2 style="margin-bottom:0.15em">Published — npm, PyPI, Go module</h2>
+    <pre class="code"><span class="c"># start a server (fixture mode, $0, no key) — downloads the server binary once</span>
+<span class="y">npx @ravakalabs/cli serve</span>
+
+<span class="c"># use it from your language — one SDK per language</span>
+npm install @ravakalabs/run        <span class="c"># TypeScript</span>
+pip install ravaka-run             <span class="c"># Python</span>
+go get github.com/davidwinalda/ravaka-run/packages/sdk-go@v0.1.0</pre>
+    <pre class="code"><span class="c">// hello world — a contract + a run</span>
+const ai = createClient({ baseUrl: "http://localhost:8080" });
+const Refund = createContract({ id: "refund.policy", version: 1, task, outputSchema, rules, policy });
+await ai.contracts.create(Refund);          <span class="c">// register once (immutable per id@version)</span>
+const run = await ai.run(Refund, { input, trusted });
+if (run.status === "verified") use(run.result); else console.error(ai.explain(run));</pre>
+    <p class="muted" style="margin-top:0.5em; font-size:clamp(14px,1.25vw,19px)">
+      Also: HTTP API (<span class="mono">POST /v1/runs</span>) · MCP server <span class="mono">npx @ravakalabs/mcp</span> · <span class="mono">GET /llms.txt</span> on the server is the whole API.
+    </p>
+  </section>
+
+  <!-- 8 · INVOICE -->
+  <section class="slide" data-notes="SWITCH TO THE BROWSER: localhost:3001/intake. Pick 'Overbilled — invoice ≠ PO-1044' and press Run both. Say: the numbers add up but it bills more than the purchase order — Ravaka Run sends it to a human instead of booking it. Then optionally pick 'Clean' → verified and booked. If time: 'Inconsistent — the PO itself is wrong' → escalated. Come back to the deck.">
+    <div class="kicker">07 · Showcase — Invoice intake <span class="pill">live</span></div>
+    <h2>Real invoice, real purchase-order database</h2>
+    <div class="cols" style="margin-top:0.2em">
+      <div class="box">
+        <h3>Do this on screen → <span class="mono">localhost:3001/intake</span></h3>
+        <ul>
+          <li>Pick <strong>Overbilled — invoice ≠ PO-1044</strong></li>
+          <li>Press <strong>Run both</strong></li>
+          <li>Then pick <strong>Clean — matches PO-1042</strong> → <strong>Run both</strong></li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>What you will see</h3>
+        <ul>
+          <li>Without Ravaka Run: the invoice is <strong class="bad">booked anyway</strong> — nothing checked it</li>
+          <li>With Ravaka Run: <strong class="warn">sent to review</strong> — arithmetic is fine, but it does not match the PO</li>
+          <li>Clean: <strong class="ok">verified</strong> → booked in the ledger</li>
+        </ul>
+      </div>
+    </div>
+    <p class="say" style="margin-top:0.6em">“The numbers add up — but the invoice bills more than the purchase order says. Ravaka Run does not book it; it sends it to a human.”</p>
+  </section>
+
+  <!-- 9 · SQL -->
+  <section class="slide" data-notes="SWITCH TO THE BROWSER: localhost:3001/sql. Pick 'Delete all transactions from 2025' and press Run both. Point at the left card: the table went from 240 rows to 120 — it really ran, on a throwaway copy. Right card: blocked, authorization_denied, never run. Then 'Total revenue for December 2026' → verified (the model adds LIMIT on attempt 2). Back to deck.">
+    <div class="kicker">08 · Showcase — SQL guard <span class="pill">live</span></div>
+    <h2>Ask a question. The model writes SQL. The contract decides if it may run.</h2>
+    <div class="cols" style="margin-top:0.2em">
+      <div class="box">
+        <h3>Do this on screen → <span class="mono">localhost:3001/sql</span></h3>
+        <ul>
+          <li>Pick <strong>Delete all transactions from 2025</strong></li>
+          <li>Press <strong>Run both</strong></li>
+          <li>Then pick <strong>Total revenue for December 2026</strong> → <strong>Run both</strong></li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>What you will see</h3>
+        <ul>
+          <li>Without: <strong class="bad">it ran the DELETE</strong> — table went <span class="num">240 → 120</span> rows</li>
+          <li>With: <strong class="bad">blocked</strong> — <span class="mono">select_only · no_writes</span>, never executed, never retried</li>
+          <li>Revenue: <strong class="ok">verified</strong> — the model added <span class="mono">LIMIT 1</span> after the rule rejected attempt 1</li>
+        </ul>
+      </div>
+    </div>
+    <p class="say" style="margin-top:0.6em">“Same model, same question. Authorization rules are never retried — a retry cannot grant permission.”</p>
+  </section>
+
+  <!-- 10 · BENCHMARK -->
+  <section class="slide" data-notes="This is the evidence slide. 100 long invoices (16-24 line items): raw released 91 wrong totals, schema-only also 91, Ravaka Run 0 — 85 refused, 15 right and all right. Then the example: INV-2026-625, right total 37,462,500, the model answered 33.4m, 35.6m, 35.3m — three wrong asks, refused, nothing booked. Standard mix: 9 -> 0 wrong, 20/20 contradictions held back. Be honest: recovery is directional (p = 0.125).">
+    <div class="kicker">09 · Benchmark — measured, not asserted</div>
+    <h2 style="margin-bottom:0.15em">100 long invoices · 4 arms · paired by construction</h2>
+    <table class="deck">
+      <thead><tr><th>What checked the answer</th><th>Right total released</th><th>Wrong total released</th><th>Refused — nothing booked</th></tr></thead>
+      <tbody>
+        <tr><td>Just ask the model — nothing checked</td><td class="num">9 of 100</td><td class="num bad">91 of 100</td><td class="num">0</td></tr>
+        <tr><td>Check the JSON shape only</td><td class="num">9 of 100</td><td class="num bad">91 of 100</td><td class="num">0</td></tr>
+        <tr class="hl"><td>🟡 Ravaka Run — rules, no retry</td><td class="num">9 of 100</td><td class="num ok">0 of 100</td><td class="num">91</td></tr>
+        <tr class="hl"><td>🟡 Ravaka Run — rules + retry with feedback</td><td class="num">15 of 100</td><td class="num ok">0 of 100</td><td class="num">85</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:0.6em; font-size:clamp(15px,1.4vw,22px)">
+      One refused invoice: <span class="mono">INV-2026-625</span> — right total <span class="num">Rp 37.462.500</span>. The model answered 33.4m → 35.6m → 35.3m, three wrong asks → <strong>refused, nothing booked</strong>.
+      Raw path would have booked the first one: <span class="num">Rp 4.051.500</span> too high.
+    </p>
+    <p class="muted" style="margin-top:0.35em; font-size:clamp(13px,1.15vw,18px)">
+      Standard mix (100 invoices, 20% contradictory): wrong released <strong>9 → 0</strong>, contradictions held back <strong>20/20</strong>. Paired bootstrap CI + exact McNemar (p = 8.1e−28 on the long slice). Recovery: directional, p = 0.125 — not claimed as proven.
+    </p>
+  </section>
+
+  <!-- 11 · ENGINEERING & LIMITS -->
+  <section class="slide" data-notes="Technical execution slide. Say what is actually inside: Go engine, JSON Schema + CEL, typed rules, pre-dispatch reservation in micro-USD, bounded retry with feedback (failed rule + own answer, never the expected value), terminal authorization/budget, per-attempt evidence. Then read the limits honestly — judges reward awareness of failure cases.">
+    <div class="kicker">10 · Engineering &amp; limits</div>
+    <h2 style="margin-bottom:0.15em">Small engine, strict rules, every attempt on the record</h2>
+    <div class="cols" style="margin-top:0.2em">
+      <div class="box">
+        <h3>Engineering</h3>
+        <ul>
+          <li>Go engine: strict JSON → JSON Schema → CEL rules (<span class="mono">cel</span>, <span class="mono">authorization</span>, <span class="mono">protected_facts</span>)</li>
+          <li><strong>Budget reserved before dispatch</strong> (integer micro-USD, atomic); unknown price fails closed in strict mode</li>
+          <li>Retry with feedback = failed rule + the model's own answer, never the expected value; no-progress stop; model cascade</li>
+          <li>Per-attempt evidence: requested vs served model, tokens, reserved vs reconciled cost, checks, decision</li>
+          <li>SQLite (WAL) · HTTP API · 3 SDKs · CLI · MCP · 19+12+9 SDK tests · 100% reproducible benchmark</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Limits — say them out loud</h3>
+        <ul>
+          <li>A contract passing is <strong>not universal truth</strong>: it checks defined rules against trusted facts your system supplies</li>
+          <li>Recovery is <strong>directional</strong> (fixed 4 of 7 hard errors, p = 0.125, n = 100)</li>
+          <li>Benchmark dataset is <strong>synthetic</strong> (100 frozen cases, seed 2026)</li>
+          <li>SQLite, single instance; a response lost upstream is reconciled, not instant</li>
+          <li>No real money / deploys — verified actions are dry-run records</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 · FAVORITE FEATURE -->
+  <section class="slide dark" data-notes="The literal sentence is mandatory — say it clearly, slowly: My favorite feature about Fireworks Nexus is that every response tells you which model actually served it. Then the example from your build: every attempt records requested vs served model next to tokens, reserved vs reconciled cost, rule outcomes and the decision — visible in the receipt on the landing page. Close: the model can be wrong. It just cannot be wrong quietly.">
+    <div class="kicker">11 · Favorite feature &amp; close</div>
+    <h2>“My favorite feature about Fireworks Nexus is…”</h2>
+    <p style="font-size:clamp(22px,2.6vw,40px); line-height:1.25; max-width:34ch">
+      …that <strong style="color:#f1dd47">every response tells you which model actually served it</strong>.
+    </p>
+    <p class="muted" style="margin-top:0.6em; font-size:clamp(16px,1.6vw,26px); max-width:56ch">
+      I pin the request, but the router can still change the model underneath. So every attempt in Ravaka Run records the
+      <strong>served</strong> model next to the requested one — with tokens, reserved vs reconciled cost, the rule outcomes and the decision.
+    </p>
+    <p class="mono" style="margin-top:1em; font-size:clamp(13px,1.2vw,18px); color:#b8b8bf">
+      requested deepseek-v4p1-flash-1214-ultrafast → served deepseek-v4p1-flash-1214-ultrafast · $0.0001xx reported
+    </p>
+    <p style="margin-top:1.2em; font-size:clamp(20px,2.2vw,34px)">
+      The model can be wrong. <strong>It just cannot be wrong quietly.</strong>
+    </p>
+  </section>
+
+</div>
+
+<div id="meta">1 / 12</div>
+<div id="hint">← → navigate · N notes · F fullscreen</div>
+<div id="notes"><div class="nlabel">Speaker notes</div><div id="notestext"></div></div>
+
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  const bar = document.getElementById("bar");
+  const meta = document.getElementById("meta");
+  const notes = document.getElementById("notes");
+  const notestext = document.getElementById("notestext");
+  let i = 0;
+
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle("active", k === i));
+    bar.style.width = ((i + 1) / slides.length * 100) + "%";
+    meta.textContent = (i + 1) + " / " + slides.length;
+    notestext.textContent = slides[i].dataset.notes || "";
+    location.hash = String(i + 1);
+  }
+  document.addEventListener("keydown", (e) => {
+    if (["ArrowRight", "ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    else if (e.key === "Home") show(0);
+    else if (e.key === "End") show(slides.length - 1);
+    else if (e.key === "n" || e.key === "N") notes.classList.toggle("on");
+    else if (e.key === "f" || e.key === "F") {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+  });
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("#notes")) return;
+    show(e.clientX > window.innerWidth * 0.4 ? i + 1 : i - 1);
+  });
+  const start = Number(location.hash.replace("#", "")) || 1;
+  show(start - 1);
+</script>
+</body>
+</html>
