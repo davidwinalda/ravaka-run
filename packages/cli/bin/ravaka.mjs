@@ -200,6 +200,18 @@ function platformAsset() {
   return `ravaka-${os}-${arch}.tar.gz`;
 }
 
+async function releaseTag(asset) {
+  // HEAD/GET without following: the first redirect points at .../download/<tag>/<asset>
+  try {
+    const res = await fetch(`${RELEASE_BASE}/${asset}`, { redirect: "manual" });
+    const loc = res.headers.get("location") ?? "";
+    const m = loc.match(/\/download\/([^/]+)\//);
+    return m ? m[1] : null;
+  } catch {
+    return null;
+  }
+}
+
 async function cmdServeFromRelease() {
   const asset = platformAsset();
   if (!asset) {
@@ -208,32 +220,51 @@ async function cmdServeFromRelease() {
   }
   const dir = join(homedir(), ".ravaka", "server");
   const bin = join(dir, "ravaka-server");
-  if (!existsSync(bin)) {
-    const url = `${RELEASE_BASE}/${asset}`;
-    console.log(c.dim(`downloading the server (${asset})`));
-    console.log(c.dim(`  from ${url}`));
+  const versionFile = join(dir, "version");
+  const installed = existsSync(bin) && existsSync(versionFile) ? readFileSync(versionFile, "utf8").trim() : null;
+
+  // Check the latest release tag so an installed server gets updated (not only downloaded once).
+  const latest = await releaseTag(asset);
+  const needsDownload = !existsSync(bin) || (latest !== null && installed !== latest);
+
+  if (needsDownload) {
+    if (!existsSync(bin)) {
+      console.log(c.dim(`downloading the server (${asset}${latest ? " " + latest : ""})`));
+    } else {
+      console.log(c.dim(`updating the server ${installed ?? "?"} → ${latest ?? "latest"}`));
+    }
+    console.log(c.dim(`  from ${RELEASE_BASE}/${asset}`));
     mkdirSync(dir, { recursive: true });
     let res;
     try {
-      res = await fetch(url, { redirect: "follow" });
+      res = await fetch(`${RELEASE_BASE}/${asset}`, { redirect: "follow" });
     } catch (e) {
       console.error(`could not reach the release: ${e.message ?? e}`);
       process.exit(1);
     }
     if (!res.ok) {
-      console.error(`download failed (HTTP ${res.status}). Is the GitHub release published?`);
-      process.exit(1);
+      if (existsSync(bin)) {
+        console.log(c.yellow(`  update check failed (HTTP ${res.status}) — using the installed server`));
+      } else {
+        console.error(`download failed (HTTP ${res.status}). Is the GitHub release published?`);
+        process.exit(1);
+      }
+    } else {
+      const tmp = join(dir, asset);
+      writeFileSync(tmp, Buffer.from(await res.arrayBuffer()));
+      const ex = spawnSync("tar", ["-xzf", tmp, "-C", dir], { stdio: "inherit" });
+      if (ex.status !== 0) {
+        console.error("could not extract the server archive (needs `tar`)");
+        process.exit(1);
+      }
+      rmSync(tmp, { force: true });
+      chmodSync(bin, 0o755);
+      writeFileSync(versionFile, `${latest ?? "unknown"}\n`);
     }
-    const tmp = join(dir, asset);
-    writeFileSync(tmp, Buffer.from(await res.arrayBuffer()));
-    const ex = spawnSync("tar", ["-xzf", tmp, "-C", dir], { stdio: "inherit" });
-    if (ex.status !== 0) {
-      console.error("could not extract the server archive (needs `tar`)");
-      process.exit(1);
-    }
-    rmSync(tmp, { force: true });
-    chmodSync(bin, 0o755);
+  } else if (installed) {
+    console.log(c.dim(`server up to date (${installed})`));
   }
+
   const env = {
     ...process.env,
     PORT: process.env.PORT ?? "8080",
