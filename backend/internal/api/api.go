@@ -5,6 +5,7 @@ package api
 import (
 	"context"
 	"crypto/rand"
+	_ "embed"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -114,9 +115,21 @@ func (s *Server) execute(ctx context.Context, runID string) {
 	s.engine.Execute(ctx, run, c, input, trusted)
 }
 
+//go:embed llms.txt
+var llmsText string
+
+// handleLLMs serves the machine-readable API description (llms.txt convention)
+// so an agent pointed at the server can read the whole contract in one file.
+func (s *Server) handleLLMs(w http.ResponseWriter, _ *http.Request) {
+	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+	w.Header().Set("Cache-Control", "no-store")
+	_, _ = io.WriteString(w, llmsText)
+}
+
 func (s *Server) Handler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", s.handleHealth)
+	mux.HandleFunc("GET /llms.txt", s.handleLLMs)
 	mux.HandleFunc("GET /v1/models", s.auth(s.handleModels))
 	mux.HandleFunc("GET /v1/contracts", s.auth(s.handleListContracts))
 	mux.HandleFunc("POST /v1/contracts", s.auth(s.handleCreateContract))

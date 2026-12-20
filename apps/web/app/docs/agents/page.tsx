@@ -53,7 +53,7 @@ client.CreateContract(ctx, Refund)
       </p>
       <CodeBlock
         label="MCP server"
-        code={`claude mcp add ravaka -- node packages/mcp/server.mjs
+        code={`claude mcp add ravaka --env RAVAKA_URL=http://localhost:8080 -- npx @ravakalabs/mcp
 
 # tools: ravaka_run · ravaka_receipt · ravaka_contracts · ravaka_presets
 # isError is true whenever the run is not "verified" — a blocked run cannot be read as an answer`}

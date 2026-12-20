@@ -1,6 +1,6 @@
 {
   "name": "@ravakalabs/run",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "TypeScript client for Ravaka Run: contract-based execution with verification, recovery and evidence.",
   "license": "MIT",
   "type": "module",

@@ -1,11 +1,12 @@
 /**
  * Ravaka Run SDK — contract-based execution for AI operations.
  *
- *   import { createRavaka, defineContract } from "@ravakalabs/run";
+ *   import { createClient, createContract } from "@ravakalabs/run";
  *
- *   const Invoice = defineContract<{ invoice_id: string; total: number }>({ ... });
+ *   const Invoice = createContract<{ invoice_id: string; total: number }>({ ... });
  *
- *   const ai = createRavaka({ baseUrl: "http://localhost:8080" });
+ *   const ai = createClient({ baseUrl: "http://localhost:8080" });
+ *   await ai.contracts.create(Invoice);                // register once before the first run
  *   const run = await ai.run(Invoice, { input, trusted });
  *   if (run.status === "verified") run.result.total;   // typed
  *   else console.error(ai.explain(run));               // one sentence

@@ -1,7 +1,7 @@
 # Publishing — npm, PyPI, Go module
 
 **Status 2026-12-20.**
-Published: npm `@ravakalabs/run@0.1.0`, `@ravakalabs/cli@0.1.2`, `@ravakalabs/mcp@0.1.0` ·
+Published: npm `@ravakalabs/run@0.1.1`, `@ravakalabs/cli@0.1.2`, `@ravakalabs/mcp@0.1.1` ·
 Go module `github.com/davidwinalda/ravaka-run/packages/sdk-go@v0.1.0` · GitHub Release `v0.1.2`
 with the server binaries (`ravaka-<os>-<arch>.tar.gz`) so `npx @ravakalabs/cli serve` works
 without cloning the repo.

@@ -64,6 +64,11 @@ attempt 2: passed → accept
 One command, no code: `npx @ravakalabs/cli demo` prints the presets (verified / blocked /
 failed) in ~5 seconds.
 
+> Fixture mode only covers the 11 built-in contracts (`GET /v1/presets`). A contract you register
+> yourself needs `mode: "live"` (server with `ENABLE_LIVE=true` + `FIREWORKS_API_KEY`) or a case in
+> `fixtures/cases/`. And `ai.run(Contract)` does not upload the contract — call
+> `await ai.contracts.create(Contract)` once before the first run.
+
 ### Full stack (landing, playground, docs, the three apps)
 
 ```bash

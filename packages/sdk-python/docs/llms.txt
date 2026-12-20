@@ -5,9 +5,8 @@
 > when the answer fails. It returns a verified result or a controlled failure —
 > never an unchecked one.
 
-Base URL: http://localhost:8080
-Docs:     http://localhost:8080/docs
-Presets:  http://localhost:8080/api/v1/presets
+Base URL: this server (default http://localhost:8080). Every path below is relative to it.
+Docs:     /docs (web app) · /llms.txt (this file)
 
 ## The one rule
 
@@ -17,6 +16,8 @@ Only a run with status "verified" carries a result. Every other terminal status
 ## How a run works
 
 1. Resolve an immutable contract: outputSchema (JSON Schema) + rules + policy.
+   Contracts are registered first (POST /v1/contracts). A contract is immutable per id@version:
+   201 created · 200 identical bytes · 409 CONTRACT_CONFLICT (pick a new version).
 2. Reserve the maximum possible cost BEFORE dispatch. Unknown price => refuse (strict).
 3. Call the model, record requested vs served model, tokens, cost.
 4. Validate: strict JSON, JSON Schema, then rules (cel | protected_facts | authorization).
@@ -31,26 +32,27 @@ Only a run with status "verified" carries a result. Every other terminal status
 
 ## HTTP API
 
-POST   http://localhost:8080/api/v1/runs                     create a run (202) — Idempotency-Key honoured
-GET    http://localhost:8080/api/v1/runs/{id}                state, result, failure, usage
-GET    http://localhost:8080/api/v1/runs/{id}/attempts       attempts + checks + events
-POST   http://localhost:8080/api/v1/runs/{id}/cancel         cancel a queued/running run
-GET    http://localhost:8080/api/v1/runs?limit=&cursor=      history, newest first
-GET    http://localhost:8080/api/v1/contracts                contract metadata
-POST   http://localhost:8080/api/v1/contracts                create an immutable version
-GET    http://localhost:8080/api/v1/contracts/{id}/{version} full contract (schema, rules, policy, hash)
-POST   http://localhost:8080/api/v1/contracts/draft          { description } -> a validated contract drafted by the model
-GET    http://localhost:8080/api/v1/presets                  curated cases (input + trusted + expected)
-GET    http://localhost:8080/api/v1/models                   models, pricing status, live flag
-GET    http://localhost:8080/api/v1/metrics                  counts, recovered, known cost
-GET    http://localhost:8080/api/v1/insights/routing         per (contract, model): pass@1, cost per success -> cascade
-GET    http://localhost:8080/api/v1/insights/rules           per rule: checks, passed, failed, never-failed / never-passed
-GET    http://localhost:8080/api/v1/benchmarks[/{id}]        saved benchmark summaries / per-case rows
-GET    http://localhost:8080/healthz                         readiness
+POST   /v1/runs                     create a run (202) — Idempotency-Key honoured
+GET    /v1/runs/{id}                state, result, failure, usage
+GET    /v1/runs/{id}/attempts       attempts + checks + events
+POST   /v1/runs/{id}/cancel         cancel a queued/running run
+GET    /v1/runs?limit=&cursor=      history, newest first
+GET    /v1/contracts                contract metadata
+POST   /v1/contracts                create an immutable version
+GET    /v1/contracts/{id}/{version} full contract (schema, rules, policy, hash)
+POST   /v1/contracts/draft          { description } -> a validated contract drafted by the model
+GET    /v1/presets                  curated cases (input + trusted + expected)
+GET    /v1/models                   models, pricing status, live flag
+GET    /v1/metrics                  counts, recovered, known cost
+GET    /v1/insights/routing         per (contract, model): pass@1, cost per success -> cascade
+GET    /v1/insights/rules           per rule: checks, passed, failed, never-failed / never-passed
+GET    /v1/benchmarks[/{id}]        saved benchmark summaries / per-case rows
+GET    /healthz                     readiness
+GET    /llms.txt                    this file
 
 Create a run:
 
-curl -s -X POST http://localhost:8080/api/v1/runs \
+curl -s -X POST http://localhost:8080/v1/runs \
   -H 'Content-Type: application/json' \
   -H 'Idempotency-Key: ticket-4412' \
   -d '{
@@ -79,12 +81,30 @@ source_inconsistent · deadline_exceeded · cancelled · interrupted
     pip install ravaka-run               # Python  (import ravaka_run) — until PyPI publish: pip install ./packages/sdk-python
     go get github.com/davidwinalda/ravaka-run/packages/sdk-go@v0.1.0   # Go
 
-Start the server (fixture mode, $0):  npx @ravakalabs/cli serve
-CLI:  npx @ravakalabs/cli init | serve | demo | contracts | run
+Start the server (fixture mode, $0, no key):  npx @ravakalabs/cli serve
+CLI:   npx @ravakalabs/cli init | serve | demo | contracts | run
+MCP:   npx @ravakalabs/mcp        (claude mcp add ravaka -- npx @ravakalabs/mcp)
 
 An SDK is per language. A framework (Next.js, Express, FastAPI, Flask, OpenAI tools,
 LangChain) is a recipe that uses an SDK — see /docs/frameworks. Go has an SDK, no
 framework recipe. MCP, the HTTP API and the CLI are other surfaces, not frameworks.
+
+## Fixture mode
+
+mode "fixture" replays scripted answers at $0 for the 11 built-in contracts (see /v1/presets).
+A contract you register yourself has no scripted sequence — run it with mode "live"
+(ENABLE_LIVE=true + FIREWORKS_API_KEY on the server), or add a fixture case in fixtures/cases.
+
+## Register the contract before you run it
+
+createContract() validates locally only. ai.run(Contract) sends contract_id + contract_version —
+it does NOT upload the contract. Register it once first:
+
+  await ai.contracts.create(Invoice);     // POST /v1/contracts → 201 created (200 same bytes)
+  const run = await ai.run(Invoice, { input, trusted });
+
+If you reuse an id@version that already exists with a different definition you get
+409 CONTRACT_CONFLICT — bump the version. Running an unregistered id gives NOT_FOUND.
 
 ## SDK (@ravakalabs/run)
 
@@ -93,7 +113,7 @@ import { createClient, createContract, createRule, createPolicy, createRunner, c
 const ai = createClient({ baseUrl: "http://localhost:8080" });
 
 const Invoice = createContract({
-  id: "invoice.extract",
+  id: "invoice.custom",          // a fresh id (invoice.extract@1 already exists)
   version: 1,
   task: "Extract the invoice fields exactly.",
   outputSchema: { type: "object", required: ["invoice_id", "subtotal", "tax", "total", "currency"] },
@@ -104,6 +124,7 @@ const Invoice = createContract({
   policy: createPolicy({ attempts: 3, timeoutMs: 30000, budgetUsd: 0.10, mode: "strict" }),
 });
 
+await ai.contracts.create(Invoice);       // register once (immutable per id@version)
 const run = await ai.run(Invoice, { input: { text }, trusted: { source } });
 if (run.status === "verified") console.log(run.result);
 else console.error(ai.explain(run));
@@ -117,31 +138,34 @@ Primitives:
   createReceipt(run, trace)                                          one loggable object
   stepKey(runId, step)                                               stable idempotency key
   ai.explain(run)                                                    one sentence
+  ai.contracts.create / get / list                                   register + read contracts
 
-## SDK in Python (@ravakalabs/run equivalent: ravaka_run)
+## SDK in Python (ravaka_run)
 
 from ravaka_run import create_client, create_contract, create_rule, create_policy, create_receipt, step_key
 
 ai = create_client("http://localhost:8080")
-Invoice = create_contract(id="invoice.extract", version=1, task="Extract the invoice fields.",
+Invoice = create_contract(id="invoice.custom", version=1, task="Extract the invoice fields.",
     output_schema={"type": "object", "required": ["invoice_id", "subtotal", "tax", "total", "currency"]},
     rules=[create_rule.consistency("balanced_total", "output.total == output.subtotal + output.tax")],
     policy=create_policy(attempts=3, budget_usd=0.10, mode="strict"))
+ai.contracts.create(Invoice)              # register once, then run
 run = ai.run(Invoice, params={"input": {"text": text}, "trusted": {"source": src}})
 print(run["result"] if run["status"] == "verified" else ai.explain(run))
 
-## SDK in Go (packages/sdk-go)
+## SDK in Go (github.com/davidwinalda/ravaka-run/packages/sdk-go)
 
 client := ravaka.New("http://localhost:8080", "")
+// register the contract once: client.CreateContract(ctx, contract)
 run, err := client.Run(ctx, ravaka.Request{
-    ContractID: "invoice.extract", ContractVersion: 1,
+    ContractID: "invoice.extract", ContractVersion: 1,   // a registered contract
     Input:   map[string]any{"text": text},
     Trusted: map[string]any{"source": src},
 }, ravaka.WithIdempotencyKey(ravaka.StepKey("job-1", 1)))
 if run.Verified() { var out Invoice; run.DecodeResult(&out) }
 else { fmt.Println(ravaka.Explain(run)) }
 
-## The tasks (GET /api/v1/presets)
+## The tasks (GET /v1/presets)
 
 invoice.extract   numbers add up + match the invoice record
 invoice.audit     printed numbers copied exactly; a self-contradicting document is escalated, never retried
@@ -159,25 +183,28 @@ email.reply       order number, amount and date preserved; no invented numbers
 
 A developer can describe the contract in one sentence and let the model draft it:
 
-curl -s -X POST http://localhost:8080/api/v1/contracts/draft   -H 'Content-Type: application/json'   -d '{"description":"A refund must never exceed what the customer can still get back"}'
+curl -s -X POST http://localhost:8080/v1/contracts/draft \
+  -H 'Content-Type: application/json' \
+  -d '{"description":"A refund must never exceed what the customer can still get back"}'
 
 It returns {"valid":true,"hash":"...","contract":{...}} after the draft passes the same
 parser a submitted contract goes through (rejected drafts are fed back once for repair).
-Then POST /api/v1/contracts to register it, or run it immediately.
+Then POST /v1/contracts to register it, or run it immediately.
 
 ## Prompt for an agent
 
 You are integrating Ravaka Run into an application. Steps:
-1. GET http://localhost:8080/api/v1/contracts and http://localhost:8080/api/v1/presets to see existing contracts.
-2. Pick a contract id+version, or POST /api/v1/contracts to create a new immutable one
+1. GET /v1/contracts and /v1/presets to see existing contracts.
+2. Pick a contract id+version, or POST /v1/contracts to create a new immutable one
    (id, version, task, outputSchema, rules[{id,kind,expr|params}], policy).
+   (The SDK does not upload contracts for you: ai.contracts.create(Contract) or POST /v1/contracts.)
 3. Always pass trusted facts from your own system — never from the model.
-4. POST /api/v1/runs with an Idempotency-Key derived from the logical step
+4. POST /v1/runs with an Idempotency-Key derived from the logical step
    (e.g. "run:{workflowId}:step:{n}" or "ticket:{id}:decide"). Reuse it on retry.
-5. Poll GET /api/v1/runs/{id} until status is terminal. Treat only "verified" as a
+5. Poll GET /v1/runs/{id} until status is terminal. Treat only "verified" as a
    usable result. Branch on failure.code: authorization_denied / budget_exceeded are
    terminal — do not retry them; rule_failed / schema_invalid already retried inside.
-6. For evidence, GET /api/v1/runs/{id}/attempts: per attempt you get served_model,
+6. For evidence, GET /v1/runs/{id}/attempts: per attempt you get served_model,
    reservation_microusd, cost_microusd, checks[] and decision.
 7. Never invent a model price: prices live in config/models.json; strict mode refuses
    unknown prices by design.

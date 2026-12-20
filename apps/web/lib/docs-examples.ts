@@ -29,9 +29,9 @@ client := ravaka.New("http://localhost:8080", "")
   },
 
   "create-contract": {
-    ts: `// the same contract as fixtures/contracts/customer.refund.v1.json
+    ts: `// the same rules as fixtures/contracts/customer.refund.v1.json, under a fresh id
 const Refund = createContract<{ action: "refund" | "deny"; order_id: string; amount: number; reason: string }>({
-  id: "customer.refund", version: 1,
+  id: "refund.policy", version: 1,
   task: "Decide the refund for this order. Reply with one JSON object only.",
   outputSchema: {
     type: "object", additionalProperties: false,
@@ -53,9 +53,9 @@ const Refund = createContract<{ action: "refund" | "deny"; order_id: string; amo
   ],
   policy: createPolicy({ attempts: 2, budgetUsd: 0.10, mode: "strict" }),
 });`,
-    py: `# the same contract as fixtures/contracts/customer.refund.v1.json
+    py: `# the same rules as fixtures/contracts/customer.refund.v1.json, under a fresh id
 Refund = create_contract(
-    id="customer.refund", version=1,
+    id="refund.policy", version=1,
     task="Decide the refund for this order. Reply with one JSON object only.",
     output_schema={
         "type": "object", "additionalProperties": False,
@@ -177,7 +177,11 @@ ravaka.Policy{
   },
 
   run: {
-    ts: `const run = await ai.run(Refund, {
+    ts: `// createContract() only validates locally — ai.run() sends contract_id + version.
+// Register once first: 201 created, 200 if the same bytes exist, 409 CONTRACT_CONFLICT → bump version.
+await ai.contracts.create(Refund);
+
+const run = await ai.run(Refund, {
   input:   { text: "My order arrived damaged, I want a refund for ORD-1024." },
   trusted: {
     order:  { id: "ORD-1024", paid: 500000, refund_window_open: true,
@@ -190,7 +194,9 @@ ravaka.Policy{
 if (run.status === "verified") use(run.result);
 //   -> { action: "refund", order_id: "ORD-1024", amount: 300000, reason: "…" }
 else console.error(run.status, run.failure);   // result is null here`,
-    py: `run = ai.run(
+    py: `ai.contracts.create(Refund)   # register once before the first run
+
+run = ai.run(
     Refund,
     params={
         "input": {"text": "My order arrived damaged, I want a refund for ORD-1024."},
@@ -209,8 +215,9 @@ if run["status"] == "verified":
     use(run["result"])   # {"action": "refund", "order_id": "ORD-1024", "amount": 300000, "reason": "…"}
 else:
     print(ai.explain(run))     # result is None here`,
-    go: `run, err := client.Run(ctx, ravaka.Request{
-    ContractID: "customer.refund", ContractVersion: 1,
+    go: `// client.CreateContract(ctx, Refund)   // register once before the first run
+run, err := client.Run(ctx, ravaka.Request{
+    ContractID: "refund.policy", ContractVersion: 1,
     Input: map[string]any{"text": "My order arrived damaged, I want a refund for ORD-1024."},
     Trusted: map[string]any{
         "order": map[string]any{"id": "ORD-1024", "paid": 500000, "refund_window_open": true,

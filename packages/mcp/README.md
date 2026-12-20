@@ -11,10 +11,13 @@ Gives an agent four tools over stdio JSON-RPC (no dependencies):
 
 ```bash
 # Claude Code
-claude mcp add ravaka -- node packages/mcp/server.mjs
+claude mcp add ravaka --env RAVAKA_URL=http://localhost:8080 -- npx @ravakalabs/mcp
 
 # or any MCP client
-RAVAKA_URL=http://localhost:8090 node packages/mcp/server.mjs
+RAVAKA_URL=http://localhost:8080 npx @ravakalabs/mcp
+
+# from the repo (development)
+node packages/mcp/server.mjs
 ```
 
 `isError` is true whenever the run is not `verified`, so an agent cannot treat a

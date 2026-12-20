@@ -147,6 +147,12 @@ npx @ravakalabs/cli demo      # the presets: verified / blocked / failed, in ~5 
 > Port 8080 already in use? `PORT=8081 npx @ravakalabs/cli serve` and use
 > `baseUrl: "http://localhost:8081"`. Fixture mode replays scripted answers and spends
 > nothing; it is labelled `fixture` everywhere in the API and the UI.
+>
+> **Fixture mode only covers the 11 built-in contracts** (the ones listed by `GET /v1/presets`).
+> A contract you register yourself has no scripted answer — run it with `mode: "live"`
+> (`ENABLE_LIVE=true` + `FIREWORKS_API_KEY` on the server) or add a case in `fixtures/cases/`.
+> Also: `ai.run(Contract)` does **not** upload the contract — call `await ai.contracts.create(Contract)`
+> once first (see the SDK example below).
 
 ### Full stack (landing, playground, docs, the three apps)
 
@@ -304,7 +310,7 @@ import {
 const ai = createClient({ baseUrl: "http://localhost:8080" });
 
 const Invoice = createContract({
-  id: "invoice.extract",
+  id: "invoice.custom",                 // a fresh id — invoice.extract@1 already exists
   version: 1,
   task: "Extract the invoice fields exactly.",
   outputSchema: { type: "object", required: ["invoice_id", "subtotal", "tax", "total", "currency"] },
@@ -315,6 +321,10 @@ const Invoice = createContract({
   // human units: USD and milliseconds, converted to wire units for you
   policy: createPolicy({ attempts: 3, timeoutMs: 30_000, budgetUsd: 0.10, mode: "strict" }),
 });
+
+// createContract() validates locally only — ai.run(Contract) sends contract_id + version,
+// it does NOT upload the contract. Register it once before the first run:
+await ai.contracts.create(Invoice);     // POST /v1/contracts → 201 created · 409 CONTRACT_CONFLICT → bump version
 
 const run = await ai.run(Invoice, {
   input: { text: "INV-2026-001 subtotal 10000000 tax 1100000 total 11100000 IDR" },
@@ -329,7 +339,7 @@ else console.error(ai.explain(run));                      // one sentence
 | Primitive | One job |
 |---|---|
 | `createClient(opts)` | the HTTP client (also `new Ravaka(opts)`) |
-| `createContract({...})` | validate a contract **locally** — reports every problem at once |
+| `createContract({...})` | validate a contract **locally** — reports every problem at once (it does not upload it; call `ai.contracts.create(contract)` before the first run) |
 | `createRule.cel` · `.consistency` · `.authorization` · `.protectedFacts` | build one rule of each kind |
 | `createPolicy({ attempts, timeoutMs, budgetUsd, mode })` | human units → wire units (`budgetUsd: 0.05` → `maxCostMicrousd: 50000`) |
 | `createRunner(client, contract, defaults)` | bind client + contract + defaults, then `runner.run(input)` |
@@ -352,7 +362,7 @@ from ravaka_run import create_client, create_contract, create_policy, create_rul
 ai = create_client("http://localhost:8080")
 
 Invoice = create_contract(
-    id="invoice.extract", version=1,
+    id="invoice.custom", version=1,
     task="Extract the invoice fields exactly.",
     output_schema={"type": "object", "required": ["invoice_id", "subtotal", "tax", "total", "currency"]},
     rules=[
@@ -362,6 +372,7 @@ Invoice = create_contract(
     policy=create_policy(attempts=3, timeout_ms=30_000, budget_usd=0.10, mode="strict"),
 )
 
+ai.contracts.create(Invoice)            # register once before the first run
 run = ai.run(
     Invoice,
     params={"input": {"text": "..."}, "trusted": {"source": {...}}, "mode": "live"},
