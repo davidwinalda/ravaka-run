@@ -2,6 +2,8 @@
 
 **Run intelligence. Verify outcomes.**
 
+**Demo deck (live):** <https://ravaka-run-deck.vercel.app/> — 13 slides, arrow keys to navigate, `N` for speaker notes (source: [`docs/slides.html`](docs/slides.html)).
+
 Contract-based execution for AI operations. You declare what a result must
 satisfy, which source of truth to compare against, and what the engine may do
 when the answer fails. Ravaka Run returns a verified result or a controlled
