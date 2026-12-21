@@ -56,14 +56,20 @@ const PAIRED_LABEL: Record<string, string> = {
 };
 
 function readSummary(sub: "proof" | "proof-hard"): Summary | null {
-  const p =
-    (sub === "proof" ? process.env.BENCHMARK_SUMMARY_PATH : undefined) ??
-    path.join(process.cwd(), "..", "..", "artifacts", sub, "summary.json");
-  try {
-    return JSON.parse(fs.readFileSync(/*turbopackIgnore: true*/ p, "utf8")) as Summary;
-  } catch {
-    return null;
+  // 1) explicit env override, 2) bundled copy (Vercel / standalone), 3) repo artifacts (local dev)
+  const candidates = [
+    sub === "proof" ? process.env.BENCHMARK_SUMMARY_PATH : undefined,
+    path.join(process.cwd(), "data", "bench", `${sub}.json`),
+    path.join(process.cwd(), "..", "..", "artifacts", sub, "summary.json"),
+  ].filter((x): x is string => Boolean(x));
+  for (const p of candidates) {
+    try {
+      return JSON.parse(fs.readFileSync(/*turbopackIgnore: true*/ p, "utf8")) as Summary;
+    } catch {
+      /* try the next location */
+    }
   }
+  return null;
 }
 
 function signedPct(v: number): string {
