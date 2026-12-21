@@ -1,6 +1,6 @@
 # Demo video — shot list (target 4:00 · hard stop 5:00 · your own voice)
 
-> **Slide deck:** open [`docs/slides.html`](slides.html) in a browser (12 slides, brand theme).
+> **Slide deck:** open [`docs/slides.html`](slides.html) in a browser (13 slides, brand theme).
 > `←` / `→` or click to navigate · `N` speaker notes · `F` fullscreen. The notes hold the
 > exact lines to say on each slide; switch to the browser for the two live showcases.
 

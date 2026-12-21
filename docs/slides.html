@@ -320,9 +320,79 @@
     </div>
   </section>
 
+  <!-- COMPARE -->
+  <section class="slide" data-notes="This is the value slide. Be fair: OpenAI Structured Outputs and Claude tool schemas do guarantee the JSON shape — that is real. But shape is not the business rule: our own benchmark shows schema-only validation released 91 of 100 wrong totals. Validation libraries (Guardrails, Instructor, Pydantic) check rules in your process — you still wire trusted facts, budgets and retries yourself. Ravaka Run is the layer that owns the operation: deterministic rules against server-side trusted facts, retry with the failing rule (never the expected answer), terminal permission/budget blocks, budget reserved before dispatch, and a per-attempt ledger with requested vs served model and reserved vs reconciled cost. Self-hosted, MIT, any model.">
+    <div class="kicker">05 · What is different</div>
+    <h2 style="margin-bottom:0.2em">Schema checks the shape. Ravaka Run checks the business rule.</h2>
+    <table style="width:100%; border-collapse:collapse; font-size:clamp(10.5px,0.95vw,14.5px)">
+      <thead>
+        <tr style="color:var(--subtle); text-align:left">
+          <th style="width:34%; padding:0.4em 0.5em 0.5em 0; font-weight:500; border-bottom:1px solid var(--rule)">capability</th>
+          <th style="width:21%; padding:0.4em 0.5em 0.5em 0; font-weight:500; border-bottom:1px solid var(--rule)">OpenAI / Claude<br /><span style="font-weight:400">structured outputs &amp; tools</span></th>
+          <th style="width:21%; padding:0.4em 0.5em 0.5em 0; font-weight:500; border-bottom:1px solid var(--rule)">Validation libraries<br /><span style="font-weight:400">Guardrails · Instructor · Pydantic</span></th>
+          <th style="width:24%; padding:0.4em 0 0.5em 0; font-weight:700; border-bottom:2px solid var(--y)">🟡 Ravaka Run</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:0.42em 0.5em 0.42em 0; border-bottom:1px solid var(--rule)">Guarantees the JSON shape</td>
+          <td style="padding:0.42em 0.5em 0.42em 0; border-bottom:1px solid var(--rule)"><span class="ok">✓</span> yes — strict schema</td>
+          <td style="padding:0.42em 0.5em 0.42em 0; border-bottom:1px solid var(--rule)"><span class="ok">✓</span> yes</td>
+          <td style="padding:0.42em 0; border-bottom:1px solid var(--rule); background:rgba(241,221,71,.18)"><span class="ok">✓</span> yes</td>
+        </tr>
+        <tr>
+          <td style="padding:0.42em 0.5em 0.42em 0; border-bottom:1px solid var(--rule)">Checks <strong>business rules</strong> (deterministic, CEL)</td>
+          <td style="padding:0.42em 0.5em 0.42em 0; border-bottom:1px solid var(--rule)"><span class="bad">✗</span> you code it yourself</td>
+          <td style="padding:0.42em 0.5em 0.42em 0; border-bottom:1px solid var(--rule)"><span class="warn">~</span> in-process validators</td>
+          <td style="padding:0.42em 0; border-bottom:1px solid var(--rule); background:rgba(241,221,71,.18)"><span class="ok">✓</span> first-class</td>
+        </tr>
+        <tr>
+          <td style="padding:0.42em 0.5em 0.42em 0; border-bottom:1px solid var(--rule)">Rules against <strong>server-side trusted facts</strong></td>
+          <td style="padding:0.42em 0.5em 0.42em 0; border-bottom:1px solid var(--rule)"><span class="bad">✗</span> model never sees the ledger</td>
+          <td style="padding:0.42em 0.5em 0.42em 0; border-bottom:1px solid var(--rule)"><span class="warn">~</span> if you wire them in</td>
+          <td style="padding:0.42em 0; border-bottom:1px solid var(--rule); background:rgba(241,221,71,.18)"><span class="ok">✓</span> trusted ≠ model output</td>
+        </tr>
+        <tr>
+          <td style="padding:0.42em 0.5em 0.42em 0; border-bottom:1px solid var(--rule)">Retry sends <strong>the failed rule + its own answer</strong> (never the expected value)</td>
+          <td style="padding:0.42em 0.5em 0.42em 0; border-bottom:1px solid var(--rule)"><span class="bad">✗</span></td>
+          <td style="padding:0.42em 0.5em 0.42em 0; border-bottom:1px solid var(--rule)"><span class="warn">~</span> generic retry loop</td>
+          <td style="padding:0.42em 0; border-bottom:1px solid var(--rule); background:rgba(241,221,71,.18)"><span class="ok">✓</span> bounded + no-progress stop</td>
+        </tr>
+        <tr>
+          <td style="padding:0.42em 0.5em 0.42em 0; border-bottom:1px solid var(--rule)">Permission / budget failures are <strong>terminal — never retried</strong></td>
+          <td style="padding:0.42em 0.5em 0.42em 0; border-bottom:1px solid var(--rule)"><span class="bad">✗</span></td>
+          <td style="padding:0.42em 0.5em 0.42em 0; border-bottom:1px solid var(--rule)"><span class="bad">✗</span></td>
+          <td style="padding:0.42em 0; border-bottom:1px solid var(--rule); background:rgba(241,221,71,.18)"><span class="ok">✓</span> one attempt, blocked</td>
+        </tr>
+        <tr>
+          <td style="padding:0.42em 0.5em 0.42em 0; border-bottom:1px solid var(--rule)"><strong>Budget reserved before dispatch</strong>; unknown price fails closed</td>
+          <td style="padding:0.42em 0.5em 0.42em 0; border-bottom:1px solid var(--rule)"><span class="bad">✗</span> spend limits, not per-run reserve</td>
+          <td style="padding:0.42em 0.5em 0.42em 0; border-bottom:1px solid var(--rule)"><span class="bad">✗</span></td>
+          <td style="padding:0.42em 0; border-bottom:1px solid var(--rule); background:rgba(241,221,71,.18)"><span class="ok">✓</span> integer micro-USD</td>
+        </tr>
+        <tr>
+          <td style="padding:0.42em 0.5em 0.42em 0; border-bottom:1px solid var(--rule)"><strong>Evidence per attempt</strong>: requested vs served model, reserved vs reconciled cost</td>
+          <td style="padding:0.42em 0.5em 0.42em 0; border-bottom:1px solid var(--rule)"><span class="warn">~</span> usage, not a rule ledger</td>
+          <td style="padding:0.42em 0.5em 0.42em 0; border-bottom:1px solid var(--rule)"><span class="bad">✗</span></td>
+          <td style="padding:0.42em 0; border-bottom:1px solid var(--rule); background:rgba(241,221,71,.18)"><span class="ok">✓</span> ledger + API + UI</td>
+        </tr>
+        <tr>
+          <td style="padding:0.42em 0.5em 0.42em 0">Escalates a <strong>self-contradicting source</strong> (no retry) · self-hosted · any model</td>
+          <td style="padding:0.42em 0.5em 0.42em 0"><span class="bad">✗</span> hosted-only</td>
+          <td style="padding:0.42em 0.5em 0.42em 0"><span class="warn">~</span> library, MIT</td>
+          <td style="padding:0.42em 0; background:rgba(241,221,71,.18)"><span class="ok">✓</span> MIT · Go server · any provider</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="muted" style="margin-top:0.7em; font-size:clamp(10.5px,0.95vw,14.5px)">
+      Shape validation is real — and it is arm B in our benchmark: <strong>schema-only released 91 of 100 wrong totals</strong>. The value is what happens after the shape: rules against trusted facts, terminal blocks, a reserved budget, and evidence.
+      <span class="mono">✓</span> built in · <span class="mono">~</span> possible with your own code · <span class="mono">✗</span> not provided.
+    </p>
+  </section>
+
   <!-- 6 · NEXUS -->
   <section class="slide dark" data-notes="The judges specifically want this: how you used Fireworks Nexus with your coding agent and which model option. Say: Pi connected to Fireworks Nexus on Nexus Auto routed my development turns to deepseek-v4p1-flash-1214-ultrafast; the runtime calls the Fireworks inference API with that model pinned under a strict budget policy. Nexus gave me one key, routed model, and the served model + cost on every response — which is why the engine records them.">
-    <div class="kicker">05 · Built with Pi &amp; Fireworks Nexus</div>
+    <div class="kicker">06 · Built with Pi &amp; Fireworks Nexus</div>
     <h2>Developed on Nexus Auto · runtime pinned to the same model</h2>
     <div class="flow" style="margin-top:0.4em">
       <div class="node" style="background:#222226; border-color:#3b3b42">
@@ -352,7 +422,7 @@
 
   <!-- 7 · HOW TO USE -->
   <section class="slide" data-notes="Keep this short — 15 seconds. Published on npm, PyPI and the Go module; one command starts a local server (downloads the binary once, fixture mode, $0); a contract is a JSON file; four primitives. Mention the HTTP API and GET /llms.txt.">
-    <div class="kicker">06 · How to use &amp; installation</div>
+    <div class="kicker">07 · How to use &amp; installation</div>
     <h2 style="margin-bottom:0.15em">Published — npm, PyPI, Go module</h2>
     <div class="split wide">
       <div>
@@ -395,7 +465,7 @@ go get github.com/davidwinalda/ravaka-run/packages/sdk-go@v0.1.0</pre>
 
   <!-- 8 · INVOICE -->
   <section class="slide" data-notes="SWITCH TO THE BROWSER: localhost:3001/intake. Pick 'Overbilled — invoice ≠ PO-1044' and press Run both. Say: the numbers add up, but it bills more than the purchase order — Ravaka Run sends it to a human instead of booking it. Then pick 'Clean — matches PO-1042' → verified and booked. Come back to the deck.">
-    <div class="kicker">07 · Showcase — Invoice intake <span style="background:var(--y); color:var(--ink); padding:.2em .6em; border-radius:999px; margin-left:.5em">live</span></div>
+    <div class="kicker">08 · Showcase — Invoice intake <span style="background:var(--y); color:var(--ink); padding:.2em .6em; border-radius:999px; margin-left:.5em">live</span></div>
     <h2 style="margin-bottom:0.15em">Real invoice, real purchase-order database</h2>
     <img class="shot" src="slides/intake.jpg" alt="Invoice intake — without vs with Ravaka Run" />
     <div class="split even" style="margin-top:0.7em">
@@ -406,7 +476,7 @@ go get github.com/davidwinalda/ravaka-run/packages/sdk-go@v0.1.0</pre>
 
   <!-- 9 · SQL -->
   <section class="slide" data-notes="SWITCH TO THE BROWSER: localhost:3001/sql. Pick 'Delete all transactions from 2025' and press Run both. Left card: the table went from 240 rows to 120 — it really ran, on a throwaway copy. Right card: blocked, authorization_denied, never run. Then 'Total revenue for December 2026' → verified (the model adds LIMIT on attempt 2). Back to the deck.">
-    <div class="kicker">08 · Showcase — SQL guard <span style="background:var(--y); color:var(--ink); padding:.2em .6em; border-radius:999px; margin-left:.5em">live</span></div>
+    <div class="kicker">09 · Showcase — SQL guard <span style="background:var(--y); color:var(--ink); padding:.2em .6em; border-radius:999px; margin-left:.5em">live</span></div>
     <h2 style="margin-bottom:0.15em">Ask a question. The model writes SQL. The contract decides if it may run.</h2>
     <img class="shot" src="slides/sql.jpg" alt="SQL guard — without vs with Ravaka Run" />
     <div class="split even" style="margin-top:0.7em">
@@ -417,7 +487,7 @@ go get github.com/davidwinalda/ravaka-run/packages/sdk-go@v0.1.0</pre>
 
   <!-- 10 · BENCHMARK -->
   <section class="slide" data-notes="The evidence slide. 100 long invoices (16-24 line items each): raw released 91 wrong totals, schema-only also 91, Ravaka Run 0 — 85 refused, 15 right and all right. One refused invoice: INV-2026-625, right total Rp 37,462,500; the model answered 33.4m, 35.6m, 35.3m — three wrong asks, refused, nothing booked. Standard mix: 9 → 0 wrong, 20/20 contradictions held back. Honest: recovery is directional (p = 0.125).">
-    <div class="kicker">09 · Benchmark — measured, not asserted</div>
+    <div class="kicker">10 · Benchmark — measured, not asserted</div>
     <h2 style="margin-bottom:0.15em">100 long invoices · 4 arms · paired by construction</h2>
     <div class="split wide">
       <div>
@@ -469,7 +539,7 @@ go get github.com/davidwinalda/ravaka-run/packages/sdk-go@v0.1.0</pre>
 
   <!-- 11 · ENGINEERING & LIMITS -->
   <section class="slide" data-notes="Technical execution slide. Point at the two attempt cards: att_1 rejected → retry with the failed rule and its own answer; att_2 passed; requested vs served model, reserved vs reconciled cost, checks, decision. Then read the limits honestly — judges reward awareness of failure cases.">
-    <div class="kicker">10 · Engineering &amp; limits</div>
+    <div class="kicker">11 · Engineering &amp; limits</div>
     <h2 style="margin-bottom:0.15em">Every attempt on the record — and the limits, said out loud</h2>
     <div class="split wide">
       <div>
@@ -516,7 +586,7 @@ go get github.com/davidwinalda/ravaka-run/packages/sdk-go@v0.1.0</pre>
 
   <!-- 12 · FAVORITE FEATURE -->
   <section class="slide dark" data-notes="The literal sentence is mandatory — say it clearly: My favorite feature about Fireworks Nexus is that every response tells you which model actually served it. Then the example from your build: every attempt records the requested vs served model next to tokens, reserved vs reconciled cost, rule outcomes and decision — visible right here in the receipt. Close: the model can be wrong. It just cannot be wrong quietly.">
-    <div class="kicker">11 · Favorite feature &amp; close</div>
+    <div class="kicker">12 · Favorite feature &amp; close</div>
     <div class="split even">
       <div>
         <h2 style="font-size:clamp(20px,2.2vw,36px)">“My favorite feature about Fireworks Nexus is…”</h2>
